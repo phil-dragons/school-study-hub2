@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lessons 6–8 Vocabulary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&amp;family=Noto+Serif+KR&amp;display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f6f8; color: #182636; font: 15px/1.45 "Noto Sans KR", system-ui, sans-serif; }
+  main { max-width: 1120px; margin: auto; padding: 28px 18px; }
+  .heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .print-button {
+    padding: 6px 14px;
+    border: 1px solid #cbd5df;
+    border-radius: 6px;
+    background: white;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  p { margin: 0 0 16px; color: #45576b; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; min-width: 760px; table-layout: fixed; border-collapse: collapse; background: white; }
+  th, td { border: 1px solid #cbd5df; padding: 7px 9px; text-align: left; vertical-align: top; }
+  thead th { background: #e5edf4; text-align: center; }
+  tbody th { color: #203c59; }
+  .pos {
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.8em;
+    width: 1.5em;
+    height: 1.5em;
+    margin-inline-end: 0.4em;
+    vertical-align: 0.08em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .reading h3 { margin: 0 0 8px; break-after: avoid; }
+  .section-title { margin: 0 0 8px; font-size: 28px; font-weight: 700; break-after: avoid; }
+  .reading .reading-subtitle { margin: 14px 0 18px; font-size: 21px; font-weight: 700; break-after: avoid; }
+  .example { font-family: "Noto Serif KR", Georgia, serif; }
+  .example-word { font-family: "Noto Sans KR", system-ui, sans-serif; font-weight: 700; }
+  .source-pages { font-size: 0.82em; font-weight: 400; white-space: nowrap; }
+  .reading h3 { font-size: 1.08em; }
+  .reading p { margin: 0 0 10px; color: inherit; orphans: 2; widows: 2; }
+  .script h3 { margin-top: 1em; }
+  .script h4 { margin: 0.65em 0 0.25em; break-after: avoid; }
+  .script p { margin-bottom: 0.2em; break-inside: avoid; }
+  @media screen {
+    .lesson + .lesson { margin-top: 40px; padding-top: 28px; border-top: 2px solid #cbd5df; }
+    .panel {
+      margin-top: 16px;
+      padding: clamp(14px, 3vw, 26px);
+      border: 1px solid #cbd5df;
+      border-radius: 10px;
+      background: white;
+    }
+    .reading p { max-width: 72ch; }
+  }
+  .panel-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
+  .audio-controls { display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; margin-inline-start: auto; flex-wrap: wrap; }
+  .audio-controls button { font: inherit; padding: 4px 10px; border: 1px solid #cbd5df; border-radius: 5px; background: #f3f6f8; color: inherit; }
+  .audio-controls button:enabled { cursor: pointer; }
+  .audio-controls button:disabled { opacity: 0.55; }
+  .speech-target { display: inline; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; }
+  .heading-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media screen {
+    .panel table tbody [lang="en"], .reading p, .reading h3, .reading h4 {
+      font-size: var(--english-size, 18px);
+    }
+    .panel table tbody .example[lang="en"] { font-size: calc(var(--english-size, 18px) - 0.5px); }
+    .example-word { font-size: var(--english-size, 18px); }
+    .reading .reading-subtitle { font-size: calc(var(--english-size, 18px) + 4px); }
+    .speech-target, .speech-cell { cursor: pointer; }
+    .speech-target:hover, .speech-target.is-speaking { background: #fff1b8; }
+  }
+  .script-repeat { margin-inline-start: 0.5em; padding: 0 0.4em; border: 1px solid #cbd5df; border-radius: 5px; background: white; color: inherit; font: inherit; cursor: pointer; }
+  .script-repeat[aria-pressed="true"] { background: #fff1b8; }
+  @page { size: A4 portrait; margin: 16mm 10mm 10mm; }
+  @media print {
+    body { background: white; font-size: 9pt; line-height: 1.25; }
+    main { padding: 0; }
+    .section-title { font-size: 17pt; }
+    .example { font-size: 8.5pt; }
+    .example-word { font-size: 9pt; }
+    .reading { max-width: none; margin-top: 0; break-before: page; }
+    .lesson + .lesson { margin-top: 0; break-before: page; }
+    .lesson-title, .print-button, .audio-controls, .script-repeat { display: none; }
+    .panel-heading { display: block; break-after: avoid; }
+    .reading .reading-subtitle { margin: 8pt 0 10pt; font-size: 12pt; }
+    p { margin-bottom: 8px; }
+    .table-wrap { overflow: visible; }
+    table { min-width: 0; }
+    th, td { padding: 3px 5px; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="lesson">
+    <div class="heading">
+    <h1 class="section-title lesson-title" lang="en">Lesson 6 Taste the World</h1>
+    <div class="heading-actions" role="group" aria-label="Screen text size and print" lang="en">
+      <button class="print-button" type="button" id="english-smaller" aria-label="Decrease English text size">a</button>
+      <button class="print-button" type="button" id="english-larger" aria-label="Increase English text size">A</button>
+      <button class="print-button" type="button" onclick="window.print()">Print</button>
+    </div>
+  </div>
+    <div class="panel">
+      <div class="panel-heading">
+        <h2 class="section-title" lang="en">Lesson 6 Vocabulary</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 6 Vocabulary audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+  <div class="table-wrap">
+  <table aria-label="Lesson 6 vocabulary">
+    <colgroup>
+      <col style="width:12%"><col style="width:29%"><col style="width:30%">
+      <col style="width:29%">
+    </colgroup>
+    <thead lang="en"><tr>
+      <th scope="col">Word</th><th scope="col">English Meaning</th><th scope="col">Example</th>
+      <th scope="col">Korean</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row" lang="en">add</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>추가하다, 첨가하다</td></tr>
+      <tr><th scope="row" lang="en">bowl</th><td lang="en">a round container with an open top for holding food</td><td class="example" lang="en">Mix the vegetables in a big <strong class="example-word">bowl</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>그릇</td></tr>
+      <tr><th scope="row" lang="en">colorful</th><td lang="en">having a lot of different colors</td><td class="example" lang="en">Do you like <strong class="example-word">colorful</strong> clothes?</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>색색의, 알록달록한, 다채로운</td></tr>
+      <tr><th scope="row" lang="en">cut</th><td lang="en">to make into smaller pieces with a sharp tool</td><td class="example" lang="en">He <strong class="example-word">cut</strong> the beef into small pieces.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>자르다</td></tr>
+      <tr><th scope="row" lang="en">dip</th><td lang="en">to put something into a liquid and take it out quickly</td><td class="example" lang="en">She <strong class="example-word">dips</strong> French fries in ketchup.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>살짝 담그다</td></tr>
+      <tr><th scope="row" lang="en">dish</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>요리; 그릇</td></tr>
+      <tr><th scope="row" lang="en">easy</th><td lang="en">not hard to do, not difficult</td><td class="example" lang="en">This puzzle is <strong class="example-word">easy</strong> for me.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>쉬운</td></tr>
+      <tr><th scope="row" lang="en">enjoy</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>즐기다</td></tr>
+      <tr><th scope="row" lang="en">famous</th><td lang="en">known by very many people</td><td class="example" lang="en"><i>The Mona Lisa</i> is a <strong class="example-word">famous</strong> painting.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>유명한</td></tr>
+      <tr><th scope="row" lang="en">fresh</th><td lang="en">newly made or produced</td><td class="example" lang="en">Those vegetables look <strong class="example-word">fresh</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>신선한</td></tr>
+      <tr><th scope="row" lang="en">Hawaiian</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>하와이의, 하와이인의, 하와이어의</td></tr>
+      <tr><th scope="row" lang="en">heat</th><td lang="en">to make something hot or warm</td><td class="example" lang="en">Can you <strong class="example-word">heat</strong> the soup?</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>데우다, 가열하다</td></tr>
+      <tr><th scope="row" lang="en">island</th><td lang="en">an area of land surrounded by water</td><td class="example" lang="en">Jeju-do is a big <strong class="example-word">island</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>섬</td></tr>
+      <tr><th scope="row" lang="en">look</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>~해 보이다; (바라)보다</td></tr>
+      <tr><th scope="row" lang="en">mean</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>의미하다</td></tr>
+      <tr><th scope="row" lang="en">pick up</th><td lang="en"></td><td lang="en"></td><td>~을 집다[줍다]</td></tr>
+      <tr><th scope="row" lang="en">piece</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>조각</td></tr>
+      <tr><th scope="row" lang="en">popular</th><td lang="en">liked by many people</td><td class="example" lang="en"><i>Frozen</i> is a <strong class="example-word">popular</strong> movie.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>인기 있는</td></tr>
+      <tr><th scope="row" lang="en">pot</th><td lang="en">a deep and round container used for cooking</td><td class="example" lang="en">My grandmother has an old <strong class="example-word">pot</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>냄비, 솥</td></tr>
+      <tr><th scope="row" lang="en">salad</th><td lang="en">vegetables mixed together for eating</td><td class="example" lang="en">She put some tomatoes in her <strong class="example-word">salad</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>샐러드</td></tr>
+      <tr><th scope="row" lang="en">shrimp</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>새우</td></tr>
+      <tr><th scope="row" lang="en">smell</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>냄새가 나다</td></tr>
+      <tr><th scope="row" lang="en">sour</th><td lang="en">having a taste like that of a lemon</td><td class="example" lang="en">This candy is too <strong class="example-word">sour</strong> for me.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>신맛의</td></tr>
+      <tr><th scope="row" lang="en">spicy</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>매운</td></tr>
+      <tr><th scope="row" lang="en">taste</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>맛이 나다</td></tr>
+      <tr><th scope="row" lang="en">tasty</th><td lang="en">pleasing to taste</td><td class="example" lang="en">Josh&#x27;s sandwiches were very <strong class="example-word">tasty</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>맛있는</td></tr>
+      <tr><th scope="row" lang="en">Thai</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>태국의, 태국인의, 태국어의</td></tr>
+      <tr><th scope="row" lang="en">weather</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>날씨</td></tr>
+    </tbody>
+  </table>
+  </div>
+    </div>
+    <article class="reading panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Lesson 6 Reading</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 6 Reading audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <p class="reading-subtitle">Food Around the World <span class="source-pages">· pp. 108–111</span></p>
+      <h3>Poke — Hawaii, the United States</h3>
+      <p>There are many islands in Hawaii. People in Hawaii enjoy eating fish. Poke is a famous fish salad from Hawaii. Poke means “to cut” in Hawaiian. People cut fish into small pieces and put them in a bowl. They add fresh vegetables to it. Poke looks colorful. Try it. It tastes great.</p>
+      <h3>Fondue — Switzerland</h3>
+      <p>People in Switzerland like eating cheese. Fondue is a popular cheese dish in Switzerland. Making fondue is very easy. First, heat cheese in a pot. Next, cut bread into small pieces. Now, let’s enjoy fondue. Pick up a long fork. Dip a piece of bread into the warm cheese. How does fondue taste? It tastes delicious!</p>
+      <h3>Tom Yum Goong — Thailand</h3>
+      <p>The weather in Thailand is very hot. Many Thai people enjoy eating spicy food. Tom yum goong is a popular Thai soup. It tastes spicy and sour. Tom yum goong has shrimp in it. People like eating tom yum goong with rice. It smells good. It’s really tasty.</p>
+    </article>
+    <article class="reading script panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Lesson 6 Scripts</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 6 Scripts audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>Topic 1 · pp. 102–103</h3>
+      <h4>A · 1</h4>
+      <p><strong>G:</strong> Look at this big drum!</p>
+      <p><strong>B:</strong> It’s a djembe. It’s from Senegal.</p>
+      <p><strong>G:</strong> I’d like to play it.</p>
+      <p><strong>B:</strong> Sure. Let’s try.</p>
+      <h4>A · 2</h4>
+      <p><strong>W:</strong> What would you like to learn?</p>
+      <p><strong>B:</strong> I’d like to learn traditional dances.</p>
+      <p><strong>W:</strong> How about the hula? It’s a Hawaiian dance.</p>
+      <p><strong>B:</strong> Oh, that sounds fun!</p>
+      <h4>A · 3</h4>
+      <p><strong>M:</strong> What would you like to try?</p>
+      <p><strong>G:</strong> I’d like to try traditional Mexican clothing.</p>
+      <p><strong>M:</strong> How about this poncho?</p>
+      <p><strong>G:</strong> Okay. It’s beautiful!</p>
+      <h4>B</h4>
+      <p><strong>G:</strong> Hello. I’d like to learn about Korean culture.</p>
+      <p><strong>W:</strong> Welcome to our booth. You can try many things here. You can have delicious Korean food. How about some galbi and kimchi? You can also try Korean clothing. How about this beautiful hanbok? You can wear it and take a picture. Enjoy!</p>
+      <h3>Topic 2 · pp. 104–105</h3>
+      <h4>A</h4>
+      <p><strong>Andy:</strong> Wow! The food truck is here. What do you want to try, Yena?</p>
+      <p><strong>Yena:</strong> I’m not sure, Andy. Everything looks delicious.</p>
+      <p><strong>Andy:</strong> How about a taco?</p>
+      <p><strong>Yena:</strong> What’s that?</p>
+      <p><strong>Andy:</strong> It’s my favorite Mexican food. It has beef and cheese in it.</p>
+      <p><strong>Yena:</strong> It looks delicious. I’d like to try it.</p>
+      <p><strong>Andy:</strong> Great. Let’s get some chips, too.</p>
+      <p><strong>Yena:</strong> Okay.</p>
+      <h3>Check Up · pp. 118–119</h3>
+      <h4>A</h4>
+      <p><strong>G:</strong> I’d like to try a traditional hat.</p>
+      <p><strong>B:</strong> How about this non la? It’s a Vietnamese hat.</p>
+      <p><strong>G:</strong> It looks pretty! I’ll try it.</p>
+      <h4>B</h4>
+      <p><strong>W:</strong> What would you like to learn?</p>
+      <p><strong>B:</strong> I’d like to learn traditional dances.</p>
+      <p><strong>W:</strong> Then, how about the fan dance? It’s a Korean dance.</p>
+      <p><strong>B:</strong> Okay! That sounds fun.</p>
+    </article>
+  </section>
+  <section class="lesson">
+    <div class="heading">
+    <h1 class="section-title lesson-title" lang="en">Lesson 7 Think Big, Be Creative!</h1>
+  </div>
+    <div class="panel">
+      <div class="panel-heading">
+        <h2 class="section-title" lang="en">Lesson 7 Vocabulary</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 7 Vocabulary audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+  <div class="table-wrap">
+  <table aria-label="Lesson 7 vocabulary">
+    <colgroup>
+      <col style="width:12%"><col style="width:29%"><col style="width:30%">
+      <col style="width:29%">
+    </colgroup>
+    <thead lang="en"><tr>
+      <th scope="col">Word</th><th scope="col">English Meaning</th><th scope="col">Example</th>
+      <th scope="col">Korean</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row" lang="en">accident</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>사고</td></tr>
+      <tr><th scope="row" lang="en">anyone</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="대명사" aria-label="대명사">대</abbr>누구, 누구나</td></tr>
+      <tr><th scope="row" lang="en">artist</th><td lang="en">a person who creates art</td><td class="example" lang="en">Suji wants to be an <strong class="example-word">artist</strong> in the future.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>화가, 예술가</td></tr>
+      <tr><th scope="row" lang="en">become</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>~이 되다　*과거형 became</td></tr>
+      <tr><th scope="row" lang="en">bright</th><td lang="en">having a very light and strong color</td><td class="example" lang="en">The girl wears a <strong class="example-word">bright</strong> yellow dress.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>밝은</td></tr>
+      <tr><th scope="row" lang="en">common</th><td lang="en">shared by two or more people</td><td class="example" lang="en">Soccer is our <strong class="example-word">common</strong> interest.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>공동의, 공통의; 흔한</td></tr>
+      <tr><th scope="row" lang="en">different</th><td lang="en">not the same</td><td class="example" lang="en">Our shoes are in <strong class="example-word">different</strong> colors.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>다른 (↔ same)</td></tr>
+      <tr><th scope="row" lang="en">Dutch</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>네덜란드의, 네덜란드인[어]의</td></tr>
+      <tr><th scope="row" lang="en">expensive</th><td lang="en">costing a lot of money</td><td class="example" lang="en">My uncle bought an <strong class="example-word">expensive</strong> smartphone.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>비싼</td></tr>
+      <tr><th scope="row" lang="en">find out</th><td lang="en"></td><td lang="en"></td><td>알아내다</td></tr>
+      <tr><th scope="row" lang="en">for a long time</th><td lang="en"></td><td lang="en"></td><td>오랫동안</td></tr>
+      <tr><th scope="row" lang="en">get well</th><td lang="en"></td><td lang="en"></td><td>나아지다, 회복하다</td></tr>
+      <tr><th scope="row" lang="en">heart</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>마음; 심장</td></tr>
+      <tr><th scope="row" lang="en">herself</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="대명사" aria-label="대명사">대</abbr>그녀 자신</td></tr>
+      <tr><th scope="row" lang="en">lifetime</th><td lang="en">the time during which a person is alive</td><td class="example" lang="en">The scientist spent his <strong class="example-word">lifetime</strong> studying the stars.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>일생, 평생, 생애</td></tr>
+      <tr><th scope="row" lang="en">look like</th><td lang="en"></td><td lang="en"></td><td>~처럼 보이다</td></tr>
+      <tr><th scope="row" lang="en">move</th><td lang="en">to go from one place to another</td><td class="example" lang="en">He <strong class="example-word">moved</strong> to Busan last year.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>이사하다, 옮기다</td></tr>
+      <tr><th scope="row" lang="en">other</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="대명사" aria-label="대명사">대</abbr>다른 것[사람]</td></tr>
+      <tr><th scope="row" lang="en">paint</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>그리다</td></tr>
+      <tr><th scope="row" lang="en">reason</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>이유</td></tr>
+      <tr><th scope="row" lang="en">self-portrait</th><td lang="en">a portrait of oneself done by oneself</td><td class="example" lang="en">I drew a <strong class="example-word">self-portrait</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>자화상</td></tr>
+      <tr><th scope="row" lang="en">sick</th><td lang="en">not well or healthy</td><td class="example" lang="en">He was very <strong class="example-word">sick</strong> yesterday.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>아픈</td></tr>
+      <tr><th scope="row" lang="en">start</th><td lang="en">to begin doing something</td><td class="example" lang="en">She <strong class="example-word">started</strong> to study Spanish.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>시작하다</td></tr>
+      <tr><th scope="row" lang="en">stay</th><td lang="en">to remain in the same place</td><td class="example" lang="en">How long will you <strong class="example-word">stay</strong> in the hotel?</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>머물다</td></tr>
+      <tr><th scope="row" lang="en">terrible</th><td lang="en">very bad or unpleasant</td><td class="example" lang="en">The food smelled <strong class="example-word">terrible</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>끔찍한, 지독한</td></tr>
+      <tr><th scope="row" lang="en">think</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>생각하다　*과거형 thought</td></tr>
+      <tr><th scope="row" lang="en">touch</th><td lang="en">to make someone emotional</td><td class="example" lang="en">His story <strong class="example-word">touches</strong> us all.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>감동시키다; 만지다</td></tr>
+      <tr><th scope="row" lang="en">weak</th><td lang="en">having little power or force</td><td class="example" lang="en">He was born <strong class="example-word">weak</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>약한 (↔ strong)</td></tr>
+    </tbody>
+  </table>
+  </div>
+    </div>
+    <article class="reading panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Lesson 7 Reading</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 7 Reading audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <p class="reading-subtitle">Faces of Great Artists <span class="source-pages">· pp. 128–131</span></p>
+      <p>Who is your favorite artist? What does she or he look like? Some artists painted self-portraits. Why did they paint themselves? Let’s find out.</p>
+      <p>Vincent van Gogh was a Dutch artist. He was not famous in his lifetime. When he was 33, he moved to Paris. He wanted to paint people, but models were too expensive. He thought, “I don’t have money for a model. What can I do?” So, Van Gogh started to paint himself. He painted 36 self-portraits. They are all different. Look at these two paintings. One is brighter than the other. Which one do you like?</p>
+      <p>Frida Kahlo was a Mexican artist. When she was six years old, she was very sick. Her right leg became weaker than her left leg. But she thought, “I will get well. I will help sick people like me.” When she was 18, she was in a terrible bus accident. She stayed in the hospital for a long time. Kahlo said to herself, “I look weak, but I am stronger than anyone.” So, Kahlo started to paint herself. She painted 55 self-portraits in her lifetime. Look at her paintings. Does she look strong?</p>
+      <p>Van Gogh and Kahlo painted themselves for different reasons. But their paintings have one thing in common. They touch the hearts of many people.</p>
+    </article>
+    <article class="reading script panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Lesson 7 Scripts</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 7 Scripts audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>Topic 1 · pp. 122–123</h3>
+      <h4>A · 1</h4>
+      <p><strong>G:</strong> The school festival is fun.</p>
+      <p><strong>B:</strong> I feel the same. Look at these photos.</p>
+      <p><strong>G:</strong> What do you think about them?</p>
+      <p><strong>B:</strong> I think they’re wonderful.</p>
+      <h4>A · 2</h4>
+      <p><strong>B:</strong> I think our school band is cool.</p>
+      <p><strong>G:</strong> I feel the same.</p>
+      <p><strong>B:</strong> What do you think about the singer?</p>
+      <p><strong>G:</strong> I think his voice is beautiful.</p>
+      <h4>A · 3</h4>
+      <p><strong>G:</strong> What do you think about the magic show?</p>
+      <p><strong>B:</strong> I think it’s amazing.</p>
+      <p><strong>G:</strong> I feel the same. I think magic is so cool.</p>
+      <h4>B</h4>
+      <p><strong>B:</strong> Suyeon, you got a face painting.</p>
+      <p><strong>G:</strong> Yes, Minho. What do you think about it?</p>
+      <p><strong>B:</strong> I think it’s cute. I like the cat.</p>
+      <p><strong>G:</strong> I feel the same.</p>
+      <p><strong>B:</strong> I want to get a face painting, too.</p>
+      <p><strong>G:</strong> Sure. There are four designs.</p>
+      <p><strong>B:</strong> Hmm, what do you think about this flower design?</p>
+      <p><strong>G:</strong> I think it’s going to look great on you.</p>
+      <p><strong>B:</strong> Okay. I’m going to get it.</p>
+      <h3>Topic 2 · pp. 124–125</h3>
+      <h4>A</h4>
+      <p><strong>Jiho:</strong> Look at this picture. What do you think about it, Yena?</p>
+      <p><strong>Yena:</strong> I like it. I think the duck is cute.</p>
+      <p><strong>Jiho:</strong> What about you, Andy?</p>
+      <p><strong>Andy:</strong> I feel the same. The duck’s eye is big.</p>
+      <p><strong>Jiho:</strong> Kate, what do you think?</p>
+      <p><strong>Kate:</strong> I like it, too, but I don’t see a duck. I only see a rabbit.</p>
+      <p><strong>Andy:</strong> Oh, now I can see the rabbit, too!</p>
+      <p><strong>Yena:</strong> That’s interesting! We can see different things in the same picture.</p>
+      <h3>Check Up · pp. 138–139</h3>
+      <h4>A</h4>
+      <p><strong>B:</strong> Look over there! What do you think about it?</p>
+      <p><strong>G:</strong> I think it’s very useful. What about you?</p>
+      <p><strong>B:</strong> I feel the same. We can fly around the world on it.</p>
+      <h4>B</h4>
+      <p><strong>G:</strong> Josh, what do you think about English?</p>
+      <p><strong>B:</strong> I think it’s hard. What about you?</p>
+      <p><strong>G:</strong> I think it’s interesting.</p>
+      <p><strong>B:</strong> Really? Why do you think so?</p>
+      <p><strong>G:</strong> Because it’s different from Korean.</p>
+    </article>
+  </section>
+  <section class="lesson">
+    <div class="heading">
+    <h1 class="section-title lesson-title" lang="en">Lesson 8 Winter Is Coming!</h1>
+  </div>
+    <div class="panel">
+      <div class="panel-heading">
+        <h2 class="section-title" lang="en">Lesson 8 Vocabulary</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 8 Vocabulary audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+  <div class="table-wrap">
+  <table aria-label="Lesson 8 vocabulary">
+    <colgroup>
+      <col style="width:12%"><col style="width:29%"><col style="width:30%">
+      <col style="width:29%">
+    </colgroup>
+    <thead lang="en"><tr>
+      <th scope="col">Word</th><th scope="col">English Meaning</th><th scope="col">Example</th>
+      <th scope="col">Korean</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row" lang="en">agree</th><td lang="en">to have the same opinion</td><td class="example" lang="en">We <strong class="example-word">agree</strong> on her opinion.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>동의하다</td></tr>
+      <tr><th scope="row" lang="en">answer</th><td lang="en">to say something when someone asks you a question</td><td class="example" lang="en">I couldn&#x27;t <strong class="example-word">answer</strong> the question.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>대답하다 <abbr class="pos" title="명사" aria-label="명사">명</abbr>대답</td></tr>
+      <tr><th scope="row" lang="en">ask</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>묻다; 부탁하다</td></tr>
+      <tr><th scope="row" lang="en">beginning</th><td lang="en">a starting point</td><td class="example" lang="en">The <strong class="example-word">beginning</strong> of the movie was exciting.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>처음, 시작</td></tr>
+      <tr><th scope="row" lang="en">believe</th><td lang="en">to accept that something is true</td><td class="example" lang="en">She <strong class="example-word">believes</strong> that there is a Santa Claus.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>믿다</td></tr>
+      <tr><th scope="row" lang="en">borrow</th><td lang="en">to use something that belongs to someone else before returning it</td><td class="example" lang="en">I <strong class="example-word">borrowed</strong> a book from the library.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>빌리다</td></tr>
+      <tr><th scope="row" lang="en">by the end of</th><td lang="en"></td><td lang="en"></td><td>~ 끝 무렵에</td></tr>
+      <tr><th scope="row" lang="en">call</th><td lang="en">to tell someone to come</td><td class="example" lang="en">The coach will <strong class="example-word">call</strong> the players for practice.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>부르다; 전화하다</td></tr>
+      <tr><th scope="row" lang="en">class</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>수업; 학급</td></tr>
+      <tr><th scope="row" lang="en">classmate</th><td lang="en">a person who is in the same class</td><td class="example" lang="en">Alex is my <strong class="example-word">classmate</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>학급 친구</td></tr>
+      <tr><th scope="row" lang="en">dictionary</th><td lang="en">a book that has a list of words and explains their meanings</td><td class="example" lang="en">I found the word in the <strong class="example-word">dictionary</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>사전</td></tr>
+      <tr><th scope="row" lang="en">end</th><td lang="en">the last part of a period of time, an event, or a story</td><td class="example" lang="en">Where is the <strong class="example-word">end</strong> of the line?</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>끝</td></tr>
+      <tr><th scope="row" lang="en">forget</th><td lang="en">be unable to remember</td><td class="example" lang="en">Don&#x27;t <strong class="example-word">forget</strong> about your homework.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>잊다　*과거형: forgot</td></tr>
+      <tr><th scope="row" lang="en">grade</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>학년</td></tr>
+      <tr><th scope="row" lang="en">graduate</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>졸업하다</td></tr>
+      <tr><th scope="row" lang="en">meaning</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>의미</td></tr>
+      <tr><th scope="row" lang="en">note</th><td lang="en">a short piece of writing</td><td class="example" lang="en">Mom left a <strong class="example-word">note</strong> on the table.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>메모, 쪽지</td></tr>
+      <tr><th scope="row" lang="en">package</th><td lang="en">a box or an envelope that is sent by mail</td><td class="example" lang="en">This <strong class="example-word">package</strong> is for you.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>소포</td></tr>
+      <tr><th scope="row" lang="en">pass</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>(시간이) 흐르다; 지나가다</td></tr>
+      <tr><th scope="row" lang="en">play a role</th><td lang="en"></td><td lang="en"></td><td>역할을 하다, 한 몫을 하다</td></tr>
+      <tr><th scope="row" lang="en">real</th><td lang="en">actually existing or happening</td><td class="example" lang="en">This toy looks like a <strong class="example-word">real</strong> rabbit.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>진짜의</td></tr>
+      <tr><th scope="row" lang="en">receive</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>받다</td></tr>
+      <tr><th scope="row" lang="en">role</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>역할</td></tr>
+      <tr><th scope="row" lang="en">street</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>거리, 도로</td></tr>
+      <tr><th scope="row" lang="en">take out</th><td lang="en"></td><td lang="en"></td><td>꺼내다　*과거형: took out</td></tr>
+      <tr><th scope="row" lang="en">understand</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>이해하다</td></tr>
+      <tr><th scope="row" lang="en">use</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>사용하다</td></tr>
+      <tr><th scope="row" lang="en">whole</th><td lang="en">complete or full</td><td class="example" lang="en">She read the <strong class="example-word">whole</strong> book in one day.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>전체의, 모든</td></tr>
+    </tbody>
+  </table>
+  </div>
+    </div>
+    <article class="reading panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Lesson 8 Reading</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 8 Reading audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <p class="reading-subtitle">Frindle <span class="source-pages">· pp. 148–151</span></p>
+      <p>Nick Allen was in the fifth grade. One day in English class, he asked his teacher, “How do words get their meanings? Why does the word <i>dog</i> mean a dog? Why can’t it mean a book?” Mrs. Granger answered, “People give meanings to words.” Nick asked, “How?” Mrs. Granger said, “You, me, and everyone in the country agreed on the meaning.” Nick thought, “Really? I didn’t agree.”</p>
+      <p>On the way home, Nick saw a pen on the street. He picked up the pen. He had an idea.</p>
+      <p>“From today, your new name is <i>frindle</i>.”</p>
+      <p>The next day, he told his friends about his new word. By the end of the week, all his classmates were using it.</p>
+      <p>“Can I borrow your <i>frindle</i>?”</p>
+      <p>“I think that your red <i>frindle</i> is pretty.”</p>
+      <p>One day after class, Mrs. Granger called Nick. She said, “<i>Frindle</i> is not a real word. You and your classmates should stop using it.” Nick said, “I know that you’re not happy. I’m really sorry, but it’s too late. Everyone is using it now.” Mrs. Granger took out a letter. She said, “I wrote this letter for you. But I’m not going to give it to you today. I will send you this letter some day.”</p>
+      <p>The next morning, Mrs. Granger told the class, “Stop using <i>frindle</i>! <i>Frindle</i> is not a real word.” But more and more students used it. Students in other schools started using it. Soon, students in the whole country were using it.</p>
+      <p>Time passed and Nick graduated. He forgot about <i>frindle</i>. When he turned 21, he received a package from Mrs. Granger. It had a pen, a letter, and a dictionary. There was a note on the dictionary.</p>
+      <p>“See page 541.”</p>
+      <p>Nick couldn’t believe his eyes. On that page, he found the word <i>frindle</i>!</p>
+      <p>Dear Nick,</p>
+      <p>Congratulations! Frindle is now a real word. I was on your side from the beginning. But every good story needs a “bad guy.” I played that role. I hope that you understand...</p>
+    </article>
+    <article class="reading script panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Lesson 8 Scripts</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 8 Scripts audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>Topic 1 · pp. 142–143</h3>
+      <h4>A · 1</h4>
+      <p><strong>G:</strong> Jack, what did you do on Saturday?</p>
+      <p><strong>B:</strong> I read the book <i>Charlotte’s Web</i>.</p>
+      <p><strong>G:</strong> How was it?</p>
+      <p><strong>B:</strong> It was great. The story was very touching.</p>
+      <h4>A · 2</h4>
+      <p><strong>B:</strong> Hana, what did you do last weekend?</p>
+      <p><strong>G:</strong> I watched a movie with my sister.</p>
+      <p><strong>B:</strong> How was the movie?</p>
+      <p><strong>G:</strong> It was very sad. We cried a lot.</p>
+      <h4>A · 3</h4>
+      <p><strong>G:</strong> Inho, did you have a good weekend?</p>
+      <p><strong>B:</strong> Yes. I went ice skating with my friends. How about you?</p>
+      <p><strong>G:</strong> I took a snowboarding lesson. It was really fun.</p>
+      <h4>B</h4>
+      <p><strong>B:</strong> Suji, what did you do last weekend?</p>
+      <p><strong>G:</strong> I went to a volleyball game.</p>
+      <p><strong>B:</strong> Which teams played?</p>
+      <p><strong>G:</strong> The Spikers played the Flyers.</p>
+      <p><strong>B:</strong> Which team did you cheer for?</p>
+      <p><strong>G:</strong> The Spikers. They’re my favorite team.</p>
+      <p><strong>B:</strong> I see. How was the game?</p>
+      <p><strong>G:</strong> It was really exciting. The Spikers won. How was your weekend, Eddie?</p>
+      <p><strong>B:</strong> Great. I rode my bike in the park.</p>
+      <p><strong>G:</strong> Sounds good.</p>
+      <h3>Topic 2 · pp. 144–145</h3>
+      <h4>A</h4>
+      <p><strong>Kate:</strong> It snowed all day yesterday, Jiho.</p>
+      <p><strong>Jiho:</strong> Yeah, Kate. The snow covered everything.</p>
+      <p><strong>Kate:</strong> It was beautiful. Did you go outside?</p>
+      <p><strong>Jiho:</strong> Of course. I had a snowball fight with my friends.</p>
+      <p><strong>Kate:</strong> Sounds exciting. I made a snowman with my brother.</p>
+      <p><strong>Jiho:</strong> Cool! We made little snow ducks.</p>
+      <p><strong>Kate:</strong> Really? I want to make snow ducks, too.</p>
+      <p><strong>Jiho:</strong> Why don’t we make them now?</p>
+      <p><strong>Kate:</strong> Sure. Let’s go!</p>
+      <h3>Check Up · pp. 158–159</h3>
+      <h4>A</h4>
+      <p><strong>B:</strong> Did you have a good weekend, Minji?</p>
+      <p><strong>G:</strong> Yes. I got some rest at home. How was your weekend, Tony?</p>
+      <p><strong>B:</strong> It was wonderful. I went shopping with my family.</p>
+      <h4>B</h4>
+      <p><strong>G:</strong> Hey, Juho. What did you do last weekend?</p>
+      <p><strong>B:</strong> I went to a rock festival.</p>
+      <p><strong>G:</strong> How was the festival?</p>
+      <p><strong>B:</strong> It was amazing. I saw my favorite band.</p>
+      <p><strong>G:</strong> Really? That’s great!</p>
+    </article>
+  </section>
+</main>
+<script>
+(() => {
+  const smaller = document.getElementById('english-smaller');
+  const larger = document.getElementById('english-larger');
+  let englishSize = 18;
+  for (const [button, difference] of [[smaller, -2], [larger, 2]]) {
+    button.addEventListener('click', () => {
+      englishSize = Math.max(16, Math.min(26, englishSize + difference));
+      document.documentElement.style.setProperty('--english-size', `${englishSize}px`);
+      smaller.disabled = englishSize === 16;
+      larger.disabled = englishSize === 26;
+    });
+  }
+
+  const controls = [...document.querySelectorAll('.audio-controls')];
+  const synth = window.speechSynthesis;
+  const segmenter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter('en', { granularity: 'sentence' })
+    : null;
+  let timer = null;
+  let playbackId = 0;
+  let active = null;
+  let repeatButton = null;
+  let utterance = null;
+  let highlighted = null;
+  const targets = new Map();
+
+  function preferredVoice() {
+    return synth.getVoices().find(item =>
+      /^en[-_]US$/i.test(item.lang) && /(?:voice|음성)\s*4(?!\d)/i.test(item.name)
+    );
+  }
+
+  function playbackRate() {
+    try {
+      const rate = Number(localStorage.getItem('unified-workbook-speech-rate-v1'));
+      return [0.6, 0.75, 0.9, 1, 1.1, 1.25].includes(rate) ? rate : 1;
+    } catch {
+      return 1;
+    }
+  }
+
+  function stop(cancel = true) {
+    playbackId++;
+    clearTimeout(timer);
+    timer = null;
+    highlight(null);
+    repeatButton?.setAttribute('aria-pressed', 'false');
+    repeatButton = null;
+    const previous = active;
+    active = null;
+    utterance = null;
+    if (!previous) return false;
+    previous.textContent = 'Play';
+    const wasSpeaking = cancel && (synth.speaking || synth.pending);
+    if (wasSpeaking) synth.cancel();
+    return wasSpeaking;
+  }
+
+  function highlight(target) {
+    if (highlighted === target) return;
+    highlighted?.classList.remove('is-speaking');
+    highlighted?.removeAttribute('aria-current');
+    highlighted = target;
+    highlighted?.classList.add('is-speaking');
+    highlighted?.setAttribute('aria-current', 'true');
+  }
+
+  function speechButton() {
+    const button = document.createElement('span');
+    button.setAttribute('role', 'button');
+    button.tabIndex = 0;
+    button.className = 'speech-target';
+    return button;
+  }
+
+  function sentences(text) {
+    const parts = segmenter ? [...segmenter.segment(text)].map(part => part.segment)
+      : text.match(/[^.!?]+(?:[.!?]+[”’"]*|$)|[.!?]+/g) || [];
+    let offset = 0;
+    return parts.flatMap(part => {
+      const start = offset + part.length - part.trimStart().length;
+      offset += part.length;
+      return part.trim() ? [{ start, end: offset - (part.length - part.trimEnd().length), text: part.trim() }] : [];
+    });
+  }
+
+  function wrapSentences(element, start, text) {
+    const entries = sentences(text);
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let offset = 0;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      nodes.push({ node, start: offset, end: offset + node.length });
+      offset += node.length;
+    }
+    for (const entry of [...entries].reverse()) {
+      const from = start + entry.start;
+      const to = start + entry.end;
+      const left = nodes.find(node => node.start <= from && from < node.end);
+      const right = nodes.find(node => node.start < to && to <= node.end);
+      const range = document.createRange();
+      range.setStart(left.node, from - left.start);
+      range.setEnd(right.node, to - right.start);
+      entry.target = speechButton();
+      entry.target.append(range.extractContents());
+      range.insertNode(entry.target);
+    }
+    return entries;
+  }
+
+  function buildQueue(panel) {
+    if (!panel.matches('article')) {
+      return [...panel.querySelectorAll('tbody tr')].flatMap(row => {
+        return [...row.cells].slice(0, 3).flatMap(cell => {
+          const text = cell.textContent.trim();
+          if (!text) return [];
+          const target = speechButton();
+          target.append(...cell.childNodes);
+          cell.append(target);
+          cell.classList.add('speech-cell');
+          return [{ text, target, cell }];
+        });
+      });
+    }
+    return [...panel.querySelectorAll('h3, p')].flatMap(element => {
+      const passage = element.classList.contains('reading-subtitle')
+        ? element.firstChild.textContent : element.textContent;
+      return wrapSentences(element, 0, passage);
+    });
+  }
+
+  function setupScripts(panel, button) {
+    let topic = '';
+    let dialogue = null;
+    let first = null;
+    for (const element of panel.querySelectorAll('h3, h4, p')) {
+      if (element.matches('h3')) {
+        topic = element.textContent.trim().split(' · pp.')[0];
+        dialogue = null;
+      } else if (element.matches('h4')) {
+        const label = element.textContent.trim();
+        const queue = [];
+        const repeat = document.createElement('button');
+        repeat.type = 'button';
+        repeat.className = 'script-repeat';
+        repeat.textContent = '↻';
+        repeat.setAttribute('aria-label', `Repeat ${topic}, ${label}`);
+        repeat.setAttribute('aria-pressed', 'false');
+        element.append(repeat);
+        dialogue = queue;
+        first ??= { queue, intro: [topic, label.replace(' · ', ' — ')].filter(Boolean).map(text => ({ text, target: null })) };
+        targets.set(repeat, () => repeatButton === repeat ? stop() : play(button, queue, 0, false, repeat));
+      } else if (dialogue) {
+        const start = element.querySelector('strong')?.textContent.length || 0;
+        for (const entry of wrapSentences(element, start, element.textContent.slice(start))) {
+          const queue = dialogue;
+          const index = queue.length;
+          queue.push(entry);
+          targets.set(entry.target, () => play(button, queue, index, false));
+        }
+      }
+    }
+    if (first) {
+      const queue = [...first.intro, ...first.queue];
+      targets.set(button, () => active === button ? stop() : play(button, queue, 0, false));
+    }
+  }
+
+  function play(button, queue, index, isVocabulary, repeat = null) {
+    const wasSpeaking = stop();
+    if (!queue.length) return;
+    const voice = preferredVoice();
+    const rate = playbackRate();
+    const id = playbackId;
+    active = button;
+    button.textContent = 'Stop';
+    repeatButton = repeat;
+    repeat?.setAttribute('aria-pressed', 'true');
+
+    function read(position) {
+      if (id !== playbackId) return;
+      timer = null;
+      if (position === queue.length) {
+        if (repeat) {
+          highlight(null);
+          timer = setTimeout(() => read(0), 650);
+        } else {
+          stop(false);
+        }
+        return;
+      }
+      const { text, target } = queue[position];
+      const next = new SpeechSynthesisUtterance(text);
+      next.lang = voice?.lang || 'en-US';
+      if (voice) next.voice = voice;
+      next.rate = rate;
+      utterance = next;
+      next.onstart = () => {
+        if (id === playbackId && utterance === next) highlight(target);
+      };
+      next.onend = () => {
+        if (id !== playbackId || utterance !== next) return;
+        utterance = null;
+        if (isVocabulary) timer = setTimeout(() => read(position + 1), 160);
+        else read(position + 1);
+      };
+      next.onerror = () => {
+        if (id === playbackId && utterance === next) stop();
+      };
+      try {
+        if (synth.paused) synth.resume();
+        synth.speak(next);
+      } catch {
+        stop();
+      }
+    }
+
+    if (wasSpeaking) timer = setTimeout(() => read(index), 120);
+    else read(index);
+  }
+
+  for (const control of controls) {
+    const button = control.querySelector('.audio-play');
+    if (!synth || !window.SpeechSynthesisUtterance) {
+      button.disabled = true;
+      button.title = 'Audio unavailable';
+      continue;
+    }
+    const panel = control.closest('.panel');
+    if (panel.classList.contains('script')) {
+      setupScripts(panel, button);
+      continue;
+    }
+    const isVocabulary = !panel.matches('article');
+    const queue = buildQueue(panel);
+    queue.forEach(({ target, cell }, index) => {
+      if (!target || targets.has(target)) return;
+      const action = () => play(button, queue, index, isVocabulary);
+      targets.set(target, action);
+      if (cell) targets.set(cell, action);
+    });
+    targets.set(button, () => active === button ? stop() : play(button, queue, 0, isVocabulary));
+  }
+
+  document.addEventListener('click', event => {
+    const target = event.target.closest('.speech-target, .speech-cell, .audio-play, .script-repeat');
+    if (target && targets.has(target)) {
+      if (highlighted && target.contains(highlighted)) stop();
+      else targets.get(target)();
+    } else if (active) {
+      stop();
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.speech-target')) {
+      event.preventDefault();
+      if (!event.repeat) event.target.click();
+    }
+  });
+
+  window.addEventListener('pagehide', () => stop());
+})();
+</script>
+</body>
+</html>
