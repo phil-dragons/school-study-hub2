@@ -57,6 +57,12 @@
   .speech-target { display: inline; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; }
   .heading-actions { display: flex; flex-wrap: wrap; gap: 6px; }
   @media screen {
+    .grouped-view main > .lesson:not(:first-child) { display: none; }
+    .material-group { margin-top: 28px; }
+    .material-group + .material-group { border-top: 2px solid #cbd5df; padding-top: 24px; }
+    .material-group-title { margin: 0; font-size: 24px; }
+  }
+  @media screen {
     .panel table tbody [lang="en"], .reading p, .reading h3, .reading h4 {
       font-size: var(--english-size, 18px);
     }
@@ -167,6 +173,10 @@
     }
     .reading { max-width: none; margin-top: 0; break-before: page; }
     .lesson + .lesson { margin-top: 0; break-before: page; }
+    .grouped-view main > .lesson, .material-group-title { display: none; }
+    .grouped-materials:not([hidden]), .material-group { display: contents; }
+    .grouped-materials .panel { break-before: page; }
+    .grouped-materials > .material-group:first-child > .panel:first-of-type { break-before: auto; }
     .lesson-title, .print-button, .audio-controls, .script-repeat, .print-settings { display: none; }
     .panel-heading { display: block; break-after: avoid; }
     .reading .reading-subtitle { margin: 8pt 0 10pt; font-size: 12pt; }
@@ -184,9 +194,10 @@
   <section class="lesson">
     <div class="heading">
     <h1 class="section-title lesson-title" lang="en">Lesson 6 Taste the World</h1>
-    <div class="heading-actions" role="group" aria-label="Screen text size and print" lang="en">
+    <div class="heading-actions" role="group" aria-label="Screen text size, layout, and print" lang="en">
       <button class="print-button" type="button" id="english-smaller" aria-label="Decrease English text size">a</button>
       <button class="print-button" type="button" id="english-larger" aria-label="Increase English text size">A</button>
+      <button class="print-button" type="button" id="group-materials" lang="ko" aria-controls="grouped-materials" aria-pressed="false">유형별 보기</button>
       <button class="print-button" type="button" id="open-print-settings" aria-haspopup="dialog">Print</button>
     </div>
   </div>
@@ -875,6 +886,7 @@
       <p>Experts say these are clear reasons for this trend. As more parents work full-time, these camps can help teach children rules and good manners. Many parents in their 30s and 40s went to similar camps as children, so these camps feel familiar to them.</p>
     </article>
   </section>
+  <div class="grouped-materials" id="grouped-materials" hidden></div>
 </main>
 <dialog class="print-settings" id="print-settings" aria-labelledby="print-settings-title">
   <form id="print-options">
@@ -960,6 +972,46 @@
 </dialog>
 <script>
 (() => {
+  const viewButton = document.getElementById('group-materials');
+  const groupedMaterials = document.getElementById('grouped-materials');
+  const firstLessonTitle = document.querySelector('main > .lesson .lesson-title');
+  const originalTitle = firstLessonTitle.textContent;
+  const materialGroups = [
+    ['Vocabulary', '.vocabulary-panel'],
+    ['Reading', '.reading:not(.script)'],
+    ['Scripts', '.script'],
+    ['Grammar', '.grammar']
+  ].map(([title, selector]) => {
+    const group = document.createElement('section');
+    group.className = 'material-group';
+    group.setAttribute('lang', 'en');
+    const heading = document.createElement('h2');
+    heading.className = 'material-group-title';
+    heading.textContent = title;
+    group.append(heading);
+    const panels = [...document.querySelectorAll(`main > .lesson > ${selector}`)].map(panel => {
+      const anchor = document.createComment('Original panel position');
+      panel.before(anchor);
+      return { panel, anchor };
+    });
+    groupedMaterials.append(group);
+    return { group, panels };
+  });
+
+  viewButton.addEventListener('click', () => {
+    const grouped = document.documentElement.classList.toggle('grouped-view');
+    for (const { group, panels } of materialGroups) {
+      for (const { panel, anchor } of panels) {
+        if (grouped) group.append(panel);
+        else anchor.after(panel);
+      }
+    }
+    groupedMaterials.hidden = !grouped;
+    firstLessonTitle.textContent = grouped ? 'English Study Materials' : originalTitle;
+    viewButton.setAttribute('aria-pressed', String(grouped));
+    viewButton.textContent = grouped ? '단원별 보기' : '유형별 보기';
+  });
+
   const printDialog = document.getElementById('print-settings');
   const printForm = document.getElementById('print-options');
   const printSections = [...printForm.querySelectorAll('[data-print-section]')];
@@ -989,7 +1041,7 @@
     if (previewKind !== sampleKey) {
       const original = key === 'grammar'
         ? document.getElementById(sampleKey).closest('.grammar')
-        : document.querySelector(`.lesson ${printSelectors[key]}`);
+        : document.querySelector(`main ${printSelectors[key]}`);
       const sample = original.cloneNode(true);
       sample.querySelectorAll('.audio-controls, .script-repeat').forEach(control => control.remove());
       body.replaceChildren(sample);
@@ -1208,8 +1260,14 @@
         const target = speechButton();
         target.append(...element.childNodes);
         element.append(target);
-        const language = element.matches('p') || /[가-힣]/.test(target.textContent) ? 'ko-KR' : 'en-US';
-        add(target, target.textContent, language);
+        const text = target.textContent;
+        const hasKorean = /[가-힣]/.test(text);
+        const parts = hasKorean && /[A-Za-z]/.test(text)
+          ? text.match(/-?[A-Za-z][^가-힣]*|[가-힣](?:(?!-?[A-Za-z])[\s\S])*/g)
+          : [text];
+        for (const part of parts) {
+          add(target, part, /[가-힣]/.test(part) ? 'ko-KR' : 'en-US');
+        }
       } else if (element.matches('li')) {
         const example = element.querySelector(':scope > span[lang="en"], :scope > .giving-pair');
         if (!example) continue;
