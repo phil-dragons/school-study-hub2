@@ -4,9 +4,9 @@
   <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lessons 6–8 Vocabulary</title>
+<title>Lessons 6–8 &amp; Extra Reading</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&amp;family=Noto+Serif+KR&amp;display=swap">
-<style>
+<style id="worksheet-styles">
   * { box-sizing: border-box; }
   body { margin: 0; background: #f3f6f8; color: #182636; font: 15px/1.45 "Noto Sans KR", system-ui, sans-serif; }
   main { max-width: 1120px; margin: auto; padding: 28px 18px; }
@@ -26,19 +26,7 @@
   th, td { border: 1px solid #cbd5df; padding: 7px 9px; text-align: left; vertical-align: top; }
   thead th { background: #e5edf4; text-align: center; }
   tbody th { color: #203c59; }
-  .pos {
-    display: inline-grid;
-    place-items: center;
-    font-size: 0.8em;
-    width: 1.5em;
-    height: 1.5em;
-    margin-inline-end: 0.4em;
-    vertical-align: 0.08em;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    line-height: 1;
-    text-decoration: none;
-  }
+  .pos { margin-inline-end: 0.4em; font-size: 0.9em; font-style: italic; text-decoration: none; }
   .reading h3 { margin: 0 0 8px; break-after: avoid; }
   .section-title { margin: 0 0 8px; font-size: 28px; font-weight: 700; break-after: avoid; }
   .reading .reading-subtitle { margin: 14px 0 18px; font-size: 21px; font-weight: 700; break-after: avoid; }
@@ -72,24 +60,111 @@
     .panel table tbody [lang="en"], .reading p, .reading h3, .reading h4 {
       font-size: var(--english-size, 18px);
     }
+    .vocabulary-panel tbody td:last-child { font-size: 16px; }
+    .vocabulary-panel .pos { font-size: 13.5px; }
+    .vocabulary-panel .pos[title="형용사"] { font-size: 12.5px; }
     .panel table tbody .example[lang="en"] { font-size: calc(var(--english-size, 18px) - 0.5px); }
     .example-word { font-size: var(--english-size, 18px); }
     .reading .reading-subtitle { font-size: calc(var(--english-size, 18px) + 4px); }
+    .reading.panel { padding-inline: clamp(10px, 2vw, 18px); }
+    .reading:not(.script) > p:not(.reading-subtitle) {
+      font: calc(var(--english-size, 18px) + 1px)/1.55 "Noto Serif KR", Georgia, serif;
+    }
     .speech-target, .speech-cell { cursor: pointer; }
     .speech-target:hover, .speech-target.is-speaking { background: #fff1b8; }
   }
   .script-repeat { margin-inline-start: 0.5em; padding: 0 0.4em; border: 1px solid #cbd5df; border-radius: 5px; background: white; color: inherit; font: inherit; cursor: pointer; }
   .script-repeat[aria-pressed="true"] { background: #fff1b8; }
-  @page { size: A4 portrait; margin: 16mm 10mm 10mm; }
+  .print-settings {
+    width: min(64rem, calc(100% - 24px));
+    max-height: calc(100% - 24px);
+    overflow: auto;
+    padding: clamp(14px, 4vw, 24px);
+    border: 1px solid #cbd5df;
+    border-radius: 12px;
+    color: inherit;
+  }
+  .print-settings::backdrop { background: #18263680; }
+  .print-settings h2 { margin: 0 0 12px; }
+  .print-settings fieldset { margin: 0 0 10px; padding: 8px 12px; border: 1px solid #cbd5df; }
+  .print-settings legend { font-weight: 700; }
+  .print-layout { display: grid; grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr); gap: 16px; }
+  .print-layout select { width: 100%; margin: 4px 0 12px; font: inherit; }
+  .print-preview { min-width: 0; }
+  .print-preview p { margin: 0 0 6px; font-size: 0.85em; }
+  .print-preview-viewport { background: #e5edf4; height: 65vh; padding: 12px; overflow: auto; }
+  .print-preview-paper { position: relative; overflow: hidden; outline: 1px solid #75889c; background: white; }
+  .print-preview iframe {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 210mm;
+    height: 297mm;
+    border: 0;
+    background: white;
+    transform-origin: top left;
+  }
+  @media screen and (max-width: 620px) {
+    .print-layout { grid-template-columns: minmax(0, 1fr); }
+    .print-preview-viewport { height: 45vh; }
+  }
+  .print-sliders, .print-dialog-actions { display: flex; gap: 8px 14px; flex-wrap: wrap; }
+  .print-sliders label { flex: 1 1 8rem; min-width: 0; }
+  .print-sliders input { display: block; width: 100%; margin: 4px 0 0; }
+  .print-sliders output { font-variant-numeric: tabular-nums; }
+  .print-dialog-actions { justify-content: flex-end; }
+  .print-dialog-actions button { cursor: pointer; }
+  .grammar h3, .grammar h4 { break-after: avoid; }
+  .grammar-preposition { margin: 0 0 2px; font-size: 1em; break-after: avoid; }
+  .giving-preposition { font-weight: 400; }
+  .giving-arrow { margin-inline: 0.3em; }
+  @media screen {
+    .grammar p, .grammar-examples { margin-bottom: 18px; }
+    .grammar-examples li + li { margin-top: 4px; }
+    .grammar-reference td { padding-block: 9px; line-height: 1.55; }
+  }
+  .grammar-examples { padding-inline-start: 1.35em; margin: 0 0 0.7em; }
+  .grammar-examples li { break-inside: avoid; }
+  .grammar-gloss { color: #45576b; font-size: 0.94em; }
+  .grammar-reference { min-width: 0; margin: 0 0 12px; }
+  .grammar-reference th:first-child { width: 15%; }
+  .grammar-reference th:nth-last-child(2):not(:first-child) { width: 23%; }
+  .grammar-reference td[lang="en"] { font-family: "Noto Serif KR", Georgia, serif; }
+  .grammar-reference .grammar-gloss { font-family: "Noto Sans KR", system-ui, sans-serif; }
+  .grammar-reference strong { font-family: "Noto Sans KR", system-ui, sans-serif; }
+  @page { size: A4 portrait; margin: 16mm 5mm 10mm; }
   @media print {
-    body { background: white; font-size: 9pt; line-height: 1.25; }
+    .grammar {
+      break-before: page;
+      font-size: var(--print-grammar-size, 10.5pt);
+      padding-inline: calc(var(--print-grammar-margin, 15mm) - 5mm);
+    }
+    .grammar-reference { font-size: calc(var(--print-grammar-size, 10.5pt) - 1pt); }
+    .grammar-gloss { font-size: inherit; }
+    .grammar h3 { margin: 4pt 0; }
+    .grammar h4 { margin: 5pt 0 3pt; }
+    .grammar p, .grammar-reference, .grammar-examples { margin: 0 0 7pt; }
+    .grammar-reference th, .grammar-reference td { padding-block: 3pt; line-height: 1.35; }
+    .grammar-reference tr { break-inside: avoid; }
+    body { background: white; font-size: 10.5pt; line-height: 1.25; }
     main { padding: 0; }
     .section-title { font-size: 17pt; }
-    .example { font-size: 8.5pt; }
-    .example-word { font-size: 9pt; }
+    .vocabulary-panel {
+      font-size: var(--print-vocabulary-size, 9.5pt);
+      padding-inline: calc(var(--print-vocabulary-margin, 15mm) - 5mm);
+    }
+    .vocabulary-panel table { font-size: inherit; }
+    .reading:not(.script) {
+      font-size: var(--print-reading-size, 10.5pt);
+      padding-inline: calc(var(--print-reading-margin, 15mm) - 5mm);
+    }
+    .reading:not(.script) > p:not(.reading-subtitle) { font-family: "Noto Serif KR", Georgia, serif; }
+    .reading.script {
+      font-size: var(--print-scripts-size, 10.5pt);
+      padding-inline: calc(var(--print-scripts-margin, 15mm) - 5mm);
+    }
     .reading { max-width: none; margin-top: 0; break-before: page; }
     .lesson + .lesson { margin-top: 0; break-before: page; }
-    .lesson-title, .print-button, .audio-controls, .script-repeat { display: none; }
+    .lesson-title, .print-button, .audio-controls, .script-repeat, .print-settings { display: none; }
     .panel-heading { display: block; break-after: avoid; }
     .reading .reading-subtitle { margin: 8pt 0 10pt; font-size: 12pt; }
     p { margin-bottom: 8px; }
@@ -109,10 +184,10 @@
     <div class="heading-actions" role="group" aria-label="Screen text size and print" lang="en">
       <button class="print-button" type="button" id="english-smaller" aria-label="Decrease English text size">a</button>
       <button class="print-button" type="button" id="english-larger" aria-label="Increase English text size">A</button>
-      <button class="print-button" type="button" onclick="window.print()">Print</button>
+      <button class="print-button" type="button" id="open-print-settings" aria-haspopup="dialog">Print</button>
     </div>
   </div>
-    <div class="panel">
+    <div class="panel vocabulary-panel">
       <div class="panel-heading">
         <h2 class="section-title" lang="en">Lesson 6 Vocabulary</h2>
         <div class="audio-controls" role="group" aria-label="Lesson 6 Vocabulary audio" lang="en">
@@ -130,34 +205,34 @@
       <th scope="col">Korean</th>
     </tr></thead>
     <tbody>
-      <tr><th scope="row" lang="en">add</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>추가하다, 첨가하다</td></tr>
-      <tr><th scope="row" lang="en">bowl</th><td lang="en">a round container with an open top for holding food</td><td class="example" lang="en">Mix the vegetables in a big <strong class="example-word">bowl</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>그릇</td></tr>
-      <tr><th scope="row" lang="en">colorful</th><td lang="en">having a lot of different colors</td><td class="example" lang="en">Do you like <strong class="example-word">colorful</strong> clothes?</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>색색의, 알록달록한, 다채로운</td></tr>
-      <tr><th scope="row" lang="en">cut</th><td lang="en">to make into smaller pieces with a sharp tool</td><td class="example" lang="en">He <strong class="example-word">cut</strong> the beef into small pieces.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>자르다</td></tr>
-      <tr><th scope="row" lang="en">dip</th><td lang="en">to put something into a liquid and take it out quickly</td><td class="example" lang="en">She <strong class="example-word">dips</strong> French fries in ketchup.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>살짝 담그다</td></tr>
-      <tr><th scope="row" lang="en">dish</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>요리; 그릇</td></tr>
-      <tr><th scope="row" lang="en">easy</th><td lang="en">not hard to do, not difficult</td><td class="example" lang="en">This puzzle is <strong class="example-word">easy</strong> for me.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>쉬운</td></tr>
-      <tr><th scope="row" lang="en">enjoy</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>즐기다</td></tr>
-      <tr><th scope="row" lang="en">famous</th><td lang="en">known by very many people</td><td class="example" lang="en"><i>The Mona Lisa</i> is a <strong class="example-word">famous</strong> painting.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>유명한</td></tr>
-      <tr><th scope="row" lang="en">fresh</th><td lang="en">newly made or produced</td><td class="example" lang="en">Those vegetables look <strong class="example-word">fresh</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>신선한</td></tr>
-      <tr><th scope="row" lang="en">Hawaiian</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>하와이의, 하와이인의, 하와이어의</td></tr>
-      <tr><th scope="row" lang="en">heat</th><td lang="en">to make something hot or warm</td><td class="example" lang="en">Can you <strong class="example-word">heat</strong> the soup?</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>데우다, 가열하다</td></tr>
-      <tr><th scope="row" lang="en">island</th><td lang="en">an area of land surrounded by water</td><td class="example" lang="en">Jeju-do is a big <strong class="example-word">island</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>섬</td></tr>
-      <tr><th scope="row" lang="en">look</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>~해 보이다; (바라)보다</td></tr>
-      <tr><th scope="row" lang="en">mean</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>의미하다</td></tr>
+      <tr><th scope="row" lang="en">add</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>추가하다, 첨가하다</td></tr>
+      <tr><th scope="row" lang="en">bowl</th><td lang="en">a round container with an open top for holding food</td><td class="example" lang="en">Mix the vegetables in a big <strong class="example-word">bowl</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>그릇</td></tr>
+      <tr><th scope="row" lang="en">colorful</th><td lang="en">having a lot of different colors</td><td class="example" lang="en">Do you like <strong class="example-word">colorful</strong> clothes?</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>색색의, 알록달록한, 다채로운</td></tr>
+      <tr><th scope="row" lang="en">cut</th><td lang="en">to make into smaller pieces with a sharp tool</td><td class="example" lang="en">He <strong class="example-word">cut</strong> the beef into small pieces.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>자르다</td></tr>
+      <tr><th scope="row" lang="en">dip</th><td lang="en">to put something into a liquid and take it out quickly</td><td class="example" lang="en">She <strong class="example-word">dips</strong> French fries in ketchup.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>살짝 담그다</td></tr>
+      <tr><th scope="row" lang="en">dish</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>요리; 그릇</td></tr>
+      <tr><th scope="row" lang="en">easy</th><td lang="en">not hard to do, not difficult</td><td class="example" lang="en">This puzzle is <strong class="example-word">easy</strong> for me.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>쉬운</td></tr>
+      <tr><th scope="row" lang="en">enjoy</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>즐기다</td></tr>
+      <tr><th scope="row" lang="en">famous</th><td lang="en">known by very many people</td><td class="example" lang="en"><i>The Mona Lisa</i> is a <strong class="example-word">famous</strong> painting.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>유명한</td></tr>
+      <tr><th scope="row" lang="en">fresh</th><td lang="en">newly made or produced</td><td class="example" lang="en">Those vegetables look <strong class="example-word">fresh</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>신선한</td></tr>
+      <tr><th scope="row" lang="en">Hawaiian</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>하와이의, 하와이인의, 하와이어의</td></tr>
+      <tr><th scope="row" lang="en">heat</th><td lang="en">to make something hot or warm</td><td class="example" lang="en">Can you <strong class="example-word">heat</strong> the soup?</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>데우다, 가열하다</td></tr>
+      <tr><th scope="row" lang="en">island</th><td lang="en">an area of land surrounded by water</td><td class="example" lang="en">Jeju-do is a big <strong class="example-word">island</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>섬</td></tr>
+      <tr><th scope="row" lang="en">look</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>~해 보이다; (바라)보다</td></tr>
+      <tr><th scope="row" lang="en">mean</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>의미하다</td></tr>
       <tr><th scope="row" lang="en">pick up</th><td lang="en"></td><td lang="en"></td><td>~을 집다[줍다]</td></tr>
-      <tr><th scope="row" lang="en">piece</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>조각</td></tr>
-      <tr><th scope="row" lang="en">popular</th><td lang="en">liked by many people</td><td class="example" lang="en"><i>Frozen</i> is a <strong class="example-word">popular</strong> movie.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>인기 있는</td></tr>
-      <tr><th scope="row" lang="en">pot</th><td lang="en">a deep and round container used for cooking</td><td class="example" lang="en">My grandmother has an old <strong class="example-word">pot</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>냄비, 솥</td></tr>
-      <tr><th scope="row" lang="en">salad</th><td lang="en">vegetables mixed together for eating</td><td class="example" lang="en">She put some tomatoes in her <strong class="example-word">salad</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>샐러드</td></tr>
-      <tr><th scope="row" lang="en">shrimp</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>새우</td></tr>
-      <tr><th scope="row" lang="en">smell</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>냄새가 나다</td></tr>
-      <tr><th scope="row" lang="en">sour</th><td lang="en">having a taste like that of a lemon</td><td class="example" lang="en">This candy is too <strong class="example-word">sour</strong> for me.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>신맛의</td></tr>
-      <tr><th scope="row" lang="en">spicy</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>매운</td></tr>
-      <tr><th scope="row" lang="en">taste</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>맛이 나다</td></tr>
-      <tr><th scope="row" lang="en">tasty</th><td lang="en">pleasing to taste</td><td class="example" lang="en">Josh&#x27;s sandwiches were very <strong class="example-word">tasty</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>맛있는</td></tr>
-      <tr><th scope="row" lang="en">Thai</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>태국의, 태국인의, 태국어의</td></tr>
-      <tr><th scope="row" lang="en">weather</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>날씨</td></tr>
+      <tr><th scope="row" lang="en">piece</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>조각</td></tr>
+      <tr><th scope="row" lang="en">popular</th><td lang="en">liked by many people</td><td class="example" lang="en"><i>Frozen</i> is a <strong class="example-word">popular</strong> movie.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>인기 있는</td></tr>
+      <tr><th scope="row" lang="en">pot</th><td lang="en">a deep and round container used for cooking</td><td class="example" lang="en">My grandmother has an old <strong class="example-word">pot</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>냄비, 솥</td></tr>
+      <tr><th scope="row" lang="en">salad</th><td lang="en">vegetables mixed together for eating</td><td class="example" lang="en">She put some tomatoes in her <strong class="example-word">salad</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>샐러드</td></tr>
+      <tr><th scope="row" lang="en">shrimp</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>새우</td></tr>
+      <tr><th scope="row" lang="en">smell</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>냄새가 나다</td></tr>
+      <tr><th scope="row" lang="en">sour</th><td lang="en">having a taste like that of a lemon</td><td class="example" lang="en">This candy is too <strong class="example-word">sour</strong> for me.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>신맛의</td></tr>
+      <tr><th scope="row" lang="en">spicy</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>매운</td></tr>
+      <tr><th scope="row" lang="en">taste</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>맛이 나다</td></tr>
+      <tr><th scope="row" lang="en">tasty</th><td lang="en">pleasing to taste</td><td class="example" lang="en">Josh&#x27;s sandwiches were very <strong class="example-word">tasty</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>맛있는</td></tr>
+      <tr><th scope="row" lang="en">Thai</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>태국의, 태국인의, 태국어의</td></tr>
+      <tr><th scope="row" lang="en">weather</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>날씨</td></tr>
     </tbody>
   </table>
   </div>
@@ -224,12 +299,100 @@
       <p><strong>W:</strong> Then, how about the fan dance? It’s a Korean dance.</p>
       <p><strong>B:</strong> Okay! That sounds fun.</p>
     </article>
+    <section class="panel grammar" aria-labelledby="lesson-6-senses">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-6-senses">Lesson 6 Grammar · A</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 6 Grammar · A audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>감각동사</h3>
+      <h4>1. 감각동사 + 형용사</h4>
+      <p>감각동사 뒤에 형용사 보어를 써서 주어의 상태를 설명한다. <span lang="en">look beautiful</span>처럼 우리말로 ‘아름답게’라고 해석해도 영어에서는 형용사를 쓴다.</p>
+      <h4>2. 동사별 예문</h4>
+      <table class="grammar-reference"><thead><tr>
+        <th scope="col">동사</th>
+        <th scope="col">뜻</th>
+        <th scope="col">예문</th>
+      </tr></thead><tbody>
+        <tr><th scope="row">look</th><td>~하게 보이다</td><td lang="en">The cat <strong>looks cute</strong>.<br>Ellen <strong>looks beautiful</strong>.<br>My sister <strong>looks beautiful</strong>.<br>This vegetable <strong>looks fresh</strong>.<br>The toy <strong>looks cute</strong>.<br>Tom <strong>looks tired</strong> today.</td></tr>
+        <tr><th scope="row">sound</th><td>~하게 들리다</td><td lang="en">The song <strong>sounds sad</strong>.<br>The plan <strong>sounds interesting</strong>.</td></tr>
+        <tr><th scope="row">smell</th><td>~한 냄새가 나다</td><td lang="en">Tom yum goong <strong>smells good</strong>.<br>This flower <strong>smells sweet</strong>.<br>The soup <strong>smells good</strong>.<br>The flowers <strong>smell sweet</strong>.</td></tr>
+        <tr><th scope="row">taste</th><td>~한 맛이 나다</td><td lang="en">The dish <strong>tastes spicy</strong>.<br>The potato chips <strong>taste salty</strong>.</td></tr>
+        <tr><th scope="row">feel</th><td>~하게 느껴지다</td><td lang="en">The wind <strong>feels cold</strong>.<br>My dog’s fur <strong>feels soft</strong>.<br>Your sweater <strong>feels soft</strong>.</td></tr>
+      </tbody></table>
+      <h4>3. 감각동사 + like + 명사</h4>
+      <p>형용사 보어는 주어의 상태를 나타내고, <span lang="en">like + 명사(구)</span>는 무엇과 비슷한지 나타낸다. 여기서 <span lang="en">like</span>는 ‘~처럼, ~같은’이라는 뜻의 전치사다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">The cloud <strong>looks like a rabbit</strong>.</span> <span class="grammar-gloss">그 구름은 토끼처럼 보인다.</span></li>
+        <li><span lang="en">This soap <strong>smells like a rose</strong>.</span> <span class="grammar-gloss">이 비누는 장미 같은 향이 난다.</span></li>
+      </ul>
+      <h4>4. very / really / so + 형용사</h4>
+      <p>이 부사들은 형용사 앞에서 상태의 정도를 강조한다. <span lang="en">really good</span>에서 <span lang="en">really</span>가 <span lang="en">good</span>을 강조한다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">This soap <strong>smells really good</strong>.</span> <span class="grammar-gloss">이 비누는 정말 좋은 냄새가 난다.</span></li>
+        <li><span lang="en">The stars <strong>look so bright</strong>.</span> <span class="grammar-gloss">별들이 아주 밝게 보인다.</span></li>
+        <li><span lang="en">She <strong>looks very happy</strong> today.</span> <span class="grammar-gloss">그녀는 오늘 아주 행복해 보인다.</span></li>
+      </ul>
+      <h4>5. -ly로 끝나는 형용사</h4>
+      <p><span lang="en">-ly</span>로 끝나도 형용사인 단어가 있다. 교재의 단어 예시를 보면 명사에 <span lang="en">-ly</span>가 붙어 성질을 나타내는 형용사가 된다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">love → <strong>lovely</strong></span> <span class="grammar-gloss">사랑 → 사랑스러운</span></li>
+        <li><span lang="en">friend → <strong>friendly</strong></span> <span class="grammar-gloss">친구 → 친절한</span></li>
+      </ul>
+    </section>
+    <section class="panel grammar" aria-labelledby="lesson-6-gerunds">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-6-gerunds">Lesson 6 Grammar · B</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 6 Grammar · B audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>동명사</h3>
+      <h4>1. 동명사의 역할</h4>
+      <p><strong>동사원형 + -ing</strong>는 ‘~하기, ~하는 것’이라는 뜻이다. 동명사구 하나를 주어로 쓰면 단수 동사를 쓴다.</p>
+      <table class="grammar-reference"><thead><tr>
+        <th scope="col">역할</th>
+        <th scope="col">예문</th>
+      </tr></thead><tbody>
+        <tr><th scope="row">주어</th><td lang="en"><strong>Playing soccer</strong> is fun.<br><strong>Riding a bike</strong> is exciting.<br><strong>Making a movie</strong> is not easy.<br><strong>Walking every day</strong> is good for your health.<br><strong>Reading books</strong> is fun.<br><strong>Having breakfast</strong> is important.</td></tr>
+        <tr><th scope="row">목적어</th><td lang="en">We enjoy <strong>taking pictures</strong>.<br>He enjoys <strong>reading books</strong>.<br>Thai people enjoy <strong>eating spicy food</strong>.</td></tr>
+        <tr><th scope="row">보어</th><td lang="en">My hobby is <strong>reading books</strong>.<br>Her hobby is <strong>taking pictures</strong>.</td></tr>
+      </tbody></table>
+      <h4>2. 동명사를 목적어로 쓰는 동사</h4>
+      <table class="grammar-reference"><thead><tr>
+        <th scope="col">동사</th>
+        <th scope="col">예문</th>
+      </tr></thead><tbody>
+        <tr><th scope="row">enjoy</th><td lang="en">I don’t enjoy <strong>playing soccer</strong>.<br>Do you enjoy <strong>learning a new language</strong>?<br>Did you enjoy <strong>playing basketball</strong> after lunch?<br>She enjoys <strong>reading comic books</strong>.</td></tr>
+        <tr><th scope="row">keep</th><td lang="en">Brian will keep <strong>studying science</strong>.<br>Nick kept <strong>sitting on the bench</strong> to enjoy the sun.</td></tr>
+        <tr><th scope="row">finish</th><td lang="en">Jason finished <strong>taking a shower</strong>.<br>John finished <strong>cleaning the kitchen</strong>.<br>Andy didn’t finish <strong>cleaning his room</strong>.<br>I want to finish <strong>reading this book</strong> by Monday.<br>Did you finish <strong>doing your homework</strong>?</td></tr>
+        <tr><th scope="row">stop</th><td lang="en">You should stop <strong>eating food</strong> too fast.<br>I stopped <strong>eating too many sweets</strong>.<br>They stopped <strong>cooking pasta</strong>.</td></tr>
+        <tr><th scope="row">avoid</th><td lang="en">Avoid <strong>swimming in deep water</strong>.</td></tr>
+        <tr><th scope="row">mind</th><td lang="en">We don’t mind <strong>going early</strong>.</td></tr>
+        <tr><th scope="row">give up</th><td lang="en">She didn’t give up <strong>studying math</strong>.<br>I will never give up <strong>looking for my phone</strong>.<br>Don’t give up <strong>learning Spanish</strong>.</td></tr>
+      </tbody></table>
+      <h4>3. stop doing / stop to do</h4>
+      <p><span lang="en">stop doing</span>에서 동명사는 그만둔 행동을 나타낸다. <span lang="en">stop to do</span>에서 <span lang="en">to</span>부정사는 멈춘 목적을 나타낸다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">She stopped <strong>drinking soda</strong>.</span> <span class="grammar-gloss">그녀는 탄산음료를 마시는 것을 그만뒀다.</span></li>
+        <li><span lang="en">She stopped <strong>to drink soda</strong>.</span> <span class="grammar-gloss">그녀는 탄산음료를 마시기 위해 하던 일을 멈췄다.</span></li>
+      </ul>
+      <h4>4. 동명사와 to부정사를 둘 다 쓰는 동사</h4>
+      <p><span lang="en">like, love, begin, start</span>는 동명사와 <span lang="en">to</span>부정사를 모두 목적어로 쓸 수 있다. 아래 노래 예문은 두 형태 모두 ‘노래하는 것을 좋아한다’라는 뜻이다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">I like <strong>playing baseball</strong>.</span> <span class="grammar-gloss">나는 야구하는 것을 좋아한다.</span></li>
+        <li><span lang="en">She likes <strong>to sing</strong>.</span> <span class="grammar-gloss">그녀는 노래하는 것을 좋아한다.</span></li>
+        <li><span lang="en">She likes <strong>singing</strong>.</span> <span class="grammar-gloss">그녀는 노래하는 것을 좋아한다.</span></li>
+        <li><span lang="en">We started <strong>building our new house</strong>.</span> <span class="grammar-gloss">우리는 새집을 짓기 시작했다.</span></li>
+      </ul>
+    </section>
   </section>
   <section class="lesson">
     <div class="heading">
     <h1 class="section-title lesson-title" lang="en">Lesson 7 Think Big, Be Creative!</h1>
   </div>
-    <div class="panel">
+    <div class="panel vocabulary-panel">
       <div class="panel-heading">
         <h2 class="section-title" lang="en">Lesson 7 Vocabulary</h2>
         <div class="audio-controls" role="group" aria-label="Lesson 7 Vocabulary audio" lang="en">
@@ -247,34 +410,34 @@
       <th scope="col">Korean</th>
     </tr></thead>
     <tbody>
-      <tr><th scope="row" lang="en">accident</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>사고</td></tr>
-      <tr><th scope="row" lang="en">anyone</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="대명사" aria-label="대명사">대</abbr>누구, 누구나</td></tr>
-      <tr><th scope="row" lang="en">artist</th><td lang="en">a person who creates art</td><td class="example" lang="en">Suji wants to be an <strong class="example-word">artist</strong> in the future.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>화가, 예술가</td></tr>
-      <tr><th scope="row" lang="en">become</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>~이 되다　*과거형 became</td></tr>
-      <tr><th scope="row" lang="en">bright</th><td lang="en">having a very light and strong color</td><td class="example" lang="en">The girl wears a <strong class="example-word">bright</strong> yellow dress.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>밝은</td></tr>
-      <tr><th scope="row" lang="en">common</th><td lang="en">shared by two or more people</td><td class="example" lang="en">Soccer is our <strong class="example-word">common</strong> interest.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>공동의, 공통의; 흔한</td></tr>
-      <tr><th scope="row" lang="en">different</th><td lang="en">not the same</td><td class="example" lang="en">Our shoes are in <strong class="example-word">different</strong> colors.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>다른 (↔ same)</td></tr>
-      <tr><th scope="row" lang="en">Dutch</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>네덜란드의, 네덜란드인[어]의</td></tr>
-      <tr><th scope="row" lang="en">expensive</th><td lang="en">costing a lot of money</td><td class="example" lang="en">My uncle bought an <strong class="example-word">expensive</strong> smartphone.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>비싼</td></tr>
+      <tr><th scope="row" lang="en">accident</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>사고</td></tr>
+      <tr><th scope="row" lang="en">anyone</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="대명사" aria-label="대명사" lang="en">pron.</abbr>누구, 누구나</td></tr>
+      <tr><th scope="row" lang="en">artist</th><td lang="en">a person who creates art</td><td class="example" lang="en">Suji wants to be an <strong class="example-word">artist</strong> in the future.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>화가, 예술가</td></tr>
+      <tr><th scope="row" lang="en">become</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>~이 되다　*과거형 became</td></tr>
+      <tr><th scope="row" lang="en">bright</th><td lang="en">having a very light and strong color</td><td class="example" lang="en">The girl wears a <strong class="example-word">bright</strong> yellow dress.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>밝은</td></tr>
+      <tr><th scope="row" lang="en">common</th><td lang="en">shared by two or more people</td><td class="example" lang="en">Soccer is our <strong class="example-word">common</strong> interest.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>공동의, 공통의; 흔한</td></tr>
+      <tr><th scope="row" lang="en">different</th><td lang="en">not the same</td><td class="example" lang="en">Our shoes are in <strong class="example-word">different</strong> colors.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>다른 (↔ same)</td></tr>
+      <tr><th scope="row" lang="en">Dutch</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>네덜란드의, 네덜란드인[어]의</td></tr>
+      <tr><th scope="row" lang="en">expensive</th><td lang="en">costing a lot of money</td><td class="example" lang="en">My uncle bought an <strong class="example-word">expensive</strong> smartphone.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>비싼</td></tr>
       <tr><th scope="row" lang="en">find out</th><td lang="en"></td><td lang="en"></td><td>알아내다</td></tr>
       <tr><th scope="row" lang="en">for a long time</th><td lang="en"></td><td lang="en"></td><td>오랫동안</td></tr>
       <tr><th scope="row" lang="en">get well</th><td lang="en"></td><td lang="en"></td><td>나아지다, 회복하다</td></tr>
-      <tr><th scope="row" lang="en">heart</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>마음; 심장</td></tr>
-      <tr><th scope="row" lang="en">herself</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="대명사" aria-label="대명사">대</abbr>그녀 자신</td></tr>
-      <tr><th scope="row" lang="en">lifetime</th><td lang="en">the time during which a person is alive</td><td class="example" lang="en">The scientist spent his <strong class="example-word">lifetime</strong> studying the stars.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>일생, 평생, 생애</td></tr>
+      <tr><th scope="row" lang="en">heart</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>마음; 심장</td></tr>
+      <tr><th scope="row" lang="en">herself</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="대명사" aria-label="대명사" lang="en">pron.</abbr>그녀 자신</td></tr>
+      <tr><th scope="row" lang="en">lifetime</th><td lang="en">the time during which a person is alive</td><td class="example" lang="en">The scientist spent his <strong class="example-word">lifetime</strong> studying the stars.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>일생, 평생, 생애</td></tr>
       <tr><th scope="row" lang="en">look like</th><td lang="en"></td><td lang="en"></td><td>~처럼 보이다</td></tr>
-      <tr><th scope="row" lang="en">move</th><td lang="en">to go from one place to another</td><td class="example" lang="en">He <strong class="example-word">moved</strong> to Busan last year.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>이사하다, 옮기다</td></tr>
-      <tr><th scope="row" lang="en">other</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="대명사" aria-label="대명사">대</abbr>다른 것[사람]</td></tr>
-      <tr><th scope="row" lang="en">paint</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>그리다</td></tr>
-      <tr><th scope="row" lang="en">reason</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>이유</td></tr>
-      <tr><th scope="row" lang="en">self-portrait</th><td lang="en">a portrait of oneself done by oneself</td><td class="example" lang="en">I drew a <strong class="example-word">self-portrait</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>자화상</td></tr>
-      <tr><th scope="row" lang="en">sick</th><td lang="en">not well or healthy</td><td class="example" lang="en">He was very <strong class="example-word">sick</strong> yesterday.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>아픈</td></tr>
-      <tr><th scope="row" lang="en">start</th><td lang="en">to begin doing something</td><td class="example" lang="en">She <strong class="example-word">started</strong> to study Spanish.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>시작하다</td></tr>
-      <tr><th scope="row" lang="en">stay</th><td lang="en">to remain in the same place</td><td class="example" lang="en">How long will you <strong class="example-word">stay</strong> in the hotel?</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>머물다</td></tr>
-      <tr><th scope="row" lang="en">terrible</th><td lang="en">very bad or unpleasant</td><td class="example" lang="en">The food smelled <strong class="example-word">terrible</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>끔찍한, 지독한</td></tr>
-      <tr><th scope="row" lang="en">think</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>생각하다　*과거형 thought</td></tr>
-      <tr><th scope="row" lang="en">touch</th><td lang="en">to make someone emotional</td><td class="example" lang="en">His story <strong class="example-word">touches</strong> us all.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>감동시키다; 만지다</td></tr>
-      <tr><th scope="row" lang="en">weak</th><td lang="en">having little power or force</td><td class="example" lang="en">He was born <strong class="example-word">weak</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>약한 (↔ strong)</td></tr>
+      <tr><th scope="row" lang="en">move</th><td lang="en">to go from one place to another</td><td class="example" lang="en">He <strong class="example-word">moved</strong> to Busan last year.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>이사하다, 옮기다</td></tr>
+      <tr><th scope="row" lang="en">other</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="대명사" aria-label="대명사" lang="en">pron.</abbr>다른 것[사람]</td></tr>
+      <tr><th scope="row" lang="en">paint</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>그리다</td></tr>
+      <tr><th scope="row" lang="en">reason</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>이유</td></tr>
+      <tr><th scope="row" lang="en">self-portrait</th><td lang="en">a portrait of oneself done by oneself</td><td class="example" lang="en">I drew a <strong class="example-word">self-portrait</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>자화상</td></tr>
+      <tr><th scope="row" lang="en">sick</th><td lang="en">not well or healthy</td><td class="example" lang="en">He was very <strong class="example-word">sick</strong> yesterday.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>아픈</td></tr>
+      <tr><th scope="row" lang="en">start</th><td lang="en">to begin doing something</td><td class="example" lang="en">She <strong class="example-word">started</strong> to study Spanish.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>시작하다</td></tr>
+      <tr><th scope="row" lang="en">stay</th><td lang="en">to remain in the same place</td><td class="example" lang="en">How long will you <strong class="example-word">stay</strong> in the hotel?</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>머물다</td></tr>
+      <tr><th scope="row" lang="en">terrible</th><td lang="en">very bad or unpleasant</td><td class="example" lang="en">The food smelled <strong class="example-word">terrible</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>끔찍한, 지독한</td></tr>
+      <tr><th scope="row" lang="en">think</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>생각하다　*과거형 thought</td></tr>
+      <tr><th scope="row" lang="en">touch</th><td lang="en">to make someone emotional</td><td class="example" lang="en">His story <strong class="example-word">touches</strong> us all.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>감동시키다; 만지다</td></tr>
+      <tr><th scope="row" lang="en">weak</th><td lang="en">having little power or force</td><td class="example" lang="en">He was born <strong class="example-word">weak</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>약한 (↔ strong)</td></tr>
     </tbody>
   </table>
   </div>
@@ -346,12 +509,108 @@
       <p><strong>B:</strong> Really? Why do you think so?</p>
       <p><strong>G:</strong> Because it’s different from Korean.</p>
     </article>
+    <section class="panel grammar" aria-labelledby="lesson-7-comparatives">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-7-comparatives">Lesson 7 Grammar · A</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 7 Grammar · A audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>비교급</h3>
+      <h4>1. 뜻과 문장 구조</h4>
+      <p>두 대상을 비교할 때 <strong>형용사·부사의 비교급 + than + 비교 대상</strong>을 쓴다. ‘~보다 더 …하다’ 또는 ‘~보다 더 …하게’라는 뜻이다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">Tom is <strong>older than</strong> Mike.</span> <span class="grammar-gloss">Tom은 Mike보다 나이가 더 많다.</span></li>
+        <li><span lang="en">I’m <strong>taller than</strong> my sister.</span> <span class="grammar-gloss">나는 내 여동생보다 키가 더 크다.</span></li>
+        <li><span lang="en">An airplane is <strong>faster than</strong> a car.</span> <span class="grammar-gloss">비행기는 자동차보다 더 빠르다.</span></li>
+        <li><span lang="en">Busan is <strong>hotter than</strong> Sokcho.</span> <span class="grammar-gloss">부산은 속초보다 더 덥다.</span></li>
+        <li><span lang="en">The movie is <strong>more famous than</strong> the book.</span> <span class="grammar-gloss">그 영화는 그 책보다 더 유명하다.</span></li>
+        <li><span lang="en">Jiwoo is <strong>older than</strong> Amy.</span> <span class="grammar-gloss">지우는 Amy보다 나이가 더 많다.</span></li>
+        <li><span lang="en">I’m <strong>taller than</strong> my mom.</span> <span class="grammar-gloss">나는 우리 엄마보다 키가 더 크다.</span></li>
+      </ul>
+      <h4>2. 비교급 만드는 법</h4>
+      <p>짧은 형용사·부사는 주로 <strong>-er</strong>를 붙이고, 긴 형용사·부사는 주로 앞에 <strong>more</strong>를 쓴다. 불규칙형은 따로 익힌다.</p>
+      <table class="grammar-reference"><thead><tr><th scope="col">규칙</th><th scope="col">원급 → 비교급</th></tr></thead><tbody>
+        <tr><th scope="row">-er 붙이기</th><td lang="en">tall → taller, old → older, long → longer</td></tr>
+        <tr><th scope="row">-e로 끝나면 -r</th><td lang="en">large → larger, close → closer</td></tr>
+        <tr><th scope="row">자음 + y는 -ier</th><td lang="en">busy → busier, easy → easier, heavy → heavier, happy → happier, early → earlier</td></tr>
+        <tr><th scope="row">짧은 모음 + 끝 자음</th><td lang="en">big → bigger, hot → hotter</td></tr>
+        <tr><th scope="row">more + 원급</th><td lang="en">famous → more famous, beautiful → more beautiful, exciting → more exciting, important → more important, expensive → more expensive, useful → more useful</td></tr>
+        <tr><th scope="row">불규칙</th><td lang="en">good / well → better, bad / ill → worse, many / much → more, little → less</td></tr>
+      </tbody></table>
+      <h4>3. 형태별 완성 예문</h4>
+      <p>끝 자음을 한 번 더 쓰는 형태, <span lang="en">-ier</span>, <span lang="en">more</span>, 불규칙형이 문장에서 어떻게 쓰이는지 살펴본다.</p>
+      <table class="grammar-reference"><thead><tr><th scope="col">비교급</th><th scope="col">예문</th></tr></thead><tbody>
+        <tr><th scope="row">-er / -ier</th><td lang="en">This tree is <strong>taller than</strong> that tree.<br>A car is <strong>heavier than</strong> a bike.<br>Mr. Brown is <strong>busier than</strong> his brother.<br>This puzzle is <strong>easier than</strong> that one.<br>My mother is <strong>busier than</strong> my father.<br>I get up <strong>earlier than</strong> Nick.</td></tr>
+        <tr><th scope="row">끝 자음 반복</th><td lang="en">A basketball is <strong>bigger than</strong> a baseball.<br>This dog is <strong>bigger than</strong> that dog.<br>Today is <strong>hotter than</strong> yesterday.<br>A lion is <strong>bigger than</strong> a cat.</td></tr>
+        <tr><th scope="row">more + 원급</th><td lang="en">Health is <strong>more important than</strong> money.<br>Swimming is <strong>more exciting than</strong> riding a bike.<br>A rose is <strong>more beautiful than</strong> a lily.<br>She is <strong>more famous than</strong> her sister.<br>This flower is <strong>more beautiful than</strong> that one.<br>This tool is <strong>more useful than</strong> that one.</td></tr>
+        <tr><th scope="row">불규칙</th><td lang="en">My math grade is <strong>worse than</strong> my English grade.<br>I have <strong>less money than</strong> you.</td></tr>
+      </tbody></table>      <ul class="grammar-examples">
+        <li><span lang="en">An elephant is <strong>heavier than</strong> a horse.</span> <span class="grammar-gloss">코끼리는 말보다 더 무겁다.</span></li>
+      </ul>
+      <h4>4. 비교급 강조</h4>
+      <p><span lang="en">much, far, even, still, a lot</span> 등을 비교급 앞에 쓰면 차이를 강조할 수 있다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">The sun is <strong>much bigger than</strong> the earth.</span> <span class="grammar-gloss">태양은 지구보다 훨씬 더 크다.</span></li>
+      </ul>
+    </section>
+    <section class="panel grammar" aria-labelledby="lesson-7-when">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-7-when">Lesson 7 Grammar · B</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 7 Grammar · B audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>접속사 when</h3>
+      <h4>1. 뜻과 형태</h4>
+      <p>접속사 <span lang="en">when</span>은 ‘~할 때’라는 뜻의 시간 부사절을 이끈다. <strong>when + 주어 + 동사</strong>가 주절의 일이 언제 일어나는지 알려 준다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>When she was a child</strong>, she loved dinosaurs.</span> <span class="grammar-gloss">그녀는 아이였을 때 공룡을 아주 좋아했다.</span></li>
+        <li><span lang="en"><strong>When he was 33</strong>, he moved to Paris.</span> <span class="grammar-gloss">그가 33살이었을 때, 그는 파리로 이사했다.</span></li>
+        <li><span lang="en"><strong>When she was six years old</strong>, she was sick.</span> <span class="grammar-gloss">그녀가 여섯 살이었을 때, 그녀는 아팠다.</span></li>
+        <li><span lang="en">I saw the sun <strong>when I woke up</strong>.</span> <span class="grammar-gloss">내가 일어났을 때 나는 해를 보았다.</span></li>
+      </ul>
+      <h4>2. when절의 위치와 쉼표</h4>
+      <p><span lang="en">when</span>절을 문장 앞에 두면 절 끝에 쉼표를 쓴다. 문장 뒤에 두면 일반적으로 쉼표를 쓰지 않는다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>When I study</strong>, I don’t listen to music.</span> <span class="grammar-gloss">나는 공부할 때 음악을 듣지 않는다.</span></li>
+        <li><span lang="en">I don’t listen to music <strong>when I study</strong>.</span></li>
+        <li><span lang="en"><strong>When I was young</strong>, I was short.</span> <span class="grammar-gloss">내가 어렸을 때 나는 키가 작았다.</span></li>
+        <li><span lang="en">I never listen to music <strong>when I study</strong>.</span> <span class="grammar-gloss">나는 공부할 때 절대 음악을 듣지 않는다.</span></li>
+        <li><span lang="en"><strong>When I was young</strong>, I liked to play soccer.</span></li>
+        <li><span lang="en"><strong>When she eats desserts</strong>, she is happy.</span></li>
+        <li><span lang="en"><strong>When we won the game</strong>, we were very excited.</span></li>
+        <li><span lang="en">He saw the Eiffel Tower <strong>when he visited Paris</strong>.</span></li>
+        <li><span lang="en">She always cries <strong>when she watches sad movies</strong>.</span></li>
+        <li><span lang="en">I felt sad <strong>when I heard the news</strong>.</span></li>
+        <li><span lang="en">I drink hot tea <strong>when I catch a cold</strong>.</span></li>
+        <li><span lang="en"><strong>When he was ten years old</strong>, he wanted to be a singer.</span></li>
+        <li><span lang="en"><strong>When he was young</strong>, he lived in London.</span></li>
+        <li><span lang="en"><strong>When I have free time</strong>, I usually play chess.</span></li>
+        <li><span lang="en">We were watching TV <strong>when Sam came home</strong>.</span></li>
+      </ul>
+      <h4>3. 미래를 나타내는 when절</h4>
+      <p>시간을 나타내는 <span lang="en">when</span>절에서는 미래의 일을 말할 때도 현재시제를 쓴다. 주절에는 <span lang="en">will</span>을 쓸 수 있다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>When he comes back</strong>, we will have a party.</span> <span class="grammar-gloss">그가 돌아올 때, 우리는 파티를 열 것이다.</span></li>
+        <li><span lang="en"><strong>When I grow up</strong>, I will be a doctor.</span> <span class="grammar-gloss">내가 자라면, 나는 의사가 될 것이다.</span></li>
+        <li><span lang="en">We will have a party <strong>when he arrives</strong>.</span></li>
+        <li><span lang="en"><strong>When you leave the classroom</strong>, please turn off the lights.</span></li>
+      </ul>
+      <h4>4. 의문사 when</h4>
+      <p>질문에서 <span lang="en">when</span>은 ‘언제’라는 뜻이다. 미래를 묻는 질문에는 <span lang="en">will</span>을 쓸 수 있다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>When</strong> will you come back?</span> <span class="grammar-gloss">너는 언제 돌아올 거니?</span></li>
+        <li><span lang="en"><strong>When</strong> is your birthday?</span> <span class="grammar-gloss">너의 생일은 언제니?</span></li>
+        <li><span lang="en"><strong>When</strong> does the vacation start?</span> <span class="grammar-gloss">방학은 언제 시작되니?</span></li>
+      </ul>
+    </section>
   </section>
   <section class="lesson">
     <div class="heading">
     <h1 class="section-title lesson-title" lang="en">Lesson 8 Winter Is Coming!</h1>
   </div>
-    <div class="panel">
+    <div class="panel vocabulary-panel">
       <div class="panel-heading">
         <h2 class="section-title" lang="en">Lesson 8 Vocabulary</h2>
         <div class="audio-controls" role="group" aria-label="Lesson 8 Vocabulary audio" lang="en">
@@ -369,34 +628,34 @@
       <th scope="col">Korean</th>
     </tr></thead>
     <tbody>
-      <tr><th scope="row" lang="en">agree</th><td lang="en">to have the same opinion</td><td class="example" lang="en">We <strong class="example-word">agree</strong> on her opinion.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>동의하다</td></tr>
-      <tr><th scope="row" lang="en">answer</th><td lang="en">to say something when someone asks you a question</td><td class="example" lang="en">I couldn&#x27;t <strong class="example-word">answer</strong> the question.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>대답하다 <abbr class="pos" title="명사" aria-label="명사">명</abbr>대답</td></tr>
-      <tr><th scope="row" lang="en">ask</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>묻다; 부탁하다</td></tr>
-      <tr><th scope="row" lang="en">beginning</th><td lang="en">a starting point</td><td class="example" lang="en">The <strong class="example-word">beginning</strong> of the movie was exciting.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>처음, 시작</td></tr>
-      <tr><th scope="row" lang="en">believe</th><td lang="en">to accept that something is true</td><td class="example" lang="en">She <strong class="example-word">believes</strong> that there is a Santa Claus.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>믿다</td></tr>
-      <tr><th scope="row" lang="en">borrow</th><td lang="en">to use something that belongs to someone else before returning it</td><td class="example" lang="en">I <strong class="example-word">borrowed</strong> a book from the library.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>빌리다</td></tr>
+      <tr><th scope="row" lang="en">agree</th><td lang="en">to have the same opinion</td><td class="example" lang="en">We <strong class="example-word">agree</strong> on her opinion.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>동의하다</td></tr>
+      <tr><th scope="row" lang="en">answer</th><td lang="en">to say something when someone asks you a question</td><td class="example" lang="en">I couldn&#x27;t <strong class="example-word">answer</strong> the question.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>대답하다 <abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>대답</td></tr>
+      <tr><th scope="row" lang="en">ask</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>묻다; 부탁하다</td></tr>
+      <tr><th scope="row" lang="en">beginning</th><td lang="en">a starting point</td><td class="example" lang="en">The <strong class="example-word">beginning</strong> of the movie was exciting.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>처음, 시작</td></tr>
+      <tr><th scope="row" lang="en">believe</th><td lang="en">to accept that something is true</td><td class="example" lang="en">She <strong class="example-word">believes</strong> that there is a Santa Claus.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>믿다</td></tr>
+      <tr><th scope="row" lang="en">borrow</th><td lang="en">to use something that belongs to someone else before returning it</td><td class="example" lang="en">I <strong class="example-word">borrowed</strong> a book from the library.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>빌리다</td></tr>
       <tr><th scope="row" lang="en">by the end of</th><td lang="en"></td><td lang="en"></td><td>~ 끝 무렵에</td></tr>
-      <tr><th scope="row" lang="en">call</th><td lang="en">to tell someone to come</td><td class="example" lang="en">The coach will <strong class="example-word">call</strong> the players for practice.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>부르다; 전화하다</td></tr>
-      <tr><th scope="row" lang="en">class</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>수업; 학급</td></tr>
-      <tr><th scope="row" lang="en">classmate</th><td lang="en">a person who is in the same class</td><td class="example" lang="en">Alex is my <strong class="example-word">classmate</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>학급 친구</td></tr>
-      <tr><th scope="row" lang="en">dictionary</th><td lang="en">a book that has a list of words and explains their meanings</td><td class="example" lang="en">I found the word in the <strong class="example-word">dictionary</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>사전</td></tr>
-      <tr><th scope="row" lang="en">end</th><td lang="en">the last part of a period of time, an event, or a story</td><td class="example" lang="en">Where is the <strong class="example-word">end</strong> of the line?</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>끝</td></tr>
-      <tr><th scope="row" lang="en">forget</th><td lang="en">be unable to remember</td><td class="example" lang="en">Don&#x27;t <strong class="example-word">forget</strong> about your homework.</td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>잊다　*과거형: forgot</td></tr>
-      <tr><th scope="row" lang="en">grade</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>학년</td></tr>
-      <tr><th scope="row" lang="en">graduate</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>졸업하다</td></tr>
-      <tr><th scope="row" lang="en">meaning</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>의미</td></tr>
-      <tr><th scope="row" lang="en">note</th><td lang="en">a short piece of writing</td><td class="example" lang="en">Mom left a <strong class="example-word">note</strong> on the table.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>메모, 쪽지</td></tr>
-      <tr><th scope="row" lang="en">package</th><td lang="en">a box or an envelope that is sent by mail</td><td class="example" lang="en">This <strong class="example-word">package</strong> is for you.</td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>소포</td></tr>
-      <tr><th scope="row" lang="en">pass</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>(시간이) 흐르다; 지나가다</td></tr>
+      <tr><th scope="row" lang="en">call</th><td lang="en">to tell someone to come</td><td class="example" lang="en">The coach will <strong class="example-word">call</strong> the players for practice.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>부르다; 전화하다</td></tr>
+      <tr><th scope="row" lang="en">class</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>수업; 학급</td></tr>
+      <tr><th scope="row" lang="en">classmate</th><td lang="en">a person who is in the same class</td><td class="example" lang="en">Alex is my <strong class="example-word">classmate</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>학급 친구</td></tr>
+      <tr><th scope="row" lang="en">dictionary</th><td lang="en">a book that has a list of words and explains their meanings</td><td class="example" lang="en">I found the word in the <strong class="example-word">dictionary</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>사전</td></tr>
+      <tr><th scope="row" lang="en">end</th><td lang="en">the last part of a period of time, an event, or a story</td><td class="example" lang="en">Where is the <strong class="example-word">end</strong> of the line?</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>끝</td></tr>
+      <tr><th scope="row" lang="en">forget</th><td lang="en">be unable to remember</td><td class="example" lang="en">Don&#x27;t <strong class="example-word">forget</strong> about your homework.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>잊다　*과거형: forgot</td></tr>
+      <tr><th scope="row" lang="en">grade</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>학년</td></tr>
+      <tr><th scope="row" lang="en">graduate</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>졸업하다</td></tr>
+      <tr><th scope="row" lang="en">meaning</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>의미</td></tr>
+      <tr><th scope="row" lang="en">note</th><td lang="en">a short piece of writing</td><td class="example" lang="en">Mom left a <strong class="example-word">note</strong> on the table.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>메모, 쪽지</td></tr>
+      <tr><th scope="row" lang="en">package</th><td lang="en">a box or an envelope that is sent by mail</td><td class="example" lang="en">This <strong class="example-word">package</strong> is for you.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>소포</td></tr>
+      <tr><th scope="row" lang="en">pass</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>(시간이) 흐르다; 지나가다</td></tr>
       <tr><th scope="row" lang="en">play a role</th><td lang="en"></td><td lang="en"></td><td>역할을 하다, 한 몫을 하다</td></tr>
-      <tr><th scope="row" lang="en">real</th><td lang="en">actually existing or happening</td><td class="example" lang="en">This toy looks like a <strong class="example-word">real</strong> rabbit.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>진짜의</td></tr>
-      <tr><th scope="row" lang="en">receive</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>받다</td></tr>
-      <tr><th scope="row" lang="en">role</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>역할</td></tr>
-      <tr><th scope="row" lang="en">street</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사">명</abbr>거리, 도로</td></tr>
+      <tr><th scope="row" lang="en">real</th><td lang="en">actually existing or happening</td><td class="example" lang="en">This toy looks like a <strong class="example-word">real</strong> rabbit.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>진짜의</td></tr>
+      <tr><th scope="row" lang="en">receive</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>받다</td></tr>
+      <tr><th scope="row" lang="en">role</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>역할</td></tr>
+      <tr><th scope="row" lang="en">street</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>거리, 도로</td></tr>
       <tr><th scope="row" lang="en">take out</th><td lang="en"></td><td lang="en"></td><td>꺼내다　*과거형: took out</td></tr>
-      <tr><th scope="row" lang="en">understand</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>이해하다</td></tr>
-      <tr><th scope="row" lang="en">use</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사">동</abbr>사용하다</td></tr>
-      <tr><th scope="row" lang="en">whole</th><td lang="en">complete or full</td><td class="example" lang="en">She read the <strong class="example-word">whole</strong> book in one day.</td><td><abbr class="pos" title="형용사" aria-label="형용사">형</abbr>전체의, 모든</td></tr>
+      <tr><th scope="row" lang="en">understand</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>이해하다</td></tr>
+      <tr><th scope="row" lang="en">use</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>사용하다</td></tr>
+      <tr><th scope="row" lang="en">whole</th><td lang="en">complete or full</td><td class="example" lang="en">She read the <strong class="example-word">whole</strong> book in one day.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>전체의, 모든</td></tr>
     </tbody>
   </table>
   </div>
@@ -479,10 +738,351 @@
       <p><strong>B:</strong> It was amazing. I saw my favorite band.</p>
       <p><strong>G:</strong> Really? That’s great!</p>
     </article>
+    <section class="panel grammar" aria-labelledby="lesson-8-giving-verbs">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-8-giving-verbs">Lesson 8 Grammar · A</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 8 Grammar · A audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>수여동사</h3>
+      <h4>1. 4형식의 뜻과 어순</h4>
+      <p><strong>주어 + 수여동사 + 간접목적어 + 직접목적어</strong>는 ‘누구에게 무엇을 (해) 주다’라는 뜻이다. 간접목적어는 받는 사람, 직접목적어는 주는 대상을 나타낸다. 인칭대명사는 <span lang="en">me, him, her, us, them</span> 같은 목적격으로 쓴다.</p>
+      <h4>2. 수여동사별 완성 예문</h4>
+      <p>각 줄에서 4형식과 3형식의 어순을 나란히 비교한다.</p>
+      <table class="grammar-reference"><thead><tr><th scope="col">동사</th><th scope="col">예문</th></tr></thead><tbody>
+        <tr><th scope="row" lang="en">give <small class="giving-preposition">(to)</small></th><td lang="en"><span class="giving-pair">Molly <strong>gave</strong> me a book. <span class="giving-arrow">→</span> Molly <strong>gave</strong> a book <strong>to</strong> me.</span><br><span class="giving-pair">Mike <strong>gave</strong> me a gift. <span class="giving-arrow">→</span> Mike <strong>gave</strong> a gift <strong>to</strong> me.</span><br><span class="giving-pair">I <strong>gave</strong> my friend a gift. <span class="giving-arrow">→</span> I <strong>gave</strong> a gift <strong>to</strong> my friend.</span><br><span class="giving-pair">My friend <strong>gave</strong> me a Christmas card. <span class="giving-arrow">→</span> My friend <strong>gave</strong> a Christmas card <strong>to</strong> me.</span></td></tr>
+        <tr><th scope="row" lang="en">send <small class="giving-preposition">(to)</small></th><td lang="en"><span class="giving-pair">We <strong>sent</strong> him some flowers. <span class="giving-arrow">→</span> We <strong>sent</strong> some flowers <strong>to</strong> him.</span><br><span class="giving-pair">I will <strong>send</strong> you this letter. <span class="giving-arrow">→</span> I will <strong>send</strong> this letter <strong>to</strong> you.</span><br><span class="giving-pair">My uncle <strong>sent</strong> me a Christmas present. <span class="giving-arrow">→</span> My uncle <strong>sent</strong> a Christmas present <strong>to</strong> me.</span><br><span class="giving-pair">I <strong>sent</strong> him a text message. <span class="giving-arrow">→</span> I <strong>sent</strong> a text message <strong>to</strong> him.</span></td></tr>
+        <tr><th scope="row" lang="en">tell <small class="giving-preposition">(to)</small></th><td lang="en"><span class="giving-pair">My dad <strong>tells</strong> me fun stories. <span class="giving-arrow">→</span> My dad <strong>tells</strong> fun stories <strong>to</strong> me.</span><br><span class="giving-pair">She <strong>told</strong> us a story. <span class="giving-arrow">→</span> She <strong>told</strong> a story <strong>to</strong> us.</span><br><span class="giving-pair">He <strong>told</strong> her a secret. <span class="giving-arrow">→</span> He <strong>told</strong> a secret <strong>to</strong> her.</span><br><span class="giving-pair">He <strong>told</strong> her a surprising story. <span class="giving-arrow">→</span> He <strong>told</strong> a surprising story <strong>to</strong> her.</span></td></tr>
+        <tr><th scope="row" lang="en">teach <small class="giving-preposition">(to)</small></th><td lang="en"><span class="giving-pair">Mr. Lee <strong>teaches</strong> us history. <span class="giving-arrow">→</span> Mr. Lee <strong>teaches</strong> history <strong>to</strong> us.</span><br><span class="giving-pair">His father <strong>taught</strong> him French. <span class="giving-arrow">→</span> His father <strong>taught</strong> French <strong>to</strong> him.</span></td></tr>
+        <tr><th scope="row" lang="en">show <small class="giving-preposition">(to)</small></th><td lang="en"><span class="giving-pair">He <strong>showed</strong> us his old pictures. <span class="giving-arrow">→</span> He <strong>showed</strong> his old pictures <strong>to</strong> us.</span><br><span class="giving-pair">She <strong>showed</strong> us a beautiful painting. <span class="giving-arrow">→</span> She <strong>showed</strong> a beautiful painting <strong>to</strong> us.</span></td></tr>
+        <tr><th scope="row" lang="en">write <small class="giving-preposition">(to)</small></th><td lang="en"><span class="giving-pair">My grandmother <strong>wrote</strong> me a card. <span class="giving-arrow">→</span> My grandmother <strong>wrote</strong> a card <strong>to</strong> me.</span></td></tr>
+        <tr><th scope="row" lang="en">buy <small class="giving-preposition">(for)</small></th><td lang="en"><span class="giving-pair">James <strong>bought</strong> her a doll. <span class="giving-arrow">→</span> James <strong>bought</strong> a doll <strong>for</strong> her.</span><br><span class="giving-pair">We <strong>bought</strong> her a bag. <span class="giving-arrow">→</span> We <strong>bought</strong> a bag <strong>for</strong> her.</span><br><span class="giving-pair">My father <strong>bought</strong> me a new bike. <span class="giving-arrow">→</span> My father <strong>bought</strong> a new bike <strong>for</strong> me.</span></td></tr>
+        <tr><th scope="row" lang="en">make <small class="giving-preposition">(for)</small></th><td lang="en"><span class="giving-pair">He <strong>made</strong> her a dress. <span class="giving-arrow">→</span> He <strong>made</strong> a dress <strong>for</strong> her.</span><br><span class="giving-pair">He <strong>made</strong> his dog a toy. <span class="giving-arrow">→</span> He <strong>made</strong> a toy <strong>for</strong> his dog.</span><br><span class="giving-pair">Wendy <strong>made</strong> me chicken soup. <span class="giving-arrow">→</span> Wendy <strong>made</strong> chicken soup <strong>for</strong> me.</span><br><span class="giving-pair">Mom <strong>made</strong> me a sandwich. <span class="giving-arrow">→</span> Mom <strong>made</strong> a sandwich <strong>for</strong> me.</span><br><span class="giving-pair">Her uncle <strong>made</strong> her a toy train. <span class="giving-arrow">→</span> Her uncle <strong>made</strong> a toy train <strong>for</strong> her.</span></td></tr>
+        <tr><th scope="row" lang="en">cook <small class="giving-preposition">(for)</small></th><td lang="en"><span class="giving-pair">Mom <strong>cooked</strong> us dinner. <span class="giving-arrow">→</span> Mom <strong>cooked</strong> dinner <strong>for</strong> us.</span></td></tr>
+        <tr><th scope="row" lang="en">ask <small class="giving-preposition">(of)</small></th><td lang="en"><span class="giving-pair">James <strong>asked</strong> us a question. <span class="giving-arrow">→</span> James <strong>asked</strong> a question <strong>of</strong> us.</span><br><span class="giving-pair">The teacher <strong>asked</strong> the students a question. <span class="giving-arrow">→</span> The teacher <strong>asked</strong> a question <strong>of</strong> the students.</span></td></tr>
+      </tbody></table>
+      <h4>3. 3형식으로 바꾸기</h4>
+      <p><strong>수여동사 + 직접목적어 + to/for/of + 받는 사람</strong> 순서로 쓸 수 있다. <span lang="en">give, send, tell, teach, show, write</span> 등은 <span lang="en">to</span>를, <span lang="en">buy, make, cook</span> 등은 <span lang="en">for</span>를 쓴다. <span lang="en">ask a question</span>의 경우 질문을 받는 사람 앞에 <span lang="en">of</span>를 쓸 수 있다.</p>
+      <h5 class="grammar-preposition" lang="en">to</h5>
+      <ul class="grammar-examples">
+        <li lang="en"><span class="giving-pair">I <strong>gave</strong> her my pen. <span class="giving-arrow">→</span> I <strong>gave</strong> my pen <strong>to</strong> her.</span> <span class="grammar-gloss">나는 그녀에게 내 펜을 주었다.</span></li>
+        <li lang="en"><span class="giving-pair">He <strong>sent</strong> Lucy some flowers. <span class="giving-arrow">→</span> He <strong>sent</strong> some flowers <strong>to</strong> Lucy.</span> <span class="grammar-gloss">그는 Lucy에게 꽃을 좀 보냈다.</span></li>
+        <li lang="en"><span class="giving-pair">Bill <strong>taught</strong> me English. <span class="giving-arrow">→</span> Bill <strong>taught</strong> English <strong>to</strong> me.</span></li>
+      </ul>
+      <h5 class="grammar-preposition" lang="en">for</h5>
+      <ul class="grammar-examples">
+        <li lang="en"><span class="giving-pair">Eric <strong>bought</strong> Sarah a book. <span class="giving-arrow">→</span> Eric <strong>bought</strong> a book <strong>for</strong> Sarah.</span> <span class="grammar-gloss">Eric은 Sarah에게 책을 사 주었다.</span></li>
+        <li lang="en"><span class="giving-pair">I will <strong>make</strong> Mom a cake. <span class="giving-arrow">→</span> I will <strong>make</strong> a cake <strong>for</strong> Mom.</span> <span class="grammar-gloss">나는 엄마에게 케이크를 만들어 줄 것이다.</span></li>
+        <li lang="en"><span class="giving-pair">I will <strong>make</strong> you a sandwich. <span class="giving-arrow">→</span> I will <strong>make</strong> a sandwich <strong>for</strong> you.</span></li>
+      </ul>
+      <h5 class="grammar-preposition" lang="en">of</h5>
+      <ul class="grammar-examples">
+        <li lang="en"><span class="giving-pair">James <strong>asked</strong> us a question. <span class="giving-arrow">→</span> James <strong>asked</strong> a question <strong>of</strong> us.</span> <span class="grammar-gloss">James는 우리에게 질문을 했다.</span></li>
+      </ul>
+    </section>
+    <section class="panel grammar" aria-labelledby="lesson-8-that">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-8-that">Lesson 8 Grammar · B</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 8 Grammar · B audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>접속사 that</h3>
+      <h4>1. that절의 뜻과 역할</h4>
+      <p>접속사 <span lang="en">that</span> 뒤에 <strong>주어 + 동사</strong>가 이어진다. 이렇게 만든 명사절은 문장에서 주어, 목적어, 보어 역할을 할 수 있다.</p>
+      <ul class="grammar-examples">
+        <li><strong>주어</strong> · <span lang="en"><strong>That he is creative</strong> is true.</span> <span class="grammar-gloss">그가 창의적이라는 것은 사실이다.</span></li>
+        <li><strong>목적어</strong> · <span lang="en">I think <strong>that she is creative</strong>.</span> <span class="grammar-gloss">나는 그녀가 창의적이라고 생각한다.</span></li>
+        <li><strong>보어</strong> · <span lang="en">The problem is <strong>that I am sick</strong>.</span> <span class="grammar-gloss">문제는 내가 아프다는 것이다.</span></li>
+      </ul>
+      <h4>2. 목적어절을 이끄는 that</h4>
+      <p><span lang="en">think, know, believe, hope</span> 같은 동사 뒤에 <span lang="en">that</span>절을 쓰면 생각하거나 알고 있는 내용 등을 말할 수 있다.</p>
+      <table class="grammar-reference"><thead><tr><th scope="col">동사</th><th scope="col">예문</th></tr></thead><tbody>
+        <tr><th scope="row">think</th><td lang="en">I think <strong>that this book is interesting</strong>.<br>I think <strong>that it’s a great idea</strong>.<br>I think <strong>that Kelly is kind</strong>.<br>I think <strong>that the movie is interesting</strong>.<br>I think <strong>that she is kind</strong>.<br>I think <strong>that the food is great</strong>.</td></tr>
+        <tr><th scope="row">know</th><td lang="en">I know <strong>that he is a singer</strong>.<br>We know <strong>that the news is true</strong>.<br>We know <strong>that Paul is an actor</strong>.<br>She knows <strong>that her parents are busy</strong>.<br>He knows <strong>that Amy likes this song</strong>.<br>I know <strong>that he was absent today</strong>.</td></tr>
+        <tr><th scope="row">believe</th><td lang="en">They believe <strong>that the news is true</strong>.<br>I can’t believe <strong>that we won the game</strong>.<br>They believe <strong>that there are aliens</strong>.</td></tr>
+        <tr><th scope="row">hope</th><td lang="en">I hope <strong>that we are healthy</strong>.<br>I hope <strong>that I can meet him</strong>.<br>Paul hopes <strong>that he makes new friends at school</strong>.</td></tr>
+      </tbody></table>
+      <h4>3. 목적어절에서 that 생략하기</h4>
+      <p>목적어 역할을 하는 절에서는 접속사 <span lang="en">that</span>을 생략할 수 있다. 아래 괄호는 생략할 수 있는 부분을 표시한다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">He believes <strong>(that) his team will win</strong>.</span> <span class="grammar-gloss">그는 그의 팀이 이길 것이라고 믿는다.</span></li>
+        <li><span lang="en">I think <strong>(that) Sarah is honest</strong>.</span> <span class="grammar-gloss">나는 Sarah가 정직하다고 생각한다.</span></li>
+        <li><span lang="en">The boy believes <strong>(that) Santa is real</strong>.</span> <span class="grammar-gloss">그 소년은 산타가 진짜라고 믿는다.</span></li>
+        <li><span lang="en">I hope <strong>(that) we can travel to Europe</strong>.</span> <span class="grammar-gloss">나는 우리가 유럽으로 여행을 갈 수 있기를 바란다.</span></li>
+      </ul>
+    </section>
+  </section>
+  <section class="lesson">
+    <div class="heading">
+      <h1 class="section-title lesson-title" lang="en">Extra Reading Material</h1>
+    </div>
+    <div class="panel vocabulary-panel">
+      <div class="panel-heading">
+        <h2 class="section-title" lang="en">Extra Vocabulary</h2>
+        <div class="audio-controls" role="group" aria-label="Extra Vocabulary audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+  <div class="table-wrap">
+  <table aria-label="Extra vocabulary">
+    <colgroup>
+      <col style="width:12%"><col style="width:29%"><col style="width:30%">
+      <col style="width:29%">
+    </colgroup>
+    <thead lang="en"><tr>
+      <th scope="col">Word</th><th scope="col">English Meaning</th><th scope="col">Example</th>
+      <th scope="col">Korean</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row" lang="en">traditional</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>전통적인</td></tr>
+      <tr><th scope="row" lang="en">manners</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>예의(범절)</td></tr>
+      <tr><th scope="row" lang="en">daily routine</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>일과</td></tr>
+      <tr><th scope="row" lang="en">custom</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>관습, 풍습</td></tr>
+      <tr><th scope="row" lang="en">familiar</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>친숙한</td></tr>
+      <tr><th scope="row" lang="en">greet</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>인사하다</td></tr>
+      <tr><th scope="row" lang="en">elder</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>웃어른</td></tr>
+      <tr><th scope="row" lang="en">Chinese character</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>한자</td></tr>
+      <tr><th scope="row" lang="en">be allowed to</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>~하는 것이 허용되다</td></tr>
+      <tr><th scope="row" lang="en">electronic</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>전자의</td></tr>
+      <tr><th scope="row" lang="en">cost</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>~의 비용이 들다</td></tr>
+      <tr><th scope="row" lang="en">million</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="수사" aria-label="수사" lang="en">num.</abbr>백만</td></tr>
+      <tr><th scope="row" lang="en">compared with</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="구" aria-label="구" lang="en">phr.</abbr>~와 비교해서</td></tr>
+      <tr><th scope="row" lang="en">private</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>민간의</td></tr>
+      <tr><th scope="row" lang="en">education</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>교육</td></tr>
+      <tr><th scope="row" lang="en">be satisfied with</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>~에 만족하다</td></tr>
+      <tr><th scope="row" lang="en">reason</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>이유</td></tr>
+      <tr><th scope="row" lang="en">trend</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>추세, 동향</td></tr>
+    </tbody>
+  </table>
+  </div>
+    </div>
+    <article class="reading panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Extra Reading</h2>
+        <div class="audio-controls" role="group" aria-label="Extra Reading audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <p class="reading-subtitle">Extra Reading Material <span class="source-pages">· p. 1</span></p>
+      <p>In Korea, an old-style summer camp has become popular again. Children go to camps at traditional schools, called seodang, and spend two weeks learning traditional manners.</p>
+      <p>The daily routine follows old customs. Children greet their elders each morning, learn table manners and Chines characters, and are not allowed to use smartphones or other electronic devices.</p>
+      <p>These camps are not cheap. A two-week program can cost more than 1 million won, which is expensive even compared with private education in Seoul. However, many parents are still satisfied with the program.</p>
+      <p>Experts say these are clear reasons for this trend. As more parents work full-time, these camps can help teach children rules and good manners. Many parents in their 30s and 40s went to similar camps as children, so these camps feel familiar to them.</p>
+    </article>
   </section>
 </main>
+<dialog class="print-settings" id="print-settings" aria-labelledby="print-settings-title">
+  <form id="print-options">
+    <h2 id="print-settings-title">인쇄 설정</h2>
+    <div class="print-layout">
+      <div>
+        <label for="print-preview-section">구역</label>
+        <select id="print-preview-section">
+          <option value="vocabulary">Vocabulary</option>
+          <option value="reading">Reading</option>
+          <option value="scripts">Scripts</option>
+          <option value="grammar">Grammar</option>
+        </select>
+      <fieldset data-print-section="vocabulary">
+        <legend lang="en">Vocabulary</legend>
+        <div class="print-sliders">
+          <label>글자 크기 <output for="vocabulary-size">9.5 pt</output>
+            <input id="vocabulary-size" name="size" type="range" min="8" max="16" step="0.5" value="9.5">
+          </label>
+          <label>한쪽 여백 <output for="vocabulary-margin">15 mm</output>
+            <input id="vocabulary-margin" name="margin" type="range" min="5" max="20" step="1" value="15">
+          </label>
+        </div>
+      </fieldset>
+      <fieldset data-print-section="reading" hidden>
+        <legend lang="en">Reading</legend>
+        <div class="print-sliders">
+          <label>글자 크기 <output for="reading-size">10.5 pt</output>
+            <input id="reading-size" name="size" type="range" min="8" max="16" step="0.5" value="10.5">
+          </label>
+          <label>한쪽 여백 <output for="reading-margin">15 mm</output>
+            <input id="reading-margin" name="margin" type="range" min="5" max="20" step="1" value="15">
+          </label>
+        </div>
+      </fieldset>
+      <fieldset data-print-section="scripts" hidden>
+        <legend lang="en">Scripts</legend>
+        <div class="print-sliders">
+          <label>글자 크기 <output for="scripts-size">10.5 pt</output>
+            <input id="scripts-size" name="size" type="range" min="8" max="16" step="0.5" value="10.5">
+          </label>
+          <label>한쪽 여백 <output for="scripts-margin">15 mm</output>
+            <input id="scripts-margin" name="margin" type="range" min="5" max="20" step="1" value="15">
+          </label>
+        </div>
+      </fieldset>
+        <fieldset data-print-section="grammar" hidden>
+          <legend lang="en">Grammar</legend>
+          <label for="print-grammar-preview">미리볼 내용</label>
+          <select id="print-grammar-preview">
+            <option value="lesson-6-senses">6단원 A. 감각동사</option>
+            <option value="lesson-6-gerunds">6단원 B. 동명사</option>
+            <option value="lesson-7-comparatives">7단원 A. 비교급</option>
+            <option value="lesson-7-when">7단원 B. 접속사 when</option>
+            <option value="lesson-8-giving-verbs">8단원 A. 수여동사</option>
+            <option value="lesson-8-that">8단원 B. 접속사 that</option>
+          </select>
+          <div class="print-sliders">
+            <label>글자 크기 <output for="grammar-size">10.5 pt</output>
+              <input id="grammar-size" name="size" type="range" min="8" max="16" step="0.5" value="10.5">
+            </label>
+            <label>한쪽 여백 <output for="grammar-margin">15 mm</output>
+              <input id="grammar-margin" name="margin" type="range" min="5" max="20" step="1" value="15">
+            </label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="print-preview">
+        <p><span id="print-preview-lesson">6단원</span> A4 미리보기 · 파란 부분은 좌우 여백</p>
+        <div class="print-preview-viewport" id="print-preview-viewport">
+          <div class="print-preview-paper">
+            <iframe id="print-preview-frame" title="6단원 인쇄 미리보기"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="print-dialog-actions">
+      <button class="print-button" type="reset">기본값 복원</button>
+      <button class="print-button" type="button" id="close-print-settings">닫기</button>
+      <button class="print-button" type="submit">인쇄 미리보기</button>
+    </div>
+  </form>
+</dialog>
 <script>
 (() => {
+  const printDialog = document.getElementById('print-settings');
+  const printForm = document.getElementById('print-options');
+  const printSections = [...printForm.querySelectorAll('[data-print-section]')];
+  const previewPicker = document.getElementById('print-preview-section');
+  const grammarPreview = document.getElementById('print-grammar-preview');
+  const previewFrame = document.getElementById('print-preview-frame');
+  const previewViewport = document.getElementById('print-preview-viewport');
+  let previewKind;
+  const printSelectors = {
+    vocabulary: '.vocabulary-panel',
+    reading: '.reading:not(.script)',
+    scripts: '.reading.script'
+  };
+
+  function updatePreview() {
+    const key = previewPicker.value;
+    const section = printSections.find(item => item.dataset.printSection === key);
+    for (const group of printSections) group.hidden = group !== section;
+
+    const doc = previewFrame.contentDocument;
+    const body = doc?.body;
+    if (!body) return;
+    const lessonNumber = key === 'grammar' ? grammarPreview.value.split('-')[1] : '6';
+    document.getElementById('print-preview-lesson').textContent = `${lessonNumber}단원`;
+    previewFrame.title = `${lessonNumber}단원 인쇄 미리보기`;
+    const sampleKey = key === 'grammar' ? grammarPreview.value : key;
+    if (previewKind !== sampleKey) {
+      const original = key === 'grammar'
+        ? document.getElementById(sampleKey).closest('.grammar')
+        : document.querySelector(`.lesson ${printSelectors[key]}`);
+      const sample = original.cloneNode(true);
+      sample.querySelectorAll('.audio-controls, .script-repeat').forEach(control => control.remove());
+      body.replaceChildren(sample);
+      previewKind = sampleKey;
+      previewViewport.scrollTop = 0;
+    }
+    const size = section.querySelector('[name="size"]').valueAsNumber;
+    const margin = section.querySelector('[name="margin"]').valueAsNumber;
+    body.style.setProperty(`--print-${key}-size`, `${size}pt`);
+    body.style.setProperty('--preview-margin', `${margin}mm`);
+  }
+
+  function resizePreview() {
+    const padding = 24;
+    const width = previewViewport.clientWidth - padding;
+    if (width > 0) {
+      const pixelsPerMm = 96 / 25.4;
+      const scale = width / (210 * pixelsPerMm);
+      previewFrame.parentElement.style.width = `${width}px`;
+      previewFrame.parentElement.style.height = `${width * 297 / 210}px`;
+      previewFrame.style.transform = `scale(${scale})`;
+    }
+  }
+
+  function preparePreview() {
+    if (previewFrame.hasAttribute('srcdoc')) return;
+    const styles = [...document.getElementById('worksheet-styles').sheet.cssRules];
+    const shared = styles.filter(rule => rule.type === CSSRule.STYLE_RULE);
+    const printRules = styles.filter(rule => rule.media?.mediaText === 'print')
+      .flatMap(rule => [...rule.cssRules]);
+    const css = [...shared, ...printRules].map(rule => rule.cssText).join('\n');
+    const fonts = document.querySelector('link[href*="fonts.googleapis.com"]').outerHTML;
+    previewFrame.srcdoc = `<!doctype html><html lang="ko"><head><meta charset="utf-8">${fonts}
+      <style>${css}
+        body {
+          --preview-margin: 15mm;
+          -webkit-text-size-adjust: 100%;
+          text-size-adjust: 100%;
+          position: relative;
+          margin: 0;
+          padding: 16mm var(--preview-margin) 10mm;
+          min-height: 297mm;
+          background: linear-gradient(to right,
+            #e8f1fd 0 var(--preview-margin),
+            white var(--preview-margin) calc(100% - var(--preview-margin)),
+            #e8f1fd calc(100% - var(--preview-margin)) 100%);
+        }
+        body::before {
+          content: "";
+          position: absolute;
+          inset: 0 var(--preview-margin) auto;
+          height: 297mm;
+          border-inline: 1px dashed #6586ab;
+          pointer-events: none;
+        }
+        body > :is(.vocabulary-panel, .reading, .grammar) { padding-inline: 0; }
+        .speech-target { pointer-events: none; }
+        .speech-target.is-speaking { background: transparent; }
+      </style></head><body></body></html>`;
+  }
+
+  function applyPrintSettings() {
+    for (const section of printSections) {
+      const key = section.dataset.printSection;
+      const size = section.querySelector('[name="size"]').valueAsNumber;
+      const margin = section.querySelector('[name="margin"]').valueAsNumber;
+      const [sizeOutput, marginOutput] = section.querySelectorAll('output');
+      sizeOutput.value = `${size} pt`;
+      marginOutput.value = `${margin} mm`;
+      document.documentElement.style.setProperty(`--print-${key}-size`, `${size}pt`);
+      document.documentElement.style.setProperty(`--print-${key}-margin`, `${margin}mm`);
+    }
+    if (printDialog.open && previewKind !== undefined) updatePreview();
+  }
+
+  previewFrame.addEventListener('load', () => {
+    if (!previewFrame.hasAttribute('srcdoc')) return;
+    previewKind = undefined;
+    updatePreview();
+  });
+  new ResizeObserver(resizePreview).observe(previewViewport);
+  document.getElementById('open-print-settings').addEventListener('click', () => {
+    printDialog.showModal();
+    preparePreview();
+    resizePreview();
+  });
+  document.getElementById('close-print-settings').addEventListener('click', () => printDialog.close());
+  printForm.addEventListener('input', applyPrintSettings);
+  printForm.addEventListener('reset', () => queueMicrotask(applyPrintSettings));
+  printForm.addEventListener('submit', event => {
+    event.preventDefault();
+    applyPrintSettings();
+    printDialog.close();
+    window.print();
+  });
+
   const smaller = document.getElementById('english-smaller');
   const larger = document.getElementById('english-larger');
   let englishSize = 18;
@@ -592,6 +1192,48 @@
     return entries;
   }
 
+  function buildGrammarQueue(panel) {
+    const queue = [];
+    function add(target, text, language) {
+      const spoken = text.replace(/\s*→\s*/g, '. ').replace(/\.\./g, '.').trim();
+      if (!spoken) return;
+      queue.push({ text: spoken, target, language });
+    }
+
+    for (const element of panel.querySelectorAll('p, .grammar-examples li, th[scope="row"], td[lang="en"]')) {
+      if (element.matches('p, th')) {
+        const target = speechButton();
+        target.append(...element.childNodes);
+        element.append(target);
+        const language = element.matches('p') || /[가-힣]/.test(target.textContent) ? 'ko-KR' : 'en-US';
+        add(target, target.textContent, language);
+      } else if (element.matches('li')) {
+        const example = element.querySelector(':scope > span[lang="en"], :scope > .giving-pair');
+        if (!example) continue;
+        const target = speechButton();
+        example.before(target);
+        target.append(example);
+        add(target, example.textContent, 'en-US');
+      } else {
+        const lines = [[]];
+        for (const node of element.childNodes) {
+          if (node.nodeName === 'BR') lines.push([]);
+          else lines.at(-1).push(node);
+        }
+        const fragment = document.createDocumentFragment();
+        lines.forEach((line, index) => {
+          if (index) fragment.append(document.createElement('br'));
+          const target = speechButton();
+          target.append(...line);
+          fragment.append(target);
+          add(target, target.textContent, 'en-US');
+        });
+        element.replaceChildren(fragment);
+      }
+    }
+    return queue;
+  }
+
   function buildQueue(panel) {
     if (!panel.matches('article')) {
       return [...panel.querySelectorAll('tbody tr')].flatMap(row => {
@@ -653,7 +1295,10 @@
   function play(button, queue, index, isVocabulary, repeat = null) {
     const wasSpeaking = stop();
     if (!queue.length) return;
-    const voice = preferredVoice();
+    const englishVoice = preferredVoice();
+    const koreanVoice = queue.some(entry => entry.language === 'ko-KR')
+      ? synth.getVoices().find(item => /^ko(?:[-_]|$)/i.test(item.lang) && /(?:voice|음성)\s*2(?!\d)/i.test(item.name))
+      : undefined;
     const rate = playbackRate();
     const id = playbackId;
     active = button;
@@ -673,9 +1318,10 @@
         }
         return;
       }
-      const { text, target } = queue[position];
+      const { text, target, language = 'en-US' } = queue[position];
+      const voice = language === 'ko-KR' ? koreanVoice : englishVoice;
       const next = new SpeechSynthesisUtterance(text);
-      next.lang = voice?.lang || 'en-US';
+      next.lang = voice?.lang || language;
       if (voice) next.voice = voice;
       next.rate = rate;
       utterance = next;
@@ -715,8 +1361,8 @@
       setupScripts(panel, button);
       continue;
     }
-    const isVocabulary = !panel.matches('article');
-    const queue = buildQueue(panel);
+    const isVocabulary = panel.classList.contains('vocabulary-panel');
+    const queue = panel.classList.contains('grammar') ? buildGrammarQueue(panel) : buildQueue(panel);
     queue.forEach(({ target, cell }, index) => {
       if (!target || targets.has(target)) return;
       const action = () => play(button, queue, index, isVocabulary);
