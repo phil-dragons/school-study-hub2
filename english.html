@@ -57,7 +57,7 @@
   .speech-target { display: inline; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; }
   .heading-actions { display: flex; flex-wrap: wrap; gap: 6px; }
   @media screen {
-    .grouped-view main > .lesson:not(:first-child) { display: none; }
+    .grouped-view main > .lesson { display: none; }
     .material-group { margin-top: 28px; }
     .material-group + .material-group { border-top: 2px solid #cbd5df; padding-top: 24px; }
     .material-group-title { margin: 0; font-size: 24px; }
@@ -79,8 +79,26 @@
     .speech-target, .speech-cell { cursor: pointer; }
     .speech-target:hover, .speech-target.is-speaking { background: #fff1b8; }
   }
-  .script-repeat { margin-inline-start: 0.5em; padding: 0 0.4em; border: 1px solid #cbd5df; border-radius: 5px; background: white; color: inherit; font: inherit; cursor: pointer; }
-  .script-repeat[aria-pressed="true"] { background: #fff1b8; }
+  .script-repeat, .recording-button, .script-video {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.9em;
+    block-size: 1.9em;
+    margin-inline-start: 0.5em;
+    padding: 0;
+    border: 1px solid;
+    border-radius: 5px;
+    font: inherit;
+    line-height: 1;
+    vertical-align: middle;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .script-repeat { background: #e8eefb; border-color: #bdccea; color: #29446e; }
+  .recording-button { background: #e4f3e9; border-color: #b8d8c2; color: #24563a; }
+  .script-video { background: #f8e9ef; border-color: #e4c1d0; color: #743950; }
+  .script-repeat[aria-pressed="true"] { background: #cfdcf6; }
+  .recording-button[aria-pressed="true"] { background: #bfe3cb; }
   .print-settings {
     width: min(64rem, calc(100% - 24px));
     max-height: calc(100% - 24px);
@@ -90,6 +108,11 @@
     border-radius: 12px;
     color: inherit;
   }
+  .lesson-settings { width: min(24rem, calc(100% - 24px)); }
+  .lesson-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 16px; }
+  .lesson-choices label { cursor: pointer; }
+  @media screen { .screen-excluded { display: none; } }
+  @media print { .print-excluded { display: none !important; } }
   .print-settings::backdrop { background: #18263680; }
   .print-settings h2 { margin: 0 0 12px; }
   .print-settings fieldset { margin: 0 0 10px; padding: 8px 12px; border: 1px solid #cbd5df; }
@@ -124,11 +147,16 @@
   .giving-preposition { font-weight: 400; }
   .giving-arrow { margin-inline: 0.3em; }
   @media screen {
+    .grammar > :is(p, h4, .grammar-preposition, .grammar-examples) {
+      font-size: var(--english-size, 18px);
+    }
     .grammar p, .grammar-examples { margin-bottom: 18px; }
     .grammar-examples li + li { margin-top: 4px; }
     .grammar-reference td { padding-block: 9px; line-height: 1.55; }
     .grammar-table-example + .grammar-table-example { margin-top: 4px; }
   }
+  .grammar-keyword { color: #b91c1c; }
+  .grammar-note { color: #405167; }
   .grammar-examples { padding-inline-start: 1.35em; margin: 0 0 0.7em; }
   .grammar-examples li { break-inside: avoid; }
   .grammar-gloss { color: #45576b; font-size: 0.94em; }
@@ -172,12 +200,13 @@
       padding-inline: calc(var(--print-scripts-margin, 15mm) - 5mm);
     }
     .reading { max-width: none; margin-top: 0; break-before: page; }
+    main > .lesson:first-of-type > .grammar:first-child { break-before: auto; }
     .lesson + .lesson { margin-top: 0; break-before: page; }
     .grouped-view main > .lesson, .material-group-title { display: none; }
     .grouped-materials:not([hidden]), .material-group { display: contents; }
     .grouped-materials .panel { break-before: page; }
     .grouped-materials > .material-group:first-child > .panel:first-of-type { break-before: auto; }
-    .lesson-title, .print-button, .audio-controls, .script-repeat, .print-settings { display: none; }
+    .study-title, .lesson-title, .print-button, .audio-controls, .script-repeat, .recording-button, .script-video, .print-settings { display: none; }
     .panel-heading { display: block; break-after: avoid; }
     .reading .reading-subtitle { margin: 8pt 0 10pt; font-size: 12pt; }
     p { margin-bottom: 8px; }
@@ -191,16 +220,387 @@
 </head>
 <body>
 <main>
-  <section class="lesson">
-    <div class="heading">
-    <h1 class="section-title lesson-title" lang="en">Lesson 6 Taste the World</h1>
+  <header class="heading">
+    <h1 class="section-title study-title" lang="en">English Study Materials</h1>
     <div class="heading-actions" role="group" aria-label="Screen text size, layout, and print" lang="en">
       <button class="print-button" type="button" id="english-smaller" aria-label="Decrease English text size">a</button>
       <button class="print-button" type="button" id="english-larger" aria-label="Increase English text size">A</button>
-      <button class="print-button" type="button" id="group-materials" lang="ko" aria-controls="grouped-materials" aria-pressed="false">유형별 보기</button>
+      <button class="print-button" type="button" id="group-materials" lang="en" aria-controls="grouped-materials" aria-pressed="false">By Section</button>
+      <button class="print-button" type="button" id="open-lesson-settings" aria-haspopup="dialog" aria-controls="lesson-settings">레슨 선택</button>
       <button class="print-button" type="button" id="open-print-settings" aria-haspopup="dialog">Print</button>
     </div>
-  </div>
+  </header>
+  <section class="lesson" data-lesson="1">
+    <article class="reading panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Lesson 1 Reading</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 1 Reading audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <p class="reading-subtitle">What’s in Your School Bag? <span class="source-pages">· pp. 18–19</span></p>
+      <p>Hi, my name is Somi. I’m from Korea. I’m in the first year of middle school. Everything is new and exciting. I have drumsticks in my school bag. I play the drums in the school band. We play K-pop songs. Our songs are great!</p>
+      <p>Hello. I’m Luca. I’m from New Zealand. People love rugby in my country. I have a rugby ball in my school bag. I’m on the school rugby team. I play rugby very well. My team dances before games. We are strong!</p>
+      <p>Hi! I’m Mariam. I live in Dubai. The sunlight is very strong here. My school has a special rule. It’s “No hat, no play.” Students don’t play outside without a hat. I have a blue hat in my school bag. Blue is my favorite color.</p>
+    </article>
+    <section class="panel grammar" aria-labelledby="lesson-1-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-1-grammar-supplement">Lesson 1 Grammar · 개념 이해</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 1 Grammar audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>A. be동사</h3>
+      <ul class="grammar-examples">
+        <li><span lang="en">My name <strong>is</strong> Somi.</span> <span class="grammar-gloss">내 이름은 소미이다.</span></li>
+        <li><span lang="en">She <strong>is</strong> happy.</span> <span class="grammar-gloss">그녀는 행복하다.</span></li>
+        <li><span lang="en">We <strong>are not</strong> hungry.</span> <span class="grammar-gloss">우리는 배가 고프지 않다.</span></li>
+      </ul>
+      <h4>1. be동사의 의미와 종류</h4>
+      <p>‘~이다, ~이 있다’의 뜻으로, 주어의 인칭과 <strong class="grammar-keyword">수</strong>에 따라 am, are, is의 형태로 쓴다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">I <strong>am</strong> a student.</span></li>
+        <li><span lang="en">You <strong>are</strong> in the first grade.</span></li>
+        <li><span lang="en">He <strong>is</strong> my English teacher.</span></li>
+      </ul>
+      <h4>2. 부정문</h4>
+      <p>be동사의 뒤에 <strong class="grammar-keyword">not</strong>을 쓴다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">I <strong>am not</strong> American.</span></li>
+        <li><span lang="en">They <strong>are not</strong> babies.</span></li>
+      </ul>
+      <h3>B. 일반동사</h3>
+      <ul class="grammar-examples">
+        <li><span lang="en">I <strong>play</strong> rugby very well.</span> <span class="grammar-gloss">나는 럭비를 매우 잘한다.</span></li>
+        <li><span lang="en">He <strong>eats</strong> lunch at 12.</span> <span class="grammar-gloss">그는 12시에 점심을 먹는다.</span></li>
+        <li><span lang="en">We <strong>don&#x27;t know</strong> his name.</span> <span class="grammar-gloss">우리는 그의 이름을 모른다.</span></li>
+      </ul>
+      <h4>1. 일반동사의 의미</h4>
+      <p>주어의 동작이나 상태를 나타낸다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">I <strong>go</strong> to school at 8 o&#x27;clock.</span></li>
+      </ul>
+      <h4>2. 일반동사의 형태</h4>
+      <p>현재시제에서 주어가 3인칭 단수일 때, 일반동사의 원형에 <strong class="grammar-keyword">-s</strong>나 -es를 붙인다.</p>
+      <table class="grammar-reference"><tbody>
+        <tr>
+          <th scope="rowgroup" rowspan="4">3인칭 동사 변형</th>
+          <th scope="row">대부분의 동사 · 동사원형+-s</th>
+          <td lang="en"><span class="grammar-table-example">My mother <strong>loves</strong> me very much.</span><span class="grammar-table-example">My best friend <strong>enjoys</strong> surfing.</span></td>
+        </tr>
+        <tr>
+          <th scope="row">자음+y로 끝나는 동사 · y → i+es</th>
+          <td lang="en"><span class="grammar-table-example">The baby <strong>cries</strong> a lot.</span></td>
+        </tr>
+        <tr>
+          <th scope="row">-o, -s, -z, -ch, -sh, -x로 끝나는 동사 · 동사원형+-es</th>
+          <td lang="en"><span class="grammar-table-example">The girl <strong>goes</strong> to Boram Middle School.</span><span class="grammar-table-example">The grandfather <strong>misses</strong> his grandson.</span></td>
+        </tr>
+        <tr>
+          <th scope="row">불규칙 변화 · have → has</th>
+          <td lang="en"><span class="grammar-table-example">She <strong>has</strong> a beautiful hat.</span></td>
+        </tr>
+      </tbody></table>
+      <h4>3. 부정문</h4>
+      <p>주어+don&#x27;t〔doesn&#x27;t〕+<strong class="grammar-keyword">동사원형</strong> ~.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">I <strong>don&#x27;t like</strong> spaghetti.</span></li>
+        <li><span lang="en">Tom <strong>doesn&#x27;t have</strong> many books.</span></li>
+      </ul>
+    </section>
+  </section>
+  <section class="lesson" data-lesson="2">
+    <article class="reading panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Lesson 2 Reading</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 2 Reading audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <p class="reading-subtitle">Dr. AI, Help! <span class="source-pages">· pp. 36–37</span></p>
+      <p>Bora, you have text neck! Text neck is a pain in the neck. Look at the two pictures below. On the left, your neck is fine. But on the right, you bend your neck too much. Your head feels heavy. Your neck hurts!</p>
+      <p>Eddie, do you have dry eyes? Dry eyes are painful. You use your smartphone too much. You play games. You watch videos. You also send many texts. Look in the mirror. Your eyes are red and dry!</p>
+      <p>Jaemin, are you a smombie? A smombie is a smartphone zombie. You always walk with your smartphone. But you don’t look ahead. You only look at your phone. Sometimes, you bump into people or trees!</p>
+      <p>Don’t worry. Here are some tips. Bora, hold your smartphone at eye level. Also, stretch your neck often. Eddie, rest your eyes. Jaemin, look ahead and walk. Let’s be safe and healthy!</p>
+    </article>
+    <section class="panel grammar" aria-labelledby="lesson-2-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-2-grammar-supplement">Lesson 2 Grammar · 개념 이해</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 2 Grammar audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>A. 의문문</h3>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>Is</strong> she busy?</span> <span class="grammar-gloss">그녀는 바쁘니?</span></li>
+        <li><span lang="en"><strong>Do</strong> you like ice cream?</span> <span class="grammar-gloss">너는 아이스크림을 좋아하니?</span></li>
+        <li><span lang="en"><strong>Does</strong> he work at a bank?</span> <span class="grammar-gloss">그는 은행에서 일하니?</span></li>
+      </ul>
+      <h4>1. be동사 의문문</h4>
+      <p>be동사를 사용하여 「Am〔Are/Is〕+주어 ~?」의 형태로 쓴다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>Are</strong> you sick?</span></li>
+        <li><span lang="en"><strong>Is</strong> Eden angry?</span></li>
+      </ul>
+      <h4>2. 일반동사 의문문</h4>
+      <p>do[does]를 사용하여 「Do〔<strong class="grammar-keyword">Does</strong>〕+주어+<strong class="grammar-keyword">동사원형</strong> ~?」의 형태로 쓴다. 대답은 Yes, 주어+do〔does〕. / No, 주어+don&#x27;t〔doesn’t〕.로 한다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>Do</strong> you have many books? - Yes, I do.</span></li>
+        <li><span lang="en"><strong>Does</strong> Amy go to library every Saturday? - No, she doesn&#x27;t.</span></li>
+      </ul>
+      <h3>B. 명령문</h3>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>Wash</strong> your hands.</span> <span class="grammar-gloss">손을 씻어라.</span></li>
+        <li><span lang="en"><strong>Be</strong> nice to your friends.</span> <span class="grammar-gloss">친구들에게 친절해라.</span></li>
+        <li><span lang="en"><strong>Don’t run</strong> in the classroom.</span> <span class="grammar-gloss">교실에서 뛰지 마라.</span></li>
+      </ul>
+      <h4>1. 명령문의 의미와 형태</h4>
+      <p>‘~해라’라는 뜻으로 명령이나 지시를 나타내며, 주어를 생략하고 <strong class="grammar-keyword">동사원형</strong>으로 문장을 시작한다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>Be</strong> quiet, please.</span></li>
+        <li><span lang="en"><strong>Open</strong> the door now.</span></li>
+        <li><span lang="en"><strong>Get up</strong> early in the morning.</span></li>
+      </ul>
+      <h4>2. 부정 명령문</h4>
+      <p>‘~하지 마라’라는 뜻으로 「<strong class="grammar-keyword">Don’t</strong>+동사원형 ~.」의 형태로 쓴다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>Don’t be</strong> late for school.</span></li>
+        <li><span lang="en"><strong>Don’t make</strong> a noise.</span></li>
+        <li><span lang="en"><strong>Don’t turn</strong> left here.</span></li>
+      </ul>
+    </section>
+  </section>
+  <section class="lesson" data-lesson="3">
+    <article class="reading panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Lesson 3 Reading</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 3 Reading audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <p class="reading-subtitle">Hidden Heroes <span class="source-pages">· pp. 54–55</span></p>
+      <p>Hello, I’m Miso from Boram Middle School. Let’s meet some baseball heroes. They are not the players. Who are they?</p>
+      <p>Jina: I watch everything very carefully. I make big decisions during baseball games. I use words like, “ball,” “strike,” “safe,” and “out.” My voice is very loud. Everyone can hear me. I’m always fair!</p>
+      <p>Yogi: I don’t play in baseball games. But pitchers need me. They practice with me. Look! A pitcher is throwing a baseball. I will catch it. The pitcher is warming up with me.</p>
+      <p>Teo: I collect data about baseball games. I put the data into a computer. Then I can find useful facts. Who will pitch well on cloudy days? Who will hit best in night games? I’m very good at math!</p>
+      <p>Wally: Cheese! I’m taking a picture with a fan. I have fun with everyone. I wear a big bear suit. The suit is very heavy. But that’s okay. Everyone loves me!</p>
+    </article>
+    <section class="panel grammar" aria-labelledby="lesson-3-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-3-grammar-supplement">Lesson 3 Grammar · 개념 이해</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 3 Grammar audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>A. 조동사 can, will</h3>
+      <ul class="grammar-examples">
+        <li><span lang="en">Everyone <strong>can hear</strong> me.</span> <span class="grammar-gloss">모든 사람이 내 목소리를 들을 수 있다.</span></li>
+        <li><span lang="en">I <strong>will meet</strong> my aunt tomorrow.</span> <span class="grammar-gloss">나는 내일 고모를 만날 것이다.</span></li>
+      </ul>
+      <p>조동사는 동사에 의미를 더해주며, 「조동사+<strong class="grammar-keyword">동사원형</strong>」으로 쓴다.</p>
+      <h4>1. 조동사 can의 의미와 형태</h4>
+      <p>‘~할 수 있다’라는 뜻으로 can 뒤에는 동사원형을 쓴다. 부정형은 「cannot[can’t]+동사원형」의 형태로 쓴다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">Sam and Smith <strong>can speak</strong> Chinese.</span></li>
+        <li><span lang="en">The baby <strong>cannot[can’t] walk</strong>.</span></li>
+      </ul>
+      <h4>2. 조동사 will의 의미와 형태</h4>
+      <p>‘<strong class="grammar-keyword">~할 것이다</strong>’라는 뜻으로 will 뒤에는 동사원형을 쓴다. 부정형은 「will not[<strong class="grammar-keyword">won’t</strong>]+동사원형」의 형태로 쓴다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">I <strong>will learn</strong> taekwondo soon.</span></li>
+        <li><span lang="en">He <strong>will not[won’t] visit</strong> the museum tomorrow.</span></li>
+      </ul>
+      <h3>B. 현재진행시제</h3>
+      <ul class="grammar-examples">
+        <li><span lang="en">A pitcher <strong>is throwing</strong> a baseball.</span> <span class="grammar-gloss">투수는 야구공을 던지는 중이다.</span></li>
+        <li><span lang="en">He <strong>is taking</strong> a picture.</span> <span class="grammar-gloss">그는 사진을 찍는 중이다.</span></li>
+        <li><span lang="en">I <strong>am not playing</strong> computer games.</span> <span class="grammar-gloss">나는 컴퓨터 게임을 하고 있지 않다.</span></li>
+      </ul>
+      <h4>1. 현재진행형의 의미와 형태</h4>
+      <p>‘~하고 있다, ~하는 중이다’라는 뜻으로 현재 진행 중인 동작을 나타내며, 「<strong class="grammar-keyword">be동사</strong>+동사원형+-ing」의 형태로 쓴다. 부정형은 「be동사+not+동사원형+-ing」으로 쓴다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">We <strong>are taking</strong> a walk.</span></li>
+        <li><span lang="en">They <strong>are not making</strong> cookies.</span></li>
+      </ul>
+      <h4>2. 동사의 -ing형 만드는 법</h4>
+      <table class="grammar-reference"><tbody>
+        <tr>
+          <th scope="row">일반적인 경우 · 동사원형+-ing</th>
+          <td lang="en"><span class="grammar-table-example">walk → walking, eat → eating</span></td>
+        </tr>
+        <tr>
+          <th scope="row">-e로 끝나는 동사 · e를 없애고+-ing</th>
+          <td lang="en"><span class="grammar-table-example">write → writing, come → coming</span></td>
+        </tr>
+        <tr>
+          <th scope="row">-ie로 끝나는 동사 · ie를 y로 바꾸고+-ing</th>
+          <td lang="en"><span class="grammar-table-example">die → dying, lie → lying</span></td>
+        </tr>
+        <tr>
+          <th scope="row">「단모음+단자음」으로 끝나는 동사 · 마지막 자음을 한 번 더 쓰고 +-ing</th>
+          <td lang="en"><span class="grammar-table-example">swim → swimming, run → running</span></td>
+        </tr>
+      </tbody></table>
+    </section>
+  </section>
+  <section class="lesson" data-lesson="4">
+    <article class="reading panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Lesson 4 Reading</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 4 Reading audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <p class="reading-subtitle">My Neighbor, Elephants <span class="source-pages">· pp. 72–73</span></p>
+      <p>My name is Reena. I live in a small village in Assam, India. There is a big forest near my village. There are many animals in the forest.</p>
+      <p>One morning, three elephants came to my village. They could not find food in the forest. So they ate the fruit and vegetables on our farms. Every day, more elephants came and ate our food. My father told everyone, “We have to stop the elephants.”</p>
+      <p>We tried many things. We made loud noises. But the elephants were not scared. We used fire. But it was dangerous for us. The elephants always came back.</p>
+      <p>One day, I said, “Don’t hurt the elephants! They’re just hungry.” My father said, “You’re right. We can plant some food for them.” The people in my village planted rice and bananas near the forest. They grew quickly. The elephants loved our presents.</p>
+      <p>Now, the elephants don’t come to our village anymore. They are happy. We are happy, too. Elephants and people can be good neighbors.</p>
+    </article>
+    <section class="panel grammar" aria-labelledby="lesson-4-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-4-grammar-supplement">Lesson 4 Grammar · 개념 이해</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 4 Grammar audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>A. 과거시제</h3>
+      <ul class="grammar-examples">
+        <li><span lang="en">The people <strong>planted</strong> rice and bananas.</span> <span class="grammar-gloss">그 사람들은 벼와 바나나를 심었다.</span></li>
+        <li><span lang="en">I <strong>cooked</strong> spaghetti for dinner.</span> <span class="grammar-gloss">나는 저녁으로 스파게티를 요리했다.</span></li>
+        <li><span lang="en">She <strong>loved</strong> my present.</span> <span class="grammar-gloss">그녀는 내 선물을 좋아했다.</span></li>
+      </ul>
+      <h4>1. 쓰임</h4>
+      <p>과거에 했던 동작이나 <strong class="grammar-keyword">과거</strong>의 상태를 나타낸다.</p>
+      <h4>2. be동사의 과거형</h4>
+      <table class="grammar-reference"><tbody>
+        <tr>
+          <th scope="row">be동사 과거형</th>
+          <td lang="en"><span class="grammar-table-example">am, is → was</span><span class="grammar-table-example">are → <strong class="grammar-keyword">were</strong></span></td>
+        </tr>
+      </tbody></table>
+      <ul class="grammar-examples">
+        <li><span lang="en">I <strong>was</strong> an elementary school student.</span></li>
+        <li><span lang="en">They <strong>were</strong> very nice to me.</span></li>
+      </ul>
+      <h4>3. 일반동사의 과거형</h4>
+      <table class="grammar-reference"><tbody>
+        <tr>
+          <th scope="rowgroup" rowspan="4">규칙동사</th>
+          <th scope="row">대부분의 동사 · 동사원형+-ed</th>
+          <td lang="en"><span class="grammar-table-example">play → played</span></td>
+        </tr>
+        <tr>
+          <th scope="row">-e로 끝나는 동사 · 동사원형+-d</th>
+          <td lang="en"><span class="grammar-table-example">like → liked</span></td>
+        </tr>
+        <tr>
+          <th scope="row">「자음+y」로 끝나는 동사 · y → i+-ed</th>
+          <td lang="en"><span class="grammar-table-example">study → studied</span></td>
+        </tr>
+        <tr>
+          <th scope="row">「단모음+단자음」으로 끝나는 동사 · 마지막 자음 한 번 더 쓰고 +-ed</th>
+          <td lang="en"><span class="grammar-table-example">stop → stopped</span></td>
+        </tr>
+        <tr>
+          <th scope="row" colspan="2">불규칙동사</th>
+          <td lang="en"><span class="grammar-table-example">go → went, come → came, have → had, make → made, do → <strong class="grammar-keyword">did</strong></span></td>
+        </tr>
+      </tbody></table>
+      <ul class="grammar-examples">
+        <li><span lang="en">I <strong>played</strong> the violin yesterday.</span></li>
+        <li><span lang="en">She <strong>did</strong> homework last night.</span></li>
+      </ul>
+      <h3>B. There is/are</h3>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>There is</strong> a big forest near my village.</span> <span class="grammar-gloss">우리 마을 근처에 큰 숲이 있다.</span></li>
+        <li><span lang="en"><strong>There was</strong> a tree on the hill.</span> <span class="grammar-gloss">그 언덕 위에 나무 한 그루가 있었다.</span></li>
+        <li><span lang="en"><strong>There are</strong> two dogs in the park.</span> <span class="grammar-gloss">공원에 강아지 두 마리들이 있다.</span></li>
+      </ul>
+      <p>1. 「There is / was + 단수명사」는 ‘~가 있다’, ‘~가 있었다’로 해석하고, be동사는 뒤에 나오는 단수명사의 수에 맞춰 단수형인 is/was를 쓴다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>There is</strong> a hole in your shirt.</span></li>
+      </ul>
+      <p>2. 「There are / were + <strong class="grammar-keyword">복수명사</strong>」는 ‘~들이 있다’, ‘~들이 있었다’로 해석하고, be동사는 뒤에 나오는 복수명사의 수에 맞춰 복수형인 are/were를 쓴다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>There are</strong> four apples in the basket.</span></li>
+      </ul>
+    </section>
+  </section>
+  <section class="lesson" data-lesson="5">
+    <article class="reading panel" lang="en">
+      <div class="panel-heading">
+        <h2 class="section-title">Lesson 5 Reading</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 5 Reading audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <p class="reading-subtitle">Fun in Sokcho! <span class="source-pages">· pp. 90–91</span></p>
+      <p>Amelia is from London. Last week, she went to Sokcho with Subin’s family. Here is Amelia’s travel diary.</p>
+      <h3>Friday, September 5th</h3>
+      <p>It was sunny today. Subin’s family and I hiked Seoraksan and saw a very big rock. It was Heundeulbawi. Subin and I pushed it. The rock shook a little. It was scary, but I had a lot of fun!</p>
+      <p>Next, we went to Sokcho Beach. We put up two tents near the beach. We had Korean beef for dinner. It was delicious! In our tent, Subin and I heard the waves. We talked and laughed a lot. I really want to see the sunrise tomorrow.</p>
+      <h3>Saturday, September 6th</h3>
+      <p>We woke up very early. It was dark outside. Subin and I ran to the beach. Slowly, the sky turned red. Subin said, “The sun is rising. Make a wish!” I closed my eyes and made a wish.</p>
+      <p>For lunch, we ate gamjajeon. It was like a pancake. I loved it. After lunch, we visited Sokcho Lighthouse Observatory. We walked up many steep stairs. Our legs were tired. But at the top, the view was beautiful. We saw the city, the ocean, and the mountains. Subin said, “This lighthouse is about 70 years old. It still shines its light for ships at night.” I said, “Wow, that’s amazing!”</p>
+      <p>Every moment of this trip was wonderful. I took many pictures. I will always remember Korea.</p>
+    </article>
+    <section class="panel grammar" aria-labelledby="lesson-5-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-5-grammar-supplement">Lesson 5 Grammar · 개념 이해</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 5 Grammar audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>A. 목적어로 사용되는 to부정사</h3>
+      <ul class="grammar-examples">
+        <li><span lang="en">I want <strong>to buy</strong> new sneakers.</span> <span class="grammar-gloss">나는 새 운동화를 사기를 원한다.</span></li>
+        <li><span lang="en">She plans <strong>to meet</strong> her friends.</span> <span class="grammar-gloss">그녀는 친구들을 만나기로 계획한다.</span></li>
+        <li><span lang="en">We decided <strong>to watch</strong> a movie.</span> <span class="grammar-gloss">우리는 영화를 보기로 결정했다.</span></li>
+      </ul>
+      <h4>1. to부정사의 형태</h4>
+      <p>「<strong class="grammar-keyword">to</strong>+동사원형」의 형태로 쓴다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">My sister wants <strong>to be</strong> a pianist.</span></li>
+      </ul>
+      <h4>2. to부정사의 의미</h4>
+      <p>동사의 <strong class="grammar-keyword">목적어</strong>로 쓰일 때 ‘~하기, ~하는 것’으로 해석한다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">I decided <strong>to study</strong> French this year.</span></li>
+      </ul>
+      <h4>3. to부정사를 목적어로 취하는 동사들</h4>
+      <p>want, hope, expect, decide, plan, choose, promise 등</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">Billy planned <strong>to buy</strong> a new smartphone.</span></li>
+        <li><span lang="en">They hope <strong>to go</strong> on a picnic.</span></li>
+      </ul>
+      <p>cf. to부정사는 목적어 외에 <strong class="grammar-keyword">주어</strong>와 보어의 역할도 할 수 있다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">It is interesting <strong>to learn English</strong>.</span> <span class="grammar-note">(주어) (It: 가주어, to learn: 진주어)</span></li>
+        <li><span lang="en">My dream is <strong>to become a singer</strong>.</span> <span class="grammar-note">(보어)</span></li>
+      </ul>
+      <h3>B. 비인칭 주어 it</h3>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>It’s</strong> 9 o’clock.</span> <span class="grammar-gloss">9시이다.</span></li>
+        <li><span lang="en"><strong>It’s</strong> dark outside.</span> <span class="grammar-gloss">밖이 어둡다.</span></li>
+        <li><span lang="en"><strong>It was</strong> Monday yesterday.</span> <span class="grammar-gloss">어제는 월요일이었다.</span></li>
+      </ul>
+      <h4>쓰임</h4>
+      <p>날씨, 시간, 요일, 날짜, 거리, 명암 등을 나타낼 때 주어로 비인칭 주어 it을 쓴다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en"><strong>It is</strong> raining outside.</span> <span class="grammar-note">(날씨)</span></li>
+        <li><span lang="en"><strong>It is</strong> 12 o’clock.</span> <span class="grammar-note">(시간)</span></li>
+        <li><span lang="en"><strong>It is</strong> Friday today.</span> <span class="grammar-note">(요일)</span></li>
+        <li><span lang="en"><strong>It is</strong> May 15th.</span> <span class="grammar-note">(날짜)</span></li>
+        <li><span lang="en"><strong>It is</strong> about 1 km from here.</span> <span class="grammar-note">(거리)</span></li>
+        <li><span lang="en"><strong>It is</strong> getting dark.</span> <span class="grammar-note">(명암)</span></li>
+      </ul>
+      <p><strong>주의</strong> 인칭대명사 it을 ‘<strong class="grammar-keyword">그것</strong>’이라고 해석하는 것과 달리, 비인칭 주어 it은 해석하지 않는다.</p>
+    </section>
+  </section>
+  <section class="lesson" data-lesson="6">
+    <h1 class="section-title lesson-title" lang="en">Lesson 6 Taste the World</h1>
     <div class="panel vocabulary-panel">
       <div class="panel-heading">
         <h2 class="section-title" lang="en">Lesson 6 Vocabulary</h2>
@@ -274,7 +674,7 @@
         </div>
       </div>
       <h3>Topic 1 · pp. 102–103</h3>
-      <h4>A · 1</h4>
+      <h4 data-recording="output/lesson-6/media/topic-1-a.mp3" data-recording-label="A 전체">A · 1</h4>
       <p><strong>G:</strong> Look at this big drum!</p>
       <p><strong>B:</strong> It’s a djembe. It’s from Senegal.</p>
       <p><strong>G:</strong> I’d like to play it.</p>
@@ -289,11 +689,11 @@
       <p><strong>G:</strong> I’d like to try traditional Mexican clothing.</p>
       <p><strong>M:</strong> How about this poncho?</p>
       <p><strong>G:</strong> Okay. It’s beautiful!</p>
-      <h4>B</h4>
+      <h4 data-recording="output/lesson-6/media/topic-1-b.mp3" data-video="https://youtu.be/kPSMNJl434w" data-video-label="Topic 1 B (pp.102~103)" data-recording-label="B">B</h4>
       <p><strong>G:</strong> Hello. I’d like to learn about Korean culture.</p>
       <p><strong>W:</strong> Welcome to our booth. You can try many things here. You can have delicious Korean food. How about some galbi and kimchi? You can also try Korean clothing. How about this beautiful hanbok? You can wear it and take a picture. Enjoy!</p>
       <h3>Topic 2 · pp. 104–105</h3>
-      <h4>A</h4>
+      <h4 data-recording="output/lesson-6/media/topic-2-a.mp3" data-video="https://youtu.be/cOoBGXOH38o" data-video-label="Topic 2 (pp.104~105)" data-recording-label="A">A</h4>
       <p><strong>Andy:</strong> Wow! The food truck is here. What do you want to try, Yena?</p>
       <p><strong>Yena:</strong> I’m not sure, Andy. Everything looks delicious.</p>
       <p><strong>Andy:</strong> How about a taco?</p>
@@ -303,11 +703,11 @@
       <p><strong>Andy:</strong> Great. Let’s get some chips, too.</p>
       <p><strong>Yena:</strong> Okay.</p>
       <h3>Check Up · pp. 118–119</h3>
-      <h4>A</h4>
+      <h4 data-recording="output/lesson-6/media/check-up-a.mp3" data-recording-label="A">A</h4>
       <p><strong>G:</strong> I’d like to try a traditional hat.</p>
       <p><strong>B:</strong> How about this non la? It’s a Vietnamese hat.</p>
       <p><strong>G:</strong> It looks pretty! I’ll try it.</p>
-      <h4>B</h4>
+      <h4 data-recording="output/lesson-6/media/check-up-b.mp3" data-recording-label="B">B</h4>
       <p><strong>W:</strong> What would you like to learn?</p>
       <p><strong>B:</strong> I’d like to learn traditional dances.</p>
       <p><strong>W:</strong> Then, how about the fan dance? It’s a Korean dance.</p>
@@ -352,7 +752,9 @@
       <p><span lang="en">-ly</span>로 끝나도 형용사인 단어가 있다. 교재의 단어 예시를 보면 명사에 <span lang="en">-ly</span>가 붙어 성질을 나타내는 형용사가 된다.</p>
       <ul class="grammar-examples">
         <li><span lang="en">love → <strong>lovely</strong></span> <span class="grammar-gloss">사랑 → 사랑스러운</span></li>
+        <li><span lang="en">The flowers smell <strong>lovely</strong>.</span> <span class="grammar-gloss">꽃에서 좋은 향이 난다.</span></li>
         <li><span lang="en">friend → <strong>friendly</strong></span> <span class="grammar-gloss">친구 → 친절한</span></li>
+        <li><span lang="en">The dog looks <strong>friendly</strong>.</span> <span class="grammar-gloss">그 개는 친근해 보인다.</span></li>
       </ul>
     </section>
     <section class="panel grammar" aria-labelledby="lesson-6-gerunds">
@@ -401,8 +803,52 @@
         <li><span lang="en">We started <strong>building our new house</strong>.</span> <span class="grammar-gloss">우리는 새집을 짓기 시작했다.</span></li>
       </ul>
     </section>
+    <section class="panel grammar" aria-labelledby="lesson-6-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-6-grammar-supplement">Lesson 6 Grammar · 개념 이해</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 6 Grammar audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>A. 감각동사+형용사</h3>
+      <ul class="grammar-examples">
+      <li><span lang="en">Tom yum goong <strong>smells good</strong>.</span> <span class="grammar-gloss">똠얌꿍은 좋은 냄새가 난다.</span></li>
+      <li><span lang="en">The cat <strong>looks cute</strong>.</span> <span class="grammar-gloss">그 고양이는 귀엽게 보인다.</span></li>
+      <li><span lang="en">The wind <strong>feels cold</strong>.</span> <span class="grammar-gloss">바람이 차갑게 느껴진다.</span></li>
+      </ul>
+      <p>감각을 나타내는 동사로는 look(~하게 보이다), sound(~하게 들리다), smell(~한 냄새가 나다), taste(~한 맛이 나다), feel(~하게 느끼다)이 있고, 감각동사 다음에는 보어로 <strong class="grammar-keyword">형용사</strong>를 쓴다.</p>
+      <p><strong>주의</strong> 감각동사 뒤의 보어는 우리말로 ‘~하게’라고 부사처럼 해석되는 경우가 많지만, 형용사가 쓰인다.</p>
+      <ul class="grammar-examples">
+      <li><span lang="en">Ellen looks beautifully.</span> <span class="grammar-note">(X)</span> → <span lang="en">Ellen <strong>looks beautiful</strong>.</span> <span class="grammar-note">(O)</span></li>
+      </ul>
+      <p><strong>주의</strong> 감각동사 뒤에 명사가 오는 경우에는 「감각동사+<strong class="grammar-keyword">like</strong>+명사」의 형태로 쓴다.</p>
+      <ul class="grammar-examples">
+      <li><span lang="en">This soap <strong>smells like a rose</strong>.</span></li>
+      </ul>
+      <h3>B. 동명사</h3>
+      <ul class="grammar-examples">
+      <li><span lang="en">I like <strong>playing baseball</strong>.</span> <span class="grammar-gloss">나는 야구를 하는 것을 좋아한다.</span></li>
+      <li><span lang="en"><strong>Making a movie</strong> is not easy.</span> <span class="grammar-gloss">영화를 만드는 것은 쉽지 않다.</span></li>
+      <li><span lang="en">Thai people enjoy <strong>eating spicy food</strong>.</span> <span class="grammar-gloss">태국 사람들은 매운 음식을 먹는 것을 즐긴다.</span></li>
+      </ul>
+      <h4>1. 형태와 의미</h4>
+      <p>「동사원형+-ing」의 형태로 쓰며, ‘~하기, ~하는 것’이라는 뜻을 나타낸다.</p>
+      <h4>2. 동명사의 역할</h4>
+      <p>동명사는 명사처럼 쓰여 문장에서 주어, <strong class="grammar-keyword">목적어</strong>, 보어 역할을 할 수 있다.</p>
+      <h4>3. 동명사를 주어로 쓸 경우</h4>
+      <p>동명사를 주어로 쓸 경우 <strong class="grammar-keyword">단수</strong> 취급하여 단수 동사를 쓴다.</p>
+      <ul class="grammar-examples">
+      <li><span lang="en"><strong>Walking</strong> is good exercise.</span></li>
+      </ul>
+      <h4>4. 동명사를 목적어로 취하는 동사</h4>
+      <p>동명사를 목적어로 취하는 동사에는 enjoy, keep, finish, give up, stop, consider 등이 있다.</p>
+      <ul class="grammar-examples">
+      <li><span lang="en">John finished <strong>taking a shower</strong>.</span></li>
+      <li><span lang="en">She didn’t give up <strong>studying math</strong>.</span></li>
+      </ul>
+    </section>
   </section>
-  <section class="lesson">
+  <section class="lesson" data-lesson="7">
     <div class="heading">
     <h1 class="section-title lesson-title" lang="en">Lesson 7 Think Big, Be Creative!</h1>
   </div>
@@ -477,7 +923,7 @@
         </div>
       </div>
       <h3>Topic 1 · pp. 122–123</h3>
-      <h4>A · 1</h4>
+      <h4 data-recording="output/lesson-7/media/topic-1-a.mp3" data-recording-label="A 전체">A · 1</h4>
       <p><strong>G:</strong> The school festival is fun.</p>
       <p><strong>B:</strong> I feel the same. Look at these photos.</p>
       <p><strong>G:</strong> What do you think about them?</p>
@@ -491,7 +937,7 @@
       <p><strong>G:</strong> What do you think about the magic show?</p>
       <p><strong>B:</strong> I think it’s amazing.</p>
       <p><strong>G:</strong> I feel the same. I think magic is so cool.</p>
-      <h4>B</h4>
+      <h4 data-recording="output/lesson-7/media/topic-1-b.mp3" data-video="https://youtu.be/haI_u_N2vK0" data-video-label="Topic 1 B (pp.122~123)" data-recording-label="B">B</h4>
       <p><strong>B:</strong> Suyeon, you got a face painting.</p>
       <p><strong>G:</strong> Yes, Minho. What do you think about it?</p>
       <p><strong>B:</strong> I think it’s cute. I like the cat.</p>
@@ -502,7 +948,7 @@
       <p><strong>G:</strong> I think it’s going to look great on you.</p>
       <p><strong>B:</strong> Okay. I’m going to get it.</p>
       <h3>Topic 2 · pp. 124–125</h3>
-      <h4>A</h4>
+      <h4 data-recording="output/lesson-7/media/topic-2-a.mp3" data-video="https://youtu.be/j7_fSlzfZ4I" data-video-label="Topic 2 (pp.124~125)" data-recording-label="A">A</h4>
       <p><strong>Jiho:</strong> Look at this picture. What do you think about it, Yena?</p>
       <p><strong>Yena:</strong> I like it. I think the duck is cute.</p>
       <p><strong>Jiho:</strong> What about you, Andy?</p>
@@ -512,11 +958,11 @@
       <p><strong>Andy:</strong> Oh, now I can see the rabbit, too!</p>
       <p><strong>Yena:</strong> That’s interesting! We can see different things in the same picture.</p>
       <h3>Check Up · pp. 138–139</h3>
-      <h4>A</h4>
+      <h4 data-recording="output/lesson-7/media/check-up-a.mp3" data-recording-label="A">A</h4>
       <p><strong>B:</strong> Look over there! What do you think about it?</p>
       <p><strong>G:</strong> I think it’s very useful. What about you?</p>
       <p><strong>B:</strong> I feel the same. We can fly around the world on it.</p>
-      <h4>B</h4>
+      <h4 data-recording="output/lesson-7/media/check-up-b.mp3" data-recording-label="B">B</h4>
       <p><strong>G:</strong> Josh, what do you think about English?</p>
       <p><strong>B:</strong> I think it’s hard. What about you?</p>
       <p><strong>G:</strong> I think it’s interesting.</p>
@@ -619,8 +1065,61 @@
         <li><span lang="en"><strong>When</strong> does the vacation start?</span> <span class="grammar-gloss">방학은 언제 시작되니?</span></li>
       </ul>
     </section>
+    <section class="panel grammar" aria-labelledby="lesson-7-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-7-grammar-supplement">Lesson 7 Grammar · 개념 이해</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 7 Grammar audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>A. 비교급</h3>
+      <ul class="grammar-examples">
+      <li><span lang="en">An airplane is <strong>faster than</strong> a car.</span> <span class="grammar-gloss">비행기는 자동차보다 더 빠르다.</span></li>
+      <li><span lang="en">The movie is <strong>more famous than</strong> the book.</span> <span class="grammar-gloss">그 영화는 그 책보다 더 유명하다.</span></li>
+      </ul>
+      <h4>1. 비교급의 의미와 형태</h4>
+      <p>‘더 ~한〔하게〕’의 뜻으로 두 대상을 비교할 때 쓰며, 「형용사/부사의 비교급+<strong class="grammar-keyword">than</strong>」의 형태로 쓴다.</p>
+      <ul class="grammar-examples">
+      <li><span lang="en">Tom is <strong>older than</strong> Mike.</span></li>
+      <li><span lang="en">I’m <strong>taller than</strong> my mom.</span></li>
+      </ul>
+      <h4>2. 비교급 만들기</h4>
+      <table class="grammar-reference">
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="4">2음절 이내</th><th scope="row">대부분의 경우 (+-er)</th><td lang="en">tall → taller, old → older</td></tr>
+          <tr><th scope="row">-e로 끝나는 경우 (+-r)</th><td lang="en">late → later, large → larger</td></tr>
+          <tr><th scope="row">「단모음+단자음」으로 끝나는 경우<br>자음을 한 번 더 쓰고 +-er</th><td lang="en">big → <strong class="grammar-keyword">bigger</strong>, hot → hotter</td></tr>
+          <tr><th scope="row">자음+y로 끝나는 경우 (y → -i+-er)</th><td lang="en">happy → happier, easy → easier</td></tr>
+          <tr><th scope="row" colspan="2">3음절 이상 (more+원급)</th><td lang="en">exciting → more exciting</td></tr>
+          <tr><th scope="row" colspan="2">불규칙 변화</th><td lang="en">good/well → <strong class="grammar-keyword">better</strong>, bad/ill → worse, many/much → more</td></tr>
+        </tbody>
+      </table>
+      <ul class="grammar-examples">
+      <li><span lang="en">Samgyetang is <strong>tastier than</strong> chicken soup.</span></li>
+      <li><span lang="en">Health is <strong>more important than</strong> money.</span></li>
+      </ul>
+      <h3>B. 접속사 when</h3>
+      <ul class="grammar-examples">
+      <li><span lang="en"><strong>When he was 33</strong>, he moved to Paris.</span> <span class="grammar-gloss">그가 33살이었을 때, 그는 파리로 이사했다.</span></li>
+      <li><span lang="en">I saw the sun <strong>when I woke up</strong>.</span> <span class="grammar-gloss">내가 일어났을 때, 나는 해를 보았다.</span></li>
+      </ul>
+      <h4>1. 접속사 when의 의미와 형태</h4>
+      <p>‘~할 때’의 뜻으로 시간을 나타내는 부사절을 이끌며, 뒤에는 「주어+동사」 형태의 절이 온다.</p>
+      <ul class="grammar-examples">
+      <li><span lang="en"><strong>When I was young</strong>, I traveled a lot.</span></li>
+      </ul>
+      <p><strong>2.</strong> when이 이끄는 절은 주절의 앞과 뒤에 모두 올 수 있지만, 주절 앞에 올 때는 뒤에 <strong class="grammar-keyword">콤마(,)</strong>를 쓴다.</p>
+      <ul class="grammar-examples">
+      <li><span lang="en">I never listen to music <strong>when I study</strong>.</span></li>
+      <li><span lang="en"><strong>When I came back home</strong>, my mom was not at home.</span></li>
+      </ul>
+      <p><strong>3.</strong> 미래를 나타낼 때 when이 이끄는 절은 미래시제 대신 <strong class="grammar-keyword">현재시제</strong>를 쓴다.</p>
+      <ul class="grammar-examples">
+      <li><span lang="en">When I will grow up, I will be a doctor.</span> <span class="grammar-note">(X)</span> → <span lang="en"><strong>When I grow up</strong>, I will be a doctor.</span> <span class="grammar-note">(O)</span></li>
+      </ul>
+    </section>
   </section>
-  <section class="lesson">
+  <section class="lesson" data-lesson="8">
     <div class="heading">
     <h1 class="section-title lesson-title" lang="en">Lesson 8 Winter Is Coming!</h1>
   </div>
@@ -704,7 +1203,7 @@
         </div>
       </div>
       <h3>Topic 1 · pp. 142–143</h3>
-      <h4>A · 1</h4>
+      <h4 data-recording="output/lesson-8/media/topic-1-a.mp3" data-recording-label="A 전체">A · 1</h4>
       <p><strong>G:</strong> Jack, what did you do on Saturday?</p>
       <p><strong>B:</strong> I read the book <i>Charlotte’s Web</i>.</p>
       <p><strong>G:</strong> How was it?</p>
@@ -718,7 +1217,7 @@
       <p><strong>G:</strong> Inho, did you have a good weekend?</p>
       <p><strong>B:</strong> Yes. I went ice skating with my friends. How about you?</p>
       <p><strong>G:</strong> I took a snowboarding lesson. It was really fun.</p>
-      <h4>B</h4>
+      <h4 data-recording="output/lesson-8/media/topic-1-b.mp3" data-video="https://youtu.be/Vi9ag4RZFw4" data-video-label="Topic 1 B (pp.142~143)" data-recording-label="B">B</h4>
       <p><strong>B:</strong> Suji, what did you do last weekend?</p>
       <p><strong>G:</strong> I went to a volleyball game.</p>
       <p><strong>B:</strong> Which teams played?</p>
@@ -730,7 +1229,7 @@
       <p><strong>B:</strong> Great. I rode my bike in the park.</p>
       <p><strong>G:</strong> Sounds good.</p>
       <h3>Topic 2 · pp. 144–145</h3>
-      <h4>A</h4>
+      <h4 data-recording="output/lesson-8/media/topic-2-a.mp3" data-video="https://youtu.be/YobIffqd9Po" data-video-label="Topic 2 (pp.144~145)" data-recording-label="A">A</h4>
       <p><strong>Kate:</strong> It snowed all day yesterday, Jiho.</p>
       <p><strong>Jiho:</strong> Yeah, Kate. The snow covered everything.</p>
       <p><strong>Kate:</strong> It was beautiful. Did you go outside?</p>
@@ -741,11 +1240,11 @@
       <p><strong>Jiho:</strong> Why don’t we make them now?</p>
       <p><strong>Kate:</strong> Sure. Let’s go!</p>
       <h3>Check Up · pp. 158–159</h3>
-      <h4>A</h4>
+      <h4 data-recording="output/lesson-8/media/check-up-a.mp3" data-recording-label="A">A</h4>
       <p><strong>B:</strong> Did you have a good weekend, Minji?</p>
       <p><strong>G:</strong> Yes. I got some rest at home. How was your weekend, Tony?</p>
       <p><strong>B:</strong> It was wonderful. I went shopping with my family.</p>
-      <h4>B</h4>
+      <h4 data-recording="output/lesson-8/media/check-up-b.mp3" data-recording-label="B">B</h4>
       <p><strong>G:</strong> Hey, Juho. What did you do last weekend?</p>
       <p><strong>B:</strong> I went to a rock festival.</p>
       <p><strong>G:</strong> How was the festival?</p>
@@ -806,9 +1305,9 @@
       <h4>1. that절의 뜻과 역할</h4>
       <p>접속사 <span lang="en">that</span> 뒤에 <strong>주어 + 동사</strong>가 이어진다. 이렇게 만든 명사절은 문장에서 주어, 목적어, 보어 역할을 할 수 있다.</p>
       <ul class="grammar-examples">
-        <li><strong>주어</strong> · <span lang="en"><strong>That he is creative</strong> is true.</span> <span class="grammar-gloss">그가 창의적이라는 것은 사실이다.</span></li>
-        <li><strong>목적어</strong> · <span lang="en">I think <strong>that she is creative</strong>.</span> <span class="grammar-gloss">나는 그녀가 창의적이라고 생각한다.</span></li>
-        <li><strong>보어</strong> · <span lang="en">The problem is <strong>that I am sick</strong>.</span> <span class="grammar-gloss">문제는 내가 아프다는 것이다.</span></li>
+        <li><strong class="grammar-role" lang="ko">주어</strong> · <span lang="en"><strong>That he is creative</strong> is true.</span> <span class="grammar-gloss">그가 창의적이라는 것은 사실이다.</span></li>
+        <li><strong class="grammar-role" lang="ko">목적어</strong> · <span lang="en">I think <strong>that she is creative</strong>.</span> <span class="grammar-gloss">나는 그녀가 창의적이라고 생각한다.</span></li>
+        <li><strong class="grammar-role" lang="ko">보어</strong> · <span lang="en">The problem is <strong>that I am sick</strong>.</span> <span class="grammar-gloss">문제는 내가 아프다는 것이다.</span></li>
       </ul>
       <h4>2. 목적어절을 이끄는 that</h4>
       <p><span lang="en">think, know, believe, hope</span> 같은 동사 뒤에 <span lang="en">that</span>절을 쓰면 생각하거나 알고 있는 내용 등을 말할 수 있다.</p>
@@ -827,8 +1326,60 @@
         <li><span lang="en">I hope <strong>(that) we can travel to Europe</strong>.</span> <span class="grammar-gloss">나는 우리가 유럽으로 여행을 갈 수 있기를 바란다.</span></li>
       </ul>
     </section>
+    <section class="panel grammar" aria-labelledby="lesson-8-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-8-grammar-supplement">Lesson 8 Grammar · 개념 이해</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 8 Grammar audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>A. 수여동사</h3>
+      <ul class="grammar-examples">
+        <li><span lang="en">I will <strong>send</strong> you this letter.</span> <span class="grammar-gloss">나는 너에게 이 편지를 보낼 것이다.</span></li>
+        <li><span lang="en">My dad <strong>tells</strong> me fun stories.</span> <span class="grammar-gloss">우리 아빠는 나에게 재미있는 이야기를 말해 준다.</span></li>
+        <li><span lang="en">Mr. Lee <strong>teaches</strong> us history.</span> <span class="grammar-gloss">이 선생님은 우리에게 역사를 가르치신다.</span></li>
+      </ul>
+      <h4>1. 의미와 형태</h4>
+      <p>수여동사는 두 개의 <strong class="grammar-keyword">목적어</strong>를 취하는 동사로, 「수여동사+간접목적어+직접목적어」의 형태로 쓴다. ‘~에게(간접목적어) …을(직접목적어) (해) 주다’의 뜻이다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">He <strong>made</strong> her a dress.</span></li>
+        <li><span lang="en">Molly <strong>gave</strong> me a book.</span></li>
+      </ul>
+      <h4>2. 수여동사의 종류</h4>
+      <p><span lang="en">give, send, show, tell, teach, buy, make, cook, ask</span> 등</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">We <strong>gave</strong> her some flowers.</span></li>
+        <li><span lang="en">James <strong>bought</strong> her a doll.</span></li>
+      </ul>
+      <h4>3. 3형식으로의 문장 전환</h4>
+      <p>「수여동사+간접목적어+직접목적어」의 4형식 문장은 간접목적어 앞에 전치사(<span lang="en">to, for, of</span>)를 붙여 「수여동사+직접목적어+<strong class="grammar-keyword">전치사</strong>+간접목적어」로 바꿔 쓸 수 있다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">I <strong>gave</strong> her my pen.</span> <span class="grammar-note">(4형식)</span> → <span lang="en">I <strong>gave</strong> my pen <strong>to</strong> her.</span> <span class="grammar-note">(3형식)</span></li>
+        <li><span lang="en">Eric <strong>bought</strong> Sarah roses.</span> <span class="grammar-note">(4형식)</span> → <span lang="en">Eric <strong>bought</strong> roses <strong>for</strong> Sarah.</span> <span class="grammar-note">(3형식)</span></li>
+      </ul>
+      <table class="grammar-reference">
+        <tbody>
+          <tr><th scope="row">전치사 <span lang="en">to</span>를 쓰는 수여동사</th><td lang="en">give, send, show, tell, teach <span lang="ko">등</span></td></tr>
+          <tr><th scope="row">전치사 <span lang="en">for</span>를 쓰는 수여동사</th><td lang="en">buy, make, cook <span lang="ko">등</span></td></tr>
+          <tr><th scope="row">전치사 <span lang="en">of</span>를 쓰는 수여동사</th><td lang="en">ask <span lang="ko">등</span></td></tr>
+        </tbody>
+      </table>
+      <h3>B. 명사절을 이끄는 접속사 <span lang="en">that</span></h3>
+      <ul class="grammar-examples">
+        <li><span lang="en">I think <strong>that</strong> this book is interesting.</span> <span class="grammar-gloss">나는 이 책이 흥미롭다고 생각한다.</span></li>
+        <li><span lang="en">I think <strong>that</strong> it's a great idea.</span> <span class="grammar-gloss">나는 그것이 훌륭한 생각이라고 생각한다.</span></li>
+        <li><span lang="en">We know <strong>that</strong> the news is true.</span> <span class="grammar-gloss">우리는 그 소식이 사실이라는 것을 안다.</span></li>
+      </ul>
+      <p><strong>접속사 <span lang="en">that</span>의 의미와 쓰임:</strong> ‘~라는 것’의 뜻으로 주어, 보어, 목적어의 역할을 하는 <strong class="grammar-keyword">명사절</strong>을 이끈다. 이때, 목적어 역할의 명사절을 이끄는 <span lang="en">that</span>은 <strong class="grammar-keyword">생략</strong>이 가능하다.</p>
+      <ul class="grammar-examples">
+        <li><span lang="en">It is true <strong>that</strong> he likes animals.</span> <span class="grammar-note">(주어) (It: 가주어, that he likes animals: 진주어)</span></li>
+        <li><span lang="en">The problem is <strong>that</strong> I am sick.</span> <span class="grammar-note">(보어)</span></li>
+        <li><span lang="en">The boy believes <strong>(that)</strong> Santa is real.</span> <span class="grammar-note">(목적어 생략 가능)</span></li>
+        <li><span lang="en">She said <strong>(that)</strong> her brother passed the test.</span> <span class="grammar-note">(목적어 생략 가능)</span></li>
+      </ul>
+    </section>
   </section>
-  <section class="lesson">
+  <section class="lesson" data-lesson="extra">
     <div class="heading">
       <h1 class="section-title lesson-title" lang="en">Extra Reading Material</h1>
     </div>
@@ -888,11 +1439,48 @@
   </section>
   <div class="grouped-materials" id="grouped-materials" hidden></div>
 </main>
+<dialog class="print-settings lesson-settings" id="lesson-settings" aria-labelledby="lesson-settings-title">
+  <form id="lesson-options">
+    <h2 id="lesson-settings-title">레슨 선택</h2>
+    <fieldset>
+      <legend>볼 단원</legend>
+      <div class="lesson-choices">
+        <label><input type="checkbox" name="lesson" value="1" checked> 1단원</label>
+        <label><input type="checkbox" name="lesson" value="2" checked> 2단원</label>
+        <label><input type="checkbox" name="lesson" value="3" checked> 3단원</label>
+        <label><input type="checkbox" name="lesson" value="4" checked> 4단원</label>
+        <label><input type="checkbox" name="lesson" value="5" checked> 5단원</label>
+        <label><input type="checkbox" name="lesson" value="6" checked> 6단원</label>
+        <label><input type="checkbox" name="lesson" value="7" checked> 7단원</label>
+        <label><input type="checkbox" name="lesson" value="8" checked> 8단원</label>
+      </div>
+    </fieldset>
+    <div class="print-dialog-actions">
+      <button class="print-button" type="button" id="show-all-lessons">전체 보기</button>
+      <button class="print-button" type="button" id="close-lesson-settings">닫기</button>
+      <button class="print-button" type="submit">적용</button>
+    </div>
+  </form>
+</dialog>
 <dialog class="print-settings" id="print-settings" aria-labelledby="print-settings-title">
   <form id="print-options">
     <h2 id="print-settings-title">인쇄 설정</h2>
     <div class="print-layout">
       <div>
+        <fieldset>
+          <legend>인쇄할 단원</legend>
+          <div class="lesson-choices">
+            <label><input type="checkbox" name="lesson" value="1" checked> 1단원</label>
+            <label><input type="checkbox" name="lesson" value="2" checked> 2단원</label>
+            <label><input type="checkbox" name="lesson" value="3" checked> 3단원</label>
+            <label><input type="checkbox" name="lesson" value="4" checked> 4단원</label>
+            <label><input type="checkbox" name="lesson" value="5" checked> 5단원</label>
+            <label><input type="checkbox" name="lesson" value="6" checked> 6단원</label>
+            <label><input type="checkbox" name="lesson" value="7" checked> 7단원</label>
+            <label><input type="checkbox" name="lesson" value="8" checked> 8단원</label>
+          </div>
+          <button class="print-button" type="button" id="print-all-lessons">전체 선택</button>
+        </fieldset>
         <label for="print-preview-section">구역</label>
         <select id="print-preview-section">
           <option value="vocabulary">Vocabulary</option>
@@ -937,12 +1525,20 @@
           <legend lang="en">Grammar</legend>
           <label for="print-grammar-preview">미리볼 내용</label>
           <select id="print-grammar-preview">
+            <option value="lesson-1-grammar-supplement">1단원 개념 이해</option>
+            <option value="lesson-2-grammar-supplement">2단원 개념 이해</option>
+            <option value="lesson-3-grammar-supplement">3단원 개념 이해</option>
+            <option value="lesson-4-grammar-supplement">4단원 개념 이해</option>
+            <option value="lesson-5-grammar-supplement">5단원 개념 이해</option>
             <option value="lesson-6-senses">6단원 A. 감각동사</option>
             <option value="lesson-6-gerunds">6단원 B. 동명사</option>
+            <option value="lesson-6-grammar-supplement">6단원 개념 이해</option>
             <option value="lesson-7-comparatives">7단원 A. 비교급</option>
             <option value="lesson-7-when">7단원 B. 접속사 when</option>
+            <option value="lesson-7-grammar-supplement">7단원 개념 이해</option>
             <option value="lesson-8-giving-verbs">8단원 A. 수여동사</option>
             <option value="lesson-8-that">8단원 B. 접속사 that</option>
+            <option value="lesson-8-grammar-supplement">8단원 개념 이해</option>
           </select>
           <div class="print-sliders">
             <label>글자 크기 <output for="grammar-size">10.5 pt</output>
@@ -974,8 +1570,18 @@
 (() => {
   const viewButton = document.getElementById('group-materials');
   const groupedMaterials = document.getElementById('grouped-materials');
-  const firstLessonTitle = document.querySelector('main > .lesson .lesson-title');
-  const originalTitle = firstLessonTitle.textContent;
+  const lessons = [...document.querySelectorAll('main > .lesson[data-lesson]')];
+  const lessonDialog = document.getElementById('lesson-settings');
+  const lessonForm = document.getElementById('lesson-options');
+  const lessonButton = document.getElementById('open-lesson-settings');
+  const lessonBoxes = [...lessonForm.querySelectorAll('[name="lesson"]')];
+  const lessonApply = lessonForm.querySelector('[type="submit"]');
+  const allLessons = lessonBoxes.map(box => box.value);
+  let visibleLessons = allLessons;
+
+  const selectedLessons = boxes => boxes.filter(box => box.checked).map(box => box.value);
+  const includesLesson = (selection, lesson) => selection.length === allLessons.length || selection.includes(lesson);
+
   const materialGroups = [
     ['Vocabulary', '.vocabulary-panel'],
     ['Reading', '.reading:not(.script)'],
@@ -990,13 +1596,49 @@
     heading.textContent = title;
     group.append(heading);
     const panels = [...document.querySelectorAll(`main > .lesson > ${selector}`)].map(panel => {
+      const lesson = panel.parentElement.dataset.lesson;
       const anchor = document.createComment('Original panel position');
       panel.before(anchor);
-      return { panel, anchor };
+      return { panel, anchor, lesson };
     });
     groupedMaterials.append(group);
     return { group, panels };
   });
+
+  function updateLessonVisibility(selection, excludedClass) {
+    for (const lesson of lessons) {
+      lesson.classList.toggle(excludedClass, !includesLesson(selection, lesson.dataset.lesson));
+    }
+    for (const { group, panels } of materialGroups) {
+      for (const { panel, lesson } of panels) {
+        panel.classList.toggle(excludedClass, !includesLesson(selection, lesson));
+      }
+      group.classList.toggle(excludedClass, !panels.some(({ lesson }) => includesLesson(selection, lesson)));
+    }
+  }
+
+  function showLessons(selection) {
+    visibleLessons = selection;
+    updateLessonVisibility(selection, 'screen-excluded');
+    lessonButton.textContent = selection.length === allLessons.length ? '레슨 선택' : `레슨 ${selection.length}개 선택`;
+    lessonDialog.close();
+  }
+
+  lessonButton.addEventListener('click', () => {
+    for (const box of lessonBoxes) box.checked = visibleLessons.includes(box.value);
+    lessonApply.disabled = false;
+    lessonDialog.showModal();
+  });
+  lessonForm.addEventListener('input', () => {
+    lessonApply.disabled = selectedLessons(lessonBoxes).length === 0;
+  });
+  lessonForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const selection = selectedLessons(lessonBoxes);
+    if (selection.length) showLessons(selection);
+  });
+  document.getElementById('show-all-lessons').addEventListener('click', () => showLessons(allLessons));
+  document.getElementById('close-lesson-settings').addEventListener('click', () => lessonDialog.close());
 
   viewButton.addEventListener('click', () => {
     const grouped = document.documentElement.classList.toggle('grouped-view');
@@ -1007,13 +1649,15 @@
       }
     }
     groupedMaterials.hidden = !grouped;
-    firstLessonTitle.textContent = grouped ? 'English Study Materials' : originalTitle;
     viewButton.setAttribute('aria-pressed', String(grouped));
-    viewButton.textContent = grouped ? '단원별 보기' : '유형별 보기';
+    viewButton.textContent = grouped ? 'By Lesson' : 'By Section';
   });
 
   const printDialog = document.getElementById('print-settings');
   const printForm = document.getElementById('print-options');
+  const printLessonBoxes = [...printForm.querySelectorAll('[name="lesson"]')];
+  const printSubmit = printForm.querySelector('[type="submit"]');
+  let printLessons = allLessons;
   const printSections = [...printForm.querySelectorAll('[data-print-section]')];
   const previewPicker = document.getElementById('print-preview-section');
   const grammarPreview = document.getElementById('print-grammar-preview');
@@ -1034,16 +1678,28 @@
     const doc = previewFrame.contentDocument;
     const body = doc?.body;
     if (!body) return;
-    const lessonNumber = key === 'grammar' ? grammarPreview.value.split('-')[1] : '6';
-    document.getElementById('print-preview-lesson').textContent = `${lessonNumber}단원`;
-    previewFrame.title = `${lessonNumber}단원 인쇄 미리보기`;
-    const sampleKey = key === 'grammar' ? grammarPreview.value : key;
+    const samples = [...document.querySelectorAll('main .panel')];
+    const original = key === 'grammar'
+      ? document.getElementById(grammarPreview.value)?.closest('.grammar')
+      : samples.find(panel => panel.matches(printSelectors[key]) && !panel.classList.contains('print-excluded'));
+    const lessonNumber = original
+      ? (key === 'grammar' ? grammarPreview.value.split('-')[1] : original.querySelector('.section-title').textContent.match(/Lesson (\d+)/)?.[1])
+      : null;
+    const sampleKey = key === 'grammar' ? grammarPreview.value : `${key}-${lessonNumber}`;
+    document.getElementById('print-preview-lesson').textContent = lessonNumber ? `${lessonNumber}단원` : '선택 범위';
+    previewFrame.title = lessonNumber ? `${lessonNumber}단원 인쇄 미리보기` : '인쇄 미리보기';
     if (previewKind !== sampleKey) {
-      const original = key === 'grammar'
-        ? document.getElementById(sampleKey).closest('.grammar')
-        : document.querySelector(`main ${printSelectors[key]}`);
+      if (!original) {
+        const message = doc.createElement('p');
+        message.textContent = '선택한 단원에 이 구역의 자료가 없습니다.';
+        body.replaceChildren(message);
+        previewKind = sampleKey;
+        previewViewport.scrollTop = 0;
+        return;
+      }
       const sample = original.cloneNode(true);
-      sample.querySelectorAll('.audio-controls, .script-repeat').forEach(control => control.remove());
+      sample.classList.remove('screen-excluded', 'print-excluded');
+      sample.querySelectorAll('.audio-controls, .script-repeat, .recording-button, .script-video').forEach(control => control.remove());
       body.replaceChildren(sample);
       previewKind = sampleKey;
       previewViewport.scrollTop = 0;
@@ -1104,6 +1760,15 @@
   }
 
   function applyPrintSettings() {
+    printLessons = selectedLessons(printLessonBoxes);
+    updateLessonVisibility(printLessons, 'print-excluded');
+    printSubmit.disabled = printLessons.length === 0;
+    for (const option of grammarPreview.options) {
+      option.hidden = option.disabled = !includesLesson(printLessons, option.value.split('-')[1]);
+    }
+    if (grammarPreview.selectedIndex < 0 || grammarPreview.selectedOptions[0].disabled) {
+      grammarPreview.selectedIndex = [...grammarPreview.options].findIndex(option => !option.disabled);
+    }
     for (const section of printSections) {
       const key = section.dataset.printSection;
       const size = section.querySelector('[name="size"]').valueAsNumber;
@@ -1129,11 +1794,16 @@
     resizePreview();
   });
   document.getElementById('close-print-settings').addEventListener('click', () => printDialog.close());
+  document.getElementById('print-all-lessons').addEventListener('click', () => {
+    for (const box of printLessonBoxes) box.checked = true;
+    applyPrintSettings();
+  });
   printForm.addEventListener('input', applyPrintSettings);
   printForm.addEventListener('reset', () => queueMicrotask(applyPrintSettings));
   printForm.addEventListener('submit', event => {
     event.preventDefault();
     applyPrintSettings();
+    if (!printLessons.length) return;
     printDialog.close();
     window.print();
   });
@@ -1151,6 +1821,62 @@
   }
 
   const controls = [...document.querySelectorAll('.audio-controls')];
+  const recording = new Audio();
+  recording.preload = 'none';
+  let recordingButton = null;
+  let recordingToken = 0;
+
+  function stopRecording() {
+    recordingToken++;
+    if (!recordingButton) return;
+    recording.pause();
+    recordingButton.textContent = '♪';
+    recordingButton.setAttribute('aria-pressed', 'false');
+    recordingButton = null;
+  }
+
+  function playRecording(button, url) {
+    const same = recordingButton === button;
+    stop();
+    if (same) return;
+    const id = recordingToken;
+    recording.src = url;
+    recordingButton = button;
+    button.textContent = '■';
+    button.setAttribute('aria-pressed', 'true');
+    recording.play().catch(() => {
+      if (id !== recordingToken) return;
+      stopRecording();
+      button.title = '녹음을 재생할 수 없어요.';
+    });
+  }
+
+  recording.addEventListener('ended', stopRecording);
+
+  function addRecordingButton(heading) {
+    const url = heading.dataset.recording;
+    if (!url) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'recording-button';
+    button.textContent = '♪';
+    button.title = `교재 녹음 · ${heading.dataset.recordingLabel}`;
+    button.setAttribute('aria-label', button.title);
+    button.setAttribute('aria-pressed', 'false');
+    heading.append(button);
+    targets.set(button, () => playRecording(button, url));
+    if (heading.dataset.video) {
+      const link = document.createElement('a');
+      link.className = 'script-video';
+      link.href = heading.dataset.video;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = '▶';
+      link.title = heading.dataset.videoLabel;
+      link.setAttribute('aria-label', `Video · ${link.title}`);
+      heading.append(link);
+    }
+  }
   const synth = window.speechSynthesis;
   const segmenter = typeof Intl.Segmenter === 'function'
     ? new Intl.Segmenter('en', { granularity: 'sentence' })
@@ -1179,6 +1905,7 @@
   }
 
   function stop(cancel = true) {
+    stopRecording();
     playbackId++;
     clearTimeout(timer);
     timer = null;
@@ -1255,33 +1982,43 @@
       queue.push({ text: spoken, target, language });
     }
 
-    for (const element of panel.querySelectorAll('p, .grammar-examples li, th[scope="row"], td[lang="en"]')) {
-      if (element.matches('p, th')) {
+    function addMixed(target, numberedHeading = false) {
+      const text = target.textContent;
+      const hasKorean = /[가-힣]/.test(text);
+      const parts = hasKorean && /[A-Za-z]/.test(text)
+        ? text.match(/-?[A-Za-z][^가-힣]*|\d*[가-힣](?:(?!-?[A-Za-z])[\s\S])*/g)
+        : [text];
+      const headingNumber = numberedHeading && parts.length > 1
+        ? text.match(/^\s*\d+\.\s*/)?.[0] || ''
+        : '';
+      parts.forEach((part, index) => {
+        const spoken = index === 0 ? headingNumber + part : part;
+        add(target, spoken, /[가-힣]/.test(part) ? 'ko-KR' : 'en-US');
+      });
+    }
+
+    for (const element of panel.querySelectorAll('h2, h3, h4, h5, p, .grammar-examples li, th[scope="row"], th[scope="rowgroup"], td[lang="en"]')) {
+      if (element.matches('h2, h3, h4, h5, p, th')) {
         const target = speechButton();
         target.append(...element.childNodes);
         element.append(target);
-        const text = target.textContent;
-        const hasKorean = /[가-힣]/.test(text);
-        const parts = hasKorean && /[A-Za-z]/.test(text)
-          ? text.match(/-?[A-Za-z][^가-힣]*|[가-힣](?:(?!-?[A-Za-z])[\s\S])*/g)
-          : [text];
-        for (const part of parts) {
-          add(target, part, /[가-힣]/.test(part) ? 'ko-KR' : 'en-US');
-        }
+        addMixed(target, element.matches('h4'));
       } else if (element.matches('li')) {
-        const example = element.querySelector(':scope > span[lang="en"], :scope > .giving-pair');
-        if (!example) continue;
-        const target = speechButton();
-        example.before(target);
-        target.append(example);
-        add(target, example.textContent, 'en-US');
+        for (const item of element.querySelectorAll(':scope > .grammar-role, :scope > span[lang="en"], :scope > .giving-pair, :scope > .grammar-note')) {
+          const target = speechButton();
+          item.before(target);
+          target.append(item);
+          if (item.matches('.grammar-note')) addMixed(target);
+          else add(target, item.textContent, item.lang === 'ko' ? 'ko-KR' : 'en-US');
+        }
       } else {
         const lines = [...element.querySelectorAll(':scope > .grammar-table-example')];
         for (const line of lines.length ? lines : [element]) {
           const target = speechButton();
           target.append(...line.childNodes);
           line.append(target);
-          add(target, target.textContent, 'en-US');
+          if (target.querySelector('[lang="ko"]')) addMixed(target);
+          else add(target, target.textContent, 'en-US');
         }
       }
     }
@@ -1324,9 +2061,11 @@
         repeat.type = 'button';
         repeat.className = 'script-repeat';
         repeat.textContent = '↻';
-        repeat.setAttribute('aria-label', `Repeat ${topic}, ${label}`);
+        repeat.title = `Repeat ${topic}, ${label}`;
+        repeat.setAttribute('aria-label', repeat.title);
         repeat.setAttribute('aria-pressed', 'false');
         element.append(repeat);
+        addRecordingButton(element);
         dialogue = queue;
         first ??= { queue, intro: [topic, label.replace(' · ', ' — ')].filter(Boolean).map(text => ({ text, target: null })) };
         targets.set(repeat, () => repeatButton === repeat ? stop() : play(button, queue, 0, false, repeat));
@@ -1405,12 +2144,13 @@
 
   for (const control of controls) {
     const button = control.querySelector('.audio-play');
+    const panel = control.closest('.panel');
     if (!synth || !window.SpeechSynthesisUtterance) {
       button.disabled = true;
       button.title = 'Audio unavailable';
+      panel.querySelectorAll('[data-recording]').forEach(addRecordingButton);
       continue;
     }
-    const panel = control.closest('.panel');
     if (panel.classList.contains('script')) {
       setupScripts(panel, button);
       continue;
@@ -1427,11 +2167,11 @@
   }
 
   document.addEventListener('click', event => {
-    const target = event.target.closest('.speech-target, .speech-cell, .audio-play, .script-repeat');
+    const target = event.target.closest('.speech-target, .speech-cell, .audio-play, .script-repeat, .recording-button');
     if (target && targets.has(target)) {
       if (highlighted && target.contains(highlighted)) stop();
       else targets.get(target)();
-    } else if (active) {
+    } else if (active || recordingButton) {
       stop();
     }
   });
