@@ -109,10 +109,16 @@
     color: inherit;
   }
   .lesson-settings { width: min(24rem, calc(100% - 24px)); }
-  .lesson-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 16px; }
+  .lesson-choices { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 8px 16px; }
+  .quick-print { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+  .quick-print .print-button { padding-inline: 4px; }
+  .quick-print [aria-pressed="true"] { background: #e8eefb; border-color: #8ca7cf; color: #29446e; }
   .lesson-choices label { cursor: pointer; }
   @media screen { .screen-excluded { display: none; } }
-  @media print { .print-excluded { display: none !important; } }
+  @media print {
+    .print-excluded,
+    .print-section-active .print-section-excluded { display: none !important; }
+  }
   .print-settings::backdrop { background: #18263680; }
   .print-settings h2 { margin: 0 0 12px; }
   .print-settings fieldset { margin: 0 0 10px; padding: 8px 12px; border: 1px solid #cbd5df; }
@@ -174,6 +180,10 @@
       font-size: var(--print-grammar-size, 10.5pt);
       padding-inline: calc(var(--print-grammar-margin, 15mm) - 5mm);
     }
+    .notes {
+      --print-grammar-size: var(--print-notes-size, 10.5pt);
+      --print-grammar-margin: var(--print-notes-margin, 15mm);
+    }
     .grammar-reference { font-size: calc(var(--print-grammar-size, 10.5pt) - 1pt); }
     .grammar-gloss { font-size: inherit; }
     .grammar h3 { margin: 4pt 0; }
@@ -226,11 +236,61 @@
       <button class="print-button" type="button" id="english-smaller" aria-label="Decrease English text size">a</button>
       <button class="print-button" type="button" id="english-larger" aria-label="Increase English text size">A</button>
       <button class="print-button" type="button" id="group-materials" lang="en" aria-controls="grouped-materials" aria-pressed="false">By Section</button>
-      <button class="print-button" type="button" id="open-lesson-settings" aria-haspopup="dialog" aria-controls="lesson-settings">레슨 선택</button>
+      <button class="print-button" type="button" id="open-lesson-settings" aria-haspopup="dialog" aria-controls="lesson-settings">레슨 전체</button>
       <button class="print-button" type="button" id="open-print-settings" aria-haspopup="dialog">Print</button>
     </div>
   </header>
   <section class="lesson" data-lesson="1">
+    <div class="panel vocabulary-panel">
+      <div class="panel-heading">
+        <h2 class="section-title" lang="en">Lesson 1 Vocabulary</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 1 Vocabulary audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+  <div class="table-wrap">
+  <table aria-label="Lesson 1 vocabulary">
+    <colgroup>
+      <col style="width:12%"><col style="width:29%"><col style="width:30%">
+      <col style="width:29%">
+    </colgroup>
+    <thead lang="en"><tr>
+      <th scope="col">Word</th><th scope="col">English Meaning</th><th scope="col">Example</th>
+      <th scope="col">Korean</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row" lang="en">band</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>밴드</td></tr>
+      <tr><th scope="row" lang="en">before</th><td lang="en">at an earlier time</td><td class="example" lang="en">She finishes her homework <strong class="example-word">before</strong> dinner.</td><td><abbr class="pos" title="전치사" aria-label="전치사" lang="en">prep.</abbr>~ 전에</td></tr>
+      <tr><th scope="row" lang="en">club</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>동아리</td></tr>
+      <tr><th scope="row" lang="en">country</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>나라, 국가</td></tr>
+      <tr><th scope="row" lang="en">dance</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>춤추다</td></tr>
+      <tr><th scope="row" lang="en">drumstick</th><td lang="en">a stick used for playing a drum</td><td class="example" lang="en">I play the drums with <strong class="example-word">drumsticks</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>드럼 채</td></tr>
+      <tr><th scope="row" lang="en">everything</th><td lang="en">all things, all that exists</td><td class="example" lang="en"><strong class="example-word">Everything</strong> is ready for the game.</td><td><abbr class="pos" title="대명사" aria-label="대명사" lang="en">pron.</abbr>모든 것</td></tr>
+      <tr><th scope="row" lang="en">exciting</th><td lang="en">making you feel very happy</td><td class="example" lang="en">Music class is <strong class="example-word">exciting</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>신나는, 흥미진진한</td></tr>
+      <tr><th scope="row" lang="en">favorite</th><td lang="en">most liked</td><td class="example" lang="en">Winter is my <strong class="example-word">favorite</strong> season.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>가장 좋아하는</td></tr>
+      <tr><th scope="row" lang="en">first</th><td lang="en">coming before all others in time, order, or importance</td><td class="example" lang="en">I’m the <strong class="example-word">first</strong> child.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>첫 번째의, 처음의</td></tr>
+      <tr><th scope="row" lang="en">from</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="전치사" aria-label="전치사" lang="en">prep.</abbr>~ 출신의; ~에서부터</td></tr>
+      <tr><th scope="row" lang="en">great</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>멋진, 훌륭한</td></tr>
+      <tr><th scope="row" lang="en">hat</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>모자</td></tr>
+      <tr><th scope="row" lang="en">join</th><td lang="en">to become a member of a group</td><td class="example" lang="en">Do you want to <strong class="example-word">join</strong> the art club?</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>가입하다</td></tr>
+      <tr><th scope="row" lang="en">live</th><td lang="en">to have a home in a specified place</td><td class="example" lang="en">She <strong class="example-word">lives</strong> in Busan.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>살다</td></tr>
+      <tr><th scope="row" lang="en">new</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>새로운</td></tr>
+      <tr><th scope="row" lang="en">outside</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="부사" aria-label="부사" lang="en">adv.</abbr>밖에, 밖에서</td></tr>
+      <tr><th scope="row" lang="en">play</th><td lang="en">to perform music; to do sports</td><td class="example" lang="en">My brother <strong class="example-word">plays</strong> tennis after school.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>연주하다; 경기를 하다</td></tr>
+      <tr><th scope="row" lang="en">rugby</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>럭비</td></tr>
+      <tr><th scope="row" lang="en">rule</th><td lang="en">something you have to follow</td><td class="example" lang="en">Let’s follow the classroom <strong class="example-word">rules</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>규칙</td></tr>
+      <tr><th scope="row" lang="en">special</th><td lang="en">different from what is normal or usual</td><td class="example" lang="en">Today is a <strong class="example-word">special</strong> day for my family.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>특별한</td></tr>
+      <tr><th scope="row" lang="en">strong</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>강한, 강력한</td></tr>
+      <tr><th scope="row" lang="en">subject</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>과목</td></tr>
+      <tr><th scope="row" lang="en">sunlight</th><td lang="en">the light of the sun</td><td class="example" lang="en"><strong class="example-word">Sunlight</strong> is very strong in summer.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>햇빛, 햇살</td></tr>
+      <tr><th scope="row" lang="en">team</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>(경기) 팀</td></tr>
+      <tr><th scope="row" lang="en">vegetable</th><td lang="en">a plant or part of a plant used as food</td><td class="example" lang="en">Bibimbap has lots of <strong class="example-word">vegetables</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>야채, 채소</td></tr>
+      <tr><th scope="row" lang="en">well</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="부사" aria-label="부사" lang="en">adv.</abbr>잘</td></tr>
+      <tr><th scope="row" lang="en">without</th><td lang="en">not having or including</td><td class="example" lang="en">People can’t live <strong class="example-word">without</strong> water.</td><td><abbr class="pos" title="전치사" aria-label="전치사" lang="en">prep.</abbr>~ 없이</td></tr>
+    </tbody>
+  </table>
+  </div>
+    </div>
     <article class="reading panel" lang="en">
       <div class="panel-heading">
         <h2 class="section-title">Lesson 1 Reading</h2>
@@ -243,10 +303,77 @@
       <p>Hello. I’m Luca. I’m from New Zealand. People love rugby in my country. I have a rugby ball in my school bag. I’m on the school rugby team. I play rugby very well. My team dances before games. We are strong!</p>
       <p>Hi! I’m Mariam. I live in Dubai. The sunlight is very strong here. My school has a special rule. It’s “No hat, no play.” Students don’t play outside without a hat. I have a blue hat in my school bag. Blue is my favorite color.</p>
     </article>
-    <section class="panel grammar" aria-labelledby="lesson-1-grammar-supplement">
+    <article class="reading script panel" lang="en">
       <div class="panel-heading">
-        <h2 class="section-title" id="lesson-1-grammar-supplement">Lesson 1 Grammar · 개념 이해</h2>
-        <div class="audio-controls" role="group" aria-label="Lesson 1 Grammar audio" lang="en">
+        <h2 class="section-title">Lesson 1 Scripts</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 1 Scripts audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>Topic 1 · pp. 12–13</h3>
+      <h4 data-recording="output/lesson-1/media/topic-1-a.mp3" data-recording-label="A 전체">A · 1</h4>
+      <p><strong>G:</strong> Hi, I’m Yuna. Nice to meet you.</p>
+      <p><strong>B:</strong> Hi, I’m Joe. Nice to meet you, too.</p>
+      <p><strong>G:</strong> I like badminton. Do you like badminton?</p>
+      <p><strong>B:</strong> No, I don’t. I like soccer.</p>
+      <h4>A · 2</h4>
+      <p><strong>G:</strong> Hi, my name is Ginger.</p>
+      <p><strong>B:</strong> Hello, I’m Eric. Nice to meet you.</p>
+      <p><strong>G:</strong> Nice to meet you, too. Do you like music?</p>
+      <p><strong>B:</strong> Yes, I play the guitar in the school band.</p>
+      <h4>A · 3</h4>
+      <p><strong>B:</strong> What’s your favorite subject, Amy?</p>
+      <p><strong>G:</strong> My favorite subject is math. Do you like math, Jihun?</p>
+      <p><strong>B:</strong> No, I don’t. I like English.</p>
+      <h4 data-recording="output/lesson-1/media/topic-1-b.mp3" data-recording-label="B" data-video="https://youtu.be/lP6r7rP3L8k" data-video-label="Lesson 1 · Topic 1 B">B</h4>
+      <p><strong>G:</strong> Hi, my name is Bomi. Nice to meet you.</p>
+      <p><strong>B:</strong> Hi, Bomi. I’m Minwoo. Nice to meet you, too.</p>
+      <p><strong>G:</strong> What are you looking at?</p>
+      <p><strong>B:</strong> I’m looking at posters for our school clubs.</p>
+      <p><strong>G:</strong> Let’s see. Oh, I like the cooking club.</p>
+      <p><strong>B:</strong> Do you like cooking?</p>
+      <p><strong>G:</strong> Yes, I do. Do you like cooking, too?</p>
+      <p><strong>B:</strong> Not really. I like drawing. I will join the art club.</p>
+      <p><strong>G:</strong> Sounds great!</p>
+      <h3>Topic 2 · pp. 14–15</h3>
+      <h4 data-recording="output/lesson-1/media/topic-2-a.mp3" data-recording-label="A" data-video="https://youtu.be/fsC3aM0zMy4" data-video-label="Lesson 1 · Topic 2 A">A</h4>
+      <p><strong>Yena:</strong> Hi, my name is Yena. Nice to meet you.</p>
+      <p><strong>Andy:</strong> Hi, I’m Andy. Nice to meet you, too.</p>
+      <p><strong>Yena:</strong> What’s for lunch today?</p>
+      <p><strong>Andy:</strong> Bibimbap and chicken.</p>
+      <p><strong>Yena:</strong> Wow! I love bibimbap. Do you like bibimbap?</p>
+      <p><strong>Andy:</strong> Not really. I don’t like vegetables.</p>
+      <p><strong>Yena:</strong> Oh, I see. What’s your favorite lunch?</p>
+      <p><strong>Andy:</strong> My favorite lunch is spaghetti.</p>
+      <p><strong>Yena:</strong> Look at the menu! That’s tomorrow’s lunch.</p>
+      <h3>Topic 3 · Before You Read · p. 17</h3>
+      <h4 data-video="https://youtu.be/grMxqmcxJF0" data-video-label="Lesson 1 · Topic 3 B">B</h4>
+      <p><strong>Somi:</strong> Hi, everyone! My name is Somi. I’m from Korea.</p>
+      <p><strong>Luca:</strong> Hi! I’m Luca from New Zealand.</p>
+      <p><strong>Mariam:</strong> Hello! My name is Mariam. I live in Dubai.</p>
+      <p><strong>Somi:</strong> Today is my first day of middle school. I’m so excited. Do you like your school?</p>
+      <p><strong>Mariam:</strong> Yes, I do. I have many friends at school.</p>
+      <p><strong>Luca:</strong> My school has many sports clubs. I love sports.</p>
+      <p><strong>Somi:</strong> Great!</p>
+      <p><strong>Mariam:</strong> Have a good time at your new school.</p>
+      <p><strong>Somi:</strong> Thank you. Have a nice day!</p>
+      <h3>Check Up · pp. 26–27</h3>
+      <h4 data-recording="output/lesson-1/media/check-up-a.mp3" data-recording-label="A">A</h4>
+      <p><strong>G:</strong> Hi, my name is Somin. Nice to meet you.</p>
+      <p><strong>B:</strong> Hi, I’m Eunwoo. Nice to meet you, too.</p>
+      <p><strong>G:</strong> I like English. Do you like English?</p>
+      <p><strong>B:</strong> No, I don’t. I like science.</p>
+      <h4 data-recording="output/lesson-1/media/check-up-b.mp3" data-recording-label="B">B</h4>
+      <p><strong>B:</strong> Hey, Jihee. Do you like tomatoes?</p>
+      <p><strong>G:</strong> No, I don’t. I like pineapples.</p>
+      <p><strong>B:</strong> Okay. Then what about sausages?</p>
+      <p><strong>G:</strong> I really like sausages!</p>
+      <p><strong>B:</strong> That’s great! Now, let’s make a pizza with them.</p>
+    </article>
+    <section class="panel grammar notes" aria-labelledby="lesson-1-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-1-grammar-supplement">Lesson 1 Notes</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 1 Notes audio" lang="en">
           <button class="audio-play" type="button">Play</button>
         </div>
       </div>
@@ -310,6 +437,56 @@
     </section>
   </section>
   <section class="lesson" data-lesson="2">
+    <div class="panel vocabulary-panel">
+      <div class="panel-heading">
+        <h2 class="section-title" lang="en">Lesson 2 Vocabulary</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 2 Vocabulary audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+  <div class="table-wrap">
+  <table aria-label="Lesson 2 vocabulary">
+    <colgroup>
+      <col style="width:12%"><col style="width:29%"><col style="width:30%">
+      <col style="width:29%">
+    </colgroup>
+    <thead lang="en"><tr>
+      <th scope="col">Word</th><th scope="col">English Meaning</th><th scope="col">Example</th>
+      <th scope="col">Korean</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row" lang="en">ahead</th><td lang="en">in or toward the front</td><td class="example" lang="en">Please walk <strong class="example-word">ahead</strong> of me.</td><td><abbr class="pos" title="부사" aria-label="부사" lang="en">adv.</abbr>앞으로, 앞에</td></tr>
+      <tr><th scope="row" lang="en">always</th><td lang="en">at all times</td><td class="example" lang="en">He <strong class="example-word">always</strong> eats breakfast at 7 a.m.</td><td><abbr class="pos" title="부사" aria-label="부사" lang="en">adv.</abbr>항상, 언제나</td></tr>
+      <tr><th scope="row" lang="en">below</th><td lang="en">in a lower position</td><td class="example" lang="en">Write your email address <strong class="example-word">below</strong>.</td><td><abbr class="pos" title="부사" aria-label="부사" lang="en">adv.</abbr>아래에</td></tr>
+      <tr><th scope="row" lang="en">bend</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>구부리다, 굽히다</td></tr>
+      <tr><th scope="row" lang="en">bump into</th><td lang="en">to touch or hit something when moving</td><td class="example" lang="en">I often <strong class="example-word">bump into</strong> a chair in the dark.</td><td>(~에) 부딪히다</td></tr>
+      <tr><th scope="row" lang="en">dry</th><td lang="en">not wet, having little water</td><td class="example" lang="en">The weather is hot and <strong class="example-word">dry</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>건조한</td></tr>
+      <tr><th scope="row" lang="en">eat</th><td lang="en">to put food in your mouth and swallow it</td><td class="example" lang="en">I <strong class="example-word">eat</strong> two eggs every morning.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>먹다</td></tr>
+      <tr><th scope="row" lang="en">fine</th><td lang="en">well or healthy</td><td class="example" lang="en">Everything looks <strong class="example-word">fine</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>건강한, 괜찮은</td></tr>
+      <tr><th scope="row" lang="en">hurt</th><td lang="en">to feel pain, to cause pain</td><td class="example" lang="en">My teeth <strong class="example-word">hurt</strong>.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>아프다, 다치게 하다</td></tr>
+      <tr><th scope="row" lang="en">look at</th><td lang="en"></td><td lang="en"></td><td>~을 보다</td></tr>
+      <tr><th scope="row" lang="en">lose</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>잃어버리다, 잃다</td></tr>
+      <tr><th scope="row" lang="en">many</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>많은</td></tr>
+      <tr><th scope="row" lang="en">mirror</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>거울</td></tr>
+      <tr><th scope="row" lang="en">pain</th><td lang="en">a feeling from being sick or getting hurt</td><td class="example" lang="en">He has a <strong class="example-word">pain</strong> in his leg.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>통증, 고통, 아픔</td></tr>
+      <tr><th scope="row" lang="en">red</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>충혈된; 빨간</td></tr>
+      <tr><th scope="row" lang="en">rest</th><td lang="en">to stop doing work or an activity to get energy back</td><td class="example" lang="en">I will <strong class="example-word">rest</strong> at home this weekend.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>쉬다, 휴식을 취하다</td></tr>
+      <tr><th scope="row" lang="en">right</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>오른쪽 <abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>오른쪽의 (↔ left)</td></tr>
+      <tr><th scope="row" lang="en">safe</th><td lang="en">not in danger, free from risk</td><td class="example" lang="en">Keep your passport in a <strong class="example-word">safe</strong> place.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>안전한</td></tr>
+      <tr><th scope="row" lang="en">send</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>보내다</td></tr>
+      <tr><th scope="row" lang="en">smartphone</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>스마트폰</td></tr>
+      <tr><th scope="row" lang="en">some</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>약간의, 몇몇의</td></tr>
+      <tr><th scope="row" lang="en">sometimes</th><td lang="en">at certain times</td><td class="example" lang="en"><strong class="example-word">Sometimes</strong>, we watch horror movies together.</td><td><abbr class="pos" title="부사" aria-label="부사" lang="en">adv.</abbr>때때로, 가끔</td></tr>
+      <tr><th scope="row" lang="en">spend</th><td lang="en">to use money or time</td><td class="example" lang="en">I <strong class="example-word">spend</strong> some money on snacks.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>(돈·시간을) 사용하다, 쓰다</td></tr>
+      <tr><th scope="row" lang="en">stretch</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>뻗다, 늘이다</td></tr>
+      <tr><th scope="row" lang="en">text</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>문자 메시지 <abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>문자를 보내다</td></tr>
+      <tr><th scope="row" lang="en">text neck</th><td lang="en"></td><td lang="en"></td><td>거북목</td></tr>
+      <tr><th scope="row" lang="en">tip</th><td lang="en">a piece of advice or useful information</td><td class="example" lang="en">Thank you for your cooking <strong class="example-word">tips</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>조언</td></tr>
+      <tr><th scope="row" lang="en">too</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="부사" aria-label="부사" lang="en">adv.</abbr>너무</td></tr>
+    </tbody>
+  </table>
+  </div>
+    </div>
     <article class="reading panel" lang="en">
       <div class="panel-heading">
         <h2 class="section-title">Lesson 2 Reading</h2>
@@ -323,10 +500,66 @@
       <p>Jaemin, are you a smombie? A smombie is a smartphone zombie. You always walk with your smartphone. But you don’t look ahead. You only look at your phone. Sometimes, you bump into people or trees!</p>
       <p>Don’t worry. Here are some tips. Bora, hold your smartphone at eye level. Also, stretch your neck often. Eddie, rest your eyes. Jaemin, look ahead and walk. Let’s be safe and healthy!</p>
     </article>
-    <section class="panel grammar" aria-labelledby="lesson-2-grammar-supplement">
+    <article class="reading script panel" lang="en">
       <div class="panel-heading">
-        <h2 class="section-title" id="lesson-2-grammar-supplement">Lesson 2 Grammar · 개념 이해</h2>
-        <div class="audio-controls" role="group" aria-label="Lesson 2 Grammar audio" lang="en">
+        <h2 class="section-title">Lesson 2 Scripts</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 2 Scripts audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>Topic 1 · pp. 30–31</h3>
+      <h4 data-recording="output/lesson-2/media/topic-1-a.mp3" data-recording-label="A 전체">A · 1</h4>
+      <p><strong>G:</strong> Kevin, what’s wrong?</p>
+      <p><strong>B:</strong> I’m so tired. I get up late these days.</p>
+      <p><strong>G:</strong> You should go to bed before 10 p.m.</p>
+      <p><strong>B:</strong> Okay, I will.</p>
+      <h4>A · 2</h4>
+      <p><strong>G:</strong> What’s wrong, Giho? You look sad.</p>
+      <p><strong>B:</strong> I’m not good at English. What should I do?</p>
+      <p><strong>G:</strong> You should watch movies in English.</p>
+      <p><strong>B:</strong> Okay, I’ll try that.</p>
+      <h4>A · 3</h4>
+      <p><strong>B:</strong> Sora, what’s wrong?</p>
+      <p><strong>G:</strong> I can’t find my pencil case. I lose things often.</p>
+      <p><strong>B:</strong> You should put your name on your things.</p>
+      <p><strong>G:</strong> That’s a good idea.</p>
+      <h4 data-recording="output/lesson-2/media/topic-1-b.mp3" data-recording-label="B" data-video="https://youtu.be/vrm1pKTX8jI" data-video-label="Lesson 2 · Topic 1 B">B</h4>
+      <p><strong>B:</strong> Semi, what’s wrong? You look worried.</p>
+      <p><strong>G:</strong> I can’t go to Jisu’s birthday party today.</p>
+      <p><strong>B:</strong> Oh, no! She’s your best friend.</p>
+      <p><strong>G:</strong> Yeah, but I have to visit my grandparents.</p>
+      <p><strong>B:</strong> Jisu will be sad.</p>
+      <p><strong>G:</strong> I know. What should I do, Nick?</p>
+      <p><strong>B:</strong> You should write a birthday card for her.</p>
+      <p><strong>G:</strong> Okay, I will. Thanks.</p>
+      <h3>Topic 2 · pp. 32–33</h3>
+      <h4 data-recording="output/lesson-2/media/topic-2-a.mp3" data-recording-label="A" data-video="https://youtu.be/7GLMT2vi4fs" data-video-label="Lesson 2 · Topic 2 A">A</h4>
+      <p><strong>Dr. Jones:</strong> Welcome to the Get Healthy Show. What’s wrong, Kate?</p>
+      <p><strong>Kate:</strong> Hi, Dr. Jones. I have no energy. What should I do?</p>
+      <p><strong>Dr. Jones:</strong> Do you eat breakfast these days?</p>
+      <p><strong>Kate:</strong> No, I don’t have time in the morning.</p>
+      <p><strong>Dr. Jones:</strong> Okay. Then do you get enough sleep?</p>
+      <p><strong>Kate:</strong> I’m not sure. I sleep for about 6 hours.</p>
+      <p><strong>Dr. Jones:</strong> I see. First, you should eat breakfast. Breakfast is very important. Also, you should sleep for 8 hours. You will have more energy.</p>
+      <h3>Check Up · pp. 44–45</h3>
+      <h4 data-recording="output/lesson-2/media/check-up-a.mp3" data-recording-label="A 전체">A · 1</h4>
+      <p><strong>B:</strong> What’s wrong, Jia?</p>
+      <p><strong>G:</strong> I’m not good at math. What should I do?</p>
+      <p><strong>B:</strong> You should start with easy math problems.</p>
+      <h4>A · 2</h4>
+      <p><strong>B:</strong> What’s wrong, Seri?</p>
+      <p><strong>G:</strong> I’m always tired. What should I do?</p>
+      <p><strong>B:</strong> You should exercise more.</p>
+      <h4 data-recording="output/lesson-2/media/check-up-b.mp3" data-recording-label="B">B</h4>
+      <p><strong>G:</strong> Hey, Minho. You look nervous. What’s wrong?</p>
+      <p><strong>B:</strong> I have a speech in class tomorrow.</p>
+      <p><strong>G:</strong> You should practice a lot.</p>
+      <p><strong>B:</strong> Okay, I will.</p>
+    </article>
+    <section class="panel grammar notes" aria-labelledby="lesson-2-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-2-grammar-supplement">Lesson 2 Notes</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 2 Notes audio" lang="en">
           <button class="audio-play" type="button">Play</button>
         </div>
       </div>
@@ -371,6 +604,55 @@
     </section>
   </section>
   <section class="lesson" data-lesson="3">
+    <div class="panel vocabulary-panel">
+      <div class="panel-heading">
+        <h2 class="section-title" lang="en">Lesson 3 Vocabulary</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 3 Vocabulary audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+  <div class="table-wrap">
+  <table aria-label="Lesson 3 vocabulary">
+    <colgroup>
+      <col style="width:12%"><col style="width:29%"><col style="width:30%">
+      <col style="width:29%">
+    </colgroup>
+    <thead lang="en"><tr>
+      <th scope="col">Word</th><th scope="col">English Meaning</th><th scope="col">Example</th>
+      <th scope="col">Korean</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row" lang="en">carefully</th><td lang="en">with lots of thought and attention</td><td class="example" lang="en">Please listen <strong class="example-word">carefully</strong>.</td><td><abbr class="pos" title="부사" aria-label="부사" lang="en">adv.</abbr>주의 깊게</td></tr>
+      <tr><th scope="row" lang="en">collect</th><td lang="en">to get things from different places and bring them together</td><td class="example" lang="en">I <strong class="example-word">collect</strong> pictures of cute animals.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>~을 모으다</td></tr>
+      <tr><th scope="row" lang="en">data</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>자료, 데이터</td></tr>
+      <tr><th scope="row" lang="en">decision</th><td lang="en">a choice you make after thinking about it</td><td class="example" lang="en">The final <strong class="example-word">decision</strong> is yours.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>결정, 판단</td></tr>
+      <tr><th scope="row" lang="en">during</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="전치사" aria-label="전치사" lang="en">prep.</abbr>~ 동안 (내내), ~ (하는) 중에</td></tr>
+      <tr><th scope="row" lang="en">everyone</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="대명사" aria-label="대명사" lang="en">pron.</abbr>모든 사람, 모두</td></tr>
+      <tr><th scope="row" lang="en">fact</th><td lang="en">a true piece of information</td><td class="example" lang="en">The movie is based on <strong class="example-word">fact</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>사실</td></tr>
+      <tr><th scope="row" lang="en">fair</th><td lang="en">treating people equally</td><td class="example" lang="en">He is always <strong class="example-word">fair</strong> to the players.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>공정한; 타당한</td></tr>
+      <tr><th scope="row" lang="en">find</th><td lang="en">to discover something you search for</td><td class="example" lang="en">Let’s <strong class="example-word">find</strong> her bike together.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>찾다</td></tr>
+      <tr><th scope="row" lang="en">have fun</th><td lang="en"></td><td lang="en"></td><td>즐거워하다, 즐거운 시간을 보내다</td></tr>
+      <tr><th scope="row" lang="en">hear</th><td lang="en">to be aware of sound through the ear</td><td class="example" lang="en">Can you <strong class="example-word">hear</strong> that noise?</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>(들려오는 소리를) 듣다; 들리다</td></tr>
+      <tr><th scope="row" lang="en">hero</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>영웅</td></tr>
+      <tr><th scope="row" lang="en">hidden</th><td lang="en">difficult to see, know, or find</td><td class="example" lang="en">This message has a <strong class="example-word">hidden</strong> meaning.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>숨은, 숨겨진</td></tr>
+      <tr><th scope="row" lang="en">hit</th><td lang="en">to touch something quickly and with force</td><td class="example" lang="en">Who will <strong class="example-word">hit</strong> a home run today?</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>(안타 등을) 치다</td></tr>
+      <tr><th scope="row" lang="en">loud</th><td lang="en">making a lot of noise</td><td class="example" lang="en">She speaks in a <strong class="example-word">loud</strong> voice.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>(소리가) 큰, 시끄러운</td></tr>
+      <tr><th scope="row" lang="en">make a decision</th><td lang="en"></td><td lang="en"></td><td>결정하다</td></tr>
+      <tr><th scope="row" lang="en">need</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>~을 필요로 하다</td></tr>
+      <tr><th scope="row" lang="en">pitcher</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>투수</td></tr>
+      <tr><th scope="row" lang="en">player</th><td lang="en">someone who plays a sport or game</td><td class="example" lang="en">He is a famous soccer <strong class="example-word">player</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>선수, 참가자</td></tr>
+      <tr><th scope="row" lang="en">practice</th><td lang="en">to keep doing something to improve</td><td class="example" lang="en">Let’s <strong class="example-word">practice</strong> new dance steps.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>연습하다</td></tr>
+      <tr><th scope="row" lang="en">suit</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>의상; 정장</td></tr>
+      <tr><th scope="row" lang="en">take a picture</th><td lang="en"></td><td lang="en"></td><td>사진을 찍다</td></tr>
+      <tr><th scope="row" lang="en">throw</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>던지다</td></tr>
+      <tr><th scope="row" lang="en">useful</th><td lang="en">helping to do or get something</td><td class="example" lang="en">This book has <strong class="example-word">useful</strong> information about sports.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>유용한</td></tr>
+      <tr><th scope="row" lang="en">warm up</th><td lang="en"></td><td lang="en"></td><td>준비 운동을 하다, 몸을 천천히 풀다</td></tr>
+      <tr><th scope="row" lang="en">watch</th><td lang="en">to look at somebody or something for some time</td><td class="example" lang="en">Let’s sit and <strong class="example-word">watch</strong> the game.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>지켜보다; 보다</td></tr>
+      <tr><th scope="row" lang="en">word</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>단어, 낱말</td></tr>
+    </tbody>
+  </table>
+  </div>
+    </div>
     <article class="reading panel" lang="en">
       <div class="panel-heading">
         <h2 class="section-title">Lesson 3 Reading</h2>
@@ -385,10 +667,66 @@
       <p>Teo: I collect data about baseball games. I put the data into a computer. Then I can find useful facts. Who will pitch well on cloudy days? Who will hit best in night games? I’m very good at math!</p>
       <p>Wally: Cheese! I’m taking a picture with a fan. I have fun with everyone. I wear a big bear suit. The suit is very heavy. But that’s okay. Everyone loves me!</p>
     </article>
-    <section class="panel grammar" aria-labelledby="lesson-3-grammar-supplement">
+    <article class="reading script panel" lang="en">
       <div class="panel-heading">
-        <h2 class="section-title" id="lesson-3-grammar-supplement">Lesson 3 Grammar · 개념 이해</h2>
-        <div class="audio-controls" role="group" aria-label="Lesson 3 Grammar audio" lang="en">
+        <h2 class="section-title">Lesson 3 Scripts</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 3 Scripts audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>Topic 1 · pp. 48–49</h3>
+      <h4 data-recording="output/lesson-3/media/topic-1-a.mp3" data-recording-label="A 전체">A · 1</h4>
+      <p><strong>B:</strong> What do you want to be in the future, Minji?</p>
+      <p><strong>G:</strong> I want to be a webtoon artist. I like drawing pictures.</p>
+      <p><strong>B:</strong> That’s great. I’m interested in webtoons, too.</p>
+      <h4>A · 2</h4>
+      <p><strong>G:</strong> Noah, your sandwiches are really good.</p>
+      <p><strong>B:</strong> Thank you. I want to be a chef in the future.</p>
+      <p><strong>G:</strong> That’s wonderful. Good luck to you.</p>
+      <p><strong>B:</strong> Thanks again!</p>
+      <h4>A · 3</h4>
+      <p><strong>G:</strong> What are you interested in, Hajun?</p>
+      <p><strong>B:</strong> I’m interested in movies.</p>
+      <p><strong>G:</strong> Me, too. What do you want to be in the future?</p>
+      <p><strong>B:</strong> I want to be an actor.</p>
+      <h4 data-recording="output/lesson-3/media/topic-1-b.mp3" data-recording-label="B" data-video="https://youtu.be/SQruBXETeB0" data-video-label="Lesson 3 · Topic 1 B">B</h4>
+      <p><strong>B:</strong> What do you want to be in the future, Suji?</p>
+      <p><strong>G:</strong> I’m not sure.</p>
+      <p><strong>B:</strong> Well, what are you interested in?</p>
+      <p><strong>G:</strong> I’m interested in music.</p>
+      <p><strong>B:</strong> Wow! Then, you can be a singer or a songwriter.</p>
+      <p><strong>G:</strong> That’s a great idea. What do you want to be, Junsu?</p>
+      <p><strong>B:</strong> I want to be an animal doctor. I want to help sick animals.</p>
+      <p><strong>G:</strong> That sounds wonderful. Good luck to you!</p>
+      <h3>Topic 2 · pp. 50–51</h3>
+      <h4 data-recording="output/lesson-3/media/topic-2-a.mp3" data-recording-label="A" data-video="https://youtu.be/TGbmlov_wGg" data-video-label="Lesson 3 · Topic 2 A">A</h4>
+      <p><strong>Ann:</strong> Welcome. I’m Ann from BBS News.</p>
+      <p><strong>Jiho:</strong> Hi, my name is Jiho.</p>
+      <p><strong>Ann:</strong> Hello, Jiho. What do you want to be in the future?</p>
+      <p><strong>Jiho:</strong> I want to be a sports reporter. I’m interested in sports.</p>
+      <p><strong>Ann:</strong> You’re in luck! I’m a sports reporter.</p>
+      <p><strong>Jiho:</strong> Really? What do you like about your job?</p>
+      <p><strong>Ann:</strong> I watch sports all day.</p>
+      <p><strong>Jiho:</strong> That sounds wonderful. Then what is difficult about your job?</p>
+      <p><strong>Ann:</strong> I have to learn many sports rules.</p>
+      <p><strong>Jiho:</strong> Oh, I see. Thank you for your time.</p>
+      <p><strong>Ann:</strong> You’re welcome.</p>
+      <h3>Check Up · pp. 62–63</h3>
+      <h4 data-recording="output/lesson-3/media/check-up-a.mp3" data-recording-label="A">A</h4>
+      <p><strong>B:</strong> Eva, what are you interested in?</p>
+      <p><strong>G:</strong> I’m interested in fashion. What about you, Yunho?</p>
+      <p><strong>B:</strong> I’m interested in baking.</p>
+      <h4 data-recording="output/lesson-3/media/check-up-b.mp3" data-recording-label="B">B</h4>
+      <p><strong>G:</strong> Mike, what are you doing?</p>
+      <p><strong>B:</strong> I’m watching a video about a car show.</p>
+      <p><strong>G:</strong> Are you interested in cars?</p>
+      <p><strong>B:</strong> Yes, I want to be a car designer.</p>
+      <p><strong>G:</strong> Wow! That’s cool.</p>
+    </article>
+    <section class="panel grammar notes" aria-labelledby="lesson-3-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-3-grammar-supplement">Lesson 3 Notes</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 3 Notes audio" lang="en">
           <button class="audio-play" type="button">Play</button>
         </div>
       </div>
@@ -444,6 +782,54 @@
     </section>
   </section>
   <section class="lesson" data-lesson="4">
+    <div class="panel vocabulary-panel">
+      <div class="panel-heading">
+        <h2 class="section-title" lang="en">Lesson 4 Vocabulary</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 4 Vocabulary audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+  <div class="table-wrap">
+  <table aria-label="Lesson 4 vocabulary">
+    <colgroup>
+      <col style="width:12%"><col style="width:29%"><col style="width:30%">
+      <col style="width:29%">
+    </colgroup>
+    <thead lang="en"><tr>
+      <th scope="col">Word</th><th scope="col">English Meaning</th><th scope="col">Example</th>
+      <th scope="col">Korean</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row" lang="en">animal</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>동물</td></tr>
+      <tr><th scope="row" lang="en">anymore</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="부사" aria-label="부사" lang="en">adv.</abbr>[부정문, 의문문에서] 이제는, 더 이상(은)</td></tr>
+      <tr><th scope="row" lang="en">come back</th><td lang="en"></td><td lang="en"></td><td>돌아오다</td></tr>
+      <tr><th scope="row" lang="en">dangerous</th><td lang="en">likely to cause harm or injury</td><td class="example" lang="en">A lion is a <strong class="example-word">dangerous</strong> animal.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>위험한</td></tr>
+      <tr><th scope="row" lang="en">elephant</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>코끼리</td></tr>
+      <tr><th scope="row" lang="en">farm</th><td lang="en">a place for growing vegetables or keeping animals</td><td class="example" lang="en">He has 20 pigs on his <strong class="example-word">farm</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>농장, 농가</td></tr>
+      <tr><th scope="row" lang="en">feed</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>먹이를 주다</td></tr>
+      <tr><th scope="row" lang="en">forest</th><td lang="en">a large area of land covered with trees</td><td class="example" lang="en">I saw a rabbit in the <strong class="example-word">forest</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>숲</td></tr>
+      <tr><th scope="row" lang="en">grow</th><td lang="en">to become larger in size</td><td class="example" lang="en">The children <strong class="example-word">grew</strong> up so fast.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>자라다 *과거형: grew</td></tr>
+      <tr><th scope="row" lang="en">make</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>만들다 *과거형: made</td></tr>
+      <tr><th scope="row" lang="en">more</th><td lang="en">a larger number or amount of</td><td class="example" lang="en">I want <strong class="example-word">more</strong> pictures of you.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>더 많은 수[양]의</td></tr>
+      <tr><th scope="row" lang="en">near</th><td lang="en">close to someone or something</td><td class="example" lang="en">There is a big tree <strong class="example-word">near</strong> my house.</td><td><abbr class="pos" title="전치사" aria-label="전치사" lang="en">prep.</abbr>~(에서) 가까이</td></tr>
+      <tr><th scope="row" lang="en">neighbor</th><td lang="en">someone who lives next to or near you</td><td class="example" lang="en">I will invite my <strong class="example-word">neighbors</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>이웃</td></tr>
+      <tr><th scope="row" lang="en">noise</th><td lang="en">a loud or unpleasant sound</td><td class="example" lang="en">I can’t sleep because the <strong class="example-word">noise</strong> is too loud.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>(시끄러운) 소리, 소음</td></tr>
+      <tr><th scope="row" lang="en">one day</th><td lang="en"></td><td lang="en"></td><td>어느 날(과거의 특정한 날), 언젠가(미래의 어느 시기)</td></tr>
+      <tr><th scope="row" lang="en">order</th><td lang="en">to ask for food or drink in a restaurant</td><td class="example" lang="en">I want to <strong class="example-word">order</strong> a ham sandwich.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>주문하다</td></tr>
+      <tr><th scope="row" lang="en">plant</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>심다 <abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>식물</td></tr>
+      <tr><th scope="row" lang="en">present</th><td lang="en">something that you give to someone as a gift</td><td class="example" lang="en">This bag is a <strong class="example-word">present</strong> for my sister.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>선물</td></tr>
+      <tr><th scope="row" lang="en">quickly</th><td lang="en">in a fast manner</td><td class="example" lang="en">She finished her homework <strong class="example-word">quickly</strong>.</td><td><abbr class="pos" title="부사" aria-label="부사" lang="en">adv.</abbr>빨리, 곧</td></tr>
+      <tr><th scope="row" lang="en">rice</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>벼, 쌀, 밥</td></tr>
+      <tr><th scope="row" lang="en">scared</th><td lang="en">afraid of something</td><td class="example" lang="en">She is <strong class="example-word">scared</strong> of the spider.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>무서워하는, 겁먹은</td></tr>
+      <tr><th scope="row" lang="en">stop</th><td lang="en">to cause something to end</td><td class="example" lang="en">The police officer will <strong class="example-word">stop</strong> the fight.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>그만두게 하다, 저지하다</td></tr>
+      <tr><th scope="row" lang="en">thing</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>것, 일; 사물</td></tr>
+      <tr><th scope="row" lang="en">together</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="부사" aria-label="부사" lang="en">adv.</abbr>함께, 같이</td></tr>
+      <tr><th scope="row" lang="en">try</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>시도하다 *과거형: tried</td></tr>
+      <tr><th scope="row" lang="en">village</th><td lang="en">a small town in the countryside</td><td class="example" lang="en">The story is about a small <strong class="example-word">village</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>마을, 촌락</td></tr>
+    </tbody>
+  </table>
+  </div>
+    </div>
     <article class="reading panel" lang="en">
       <div class="panel-heading">
         <h2 class="section-title">Lesson 4 Reading</h2>
@@ -458,10 +844,61 @@
       <p>One day, I said, “Don’t hurt the elephants! They’re just hungry.” My father said, “You’re right. We can plant some food for them.” The people in my village planted rice and bananas near the forest. They grew quickly. The elephants loved our presents.</p>
       <p>Now, the elephants don’t come to our village anymore. They are happy. We are happy, too. Elephants and people can be good neighbors.</p>
     </article>
-    <section class="panel grammar" aria-labelledby="lesson-4-grammar-supplement">
+    <article class="reading script panel" lang="en">
       <div class="panel-heading">
-        <h2 class="section-title" id="lesson-4-grammar-supplement">Lesson 4 Grammar · 개념 이해</h2>
-        <div class="audio-controls" role="group" aria-label="Lesson 4 Grammar audio" lang="en">
+        <h2 class="section-title">Lesson 4 Scripts</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 4 Scripts audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>Topic 1 · pp. 66–67</h3>
+      <h4 data-recording="output/lesson-4/media/topic-1-a.mp3" data-recording-label="A 전체">A · 1</h4>
+      <p><strong>B:</strong> Can you do me a favor?</p>
+      <p><strong>G:</strong> Sure. What is it?</p>
+      <p><strong>B:</strong> Can you open the door?</p>
+      <p><strong>G:</strong> No problem.</p>
+      <h4>A · 2</h4>
+      <p><strong>M:</strong> Can you do me a favor?</p>
+      <p><strong>B:</strong> Of course. What is it?</p>
+      <p><strong>M:</strong> Can you mail this letter for me?</p>
+      <p><strong>B:</strong> Sure.</p>
+      <h4>A · 3</h4>
+      <p><strong>W:</strong> Can you do me a favor?</p>
+      <p><strong>B:</strong> Okay. What is it?</p>
+      <p><strong>W:</strong> Can you order some donuts for me?</p>
+      <p><strong>B:</strong> Sure, no problem.</p>
+      <h4 data-recording="output/lesson-4/media/topic-1-b.mp3" data-recording-label="B" data-video="https://youtu.be/xMOTs_J-4ok" data-video-label="Lesson 4 · Topic 1 B">B</h4>
+      <p><strong>B:</strong> Sumi, you look sad.</p>
+      <p><strong>G:</strong> Yeah. I can’t find my dog, Choco.</p>
+      <p><strong>B:</strong> Oh, no! You mean, your big brown dog?</p>
+      <p><strong>G:</strong> Yes. I’m so worried.</p>
+      <p><strong>B:</strong> Where did you lose him?</p>
+      <p><strong>G:</strong> I lost him in the park. Can you do me a favor, Jason?</p>
+      <p><strong>B:</strong> Sure. What is it?</p>
+      <p><strong>G:</strong> Can you check the park with me?</p>
+      <p><strong>B:</strong> Of course. Let’s go.</p>
+      <h3>Topic 2 · pp. 68–69</h3>
+      <h4 data-recording="output/lesson-4/media/topic-2-a.mp3" data-recording-label="A" data-video="https://youtu.be/ra_1Dx4ky4I" data-video-label="Lesson 4 · Topic 2 A">A</h4>
+      <p><strong>Woman:</strong> Welcome to the children’s library. Thank you for volunteering today. Can you do me a favor? Yena, can you read books to the children? Good. Jiho and Kate, can you play with the children in the game room? Okay. Andy, can you take the crayons and paper to the art room? Thank you all for your help.</p>
+      <h3>Check Up · pp. 80–81</h3>
+      <h4 data-recording="output/lesson-4/media/check-up-a.mp3" data-recording-label="A">A</h4>
+      <p><strong>B:</strong> Hey, Bomi, can you do me a favor?</p>
+      <p><strong>G:</strong> Sure. What is it?</p>
+      <p><strong>B:</strong> Can you feed the dog?</p>
+      <p><strong>G:</strong> No problem.</p>
+      <h4 data-recording="output/lesson-4/media/check-up-b.mp3" data-recording-label="B">B</h4>
+      <p><strong>B:</strong> Today is Mother’s Day.</p>
+      <p><strong>G:</strong> Yeah, let’s throw a party for her.</p>
+      <p><strong>B:</strong> That’s a good idea.</p>
+      <p><strong>G:</strong> I’m going to bake a cake. Can you do me a favor?</p>
+      <p><strong>B:</strong> Sure. What is it?</p>
+      <p><strong>G:</strong> Can you buy some flowers?</p>
+      <p><strong>B:</strong> No problem.</p>
+    </article>
+    <section class="panel grammar notes" aria-labelledby="lesson-4-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-4-grammar-supplement">Lesson 4 Notes</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 4 Notes audio" lang="en">
           <button class="audio-play" type="button">Play</button>
         </div>
       </div>
@@ -529,6 +966,56 @@
     </section>
   </section>
   <section class="lesson" data-lesson="5">
+    <div class="panel vocabulary-panel">
+      <div class="panel-heading">
+        <h2 class="section-title" lang="en">Lesson 5 Vocabulary</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 5 Vocabulary audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+  <div class="table-wrap">
+  <table aria-label="Lesson 5 vocabulary">
+    <colgroup>
+      <col style="width:12%"><col style="width:29%"><col style="width:30%">
+      <col style="width:29%">
+    </colgroup>
+    <thead lang="en"><tr>
+      <th scope="col">Word</th><th scope="col">English Meaning</th><th scope="col">Example</th>
+      <th scope="col">Korean</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row" lang="en">a little</th><td lang="en"></td><td lang="en"></td><td>약간, 조금</td></tr>
+      <tr><th scope="row" lang="en">beach</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>해변, 바닷가</td></tr>
+      <tr><th scope="row" lang="en">city</th><td lang="en">a large place where many people live and work</td><td class="example" lang="en">There are many museums for children in the <strong class="example-word">city</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>도시</td></tr>
+      <tr><th scope="row" lang="en">delicious</th><td lang="en">very pleasant to taste</td><td class="example" lang="en">The cake was <strong class="example-word">delicious</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>맛있는</td></tr>
+      <tr><th scope="row" lang="en">hike</th><td lang="en">to walk a long distance in the mountains</td><td class="example" lang="en">After <strong class="example-word">hiking</strong> the mountain, I was so tired.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>등산하다, 하이킹하다</td></tr>
+      <tr><th scope="row" lang="en">hope</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>희망하다, 바라다, 기대하다</td></tr>
+      <tr><th scope="row" lang="en">laugh</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>(소리를 내어) 웃다</td></tr>
+      <tr><th scope="row" lang="en">lighthouse</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>등대</td></tr>
+      <tr><th scope="row" lang="en">like</th><td lang="en">similar to</td><td class="example" lang="en">She runs fast <strong class="example-word">like</strong> a cheetah.</td><td><abbr class="pos" title="전치사" aria-label="전치사" lang="en">prep.</abbr>~와 같은</td></tr>
+      <tr><th scope="row" lang="en">moment</th><td lang="en">a very short period of time</td><td class="example" lang="en">I enjoyed the peaceful <strong class="example-word">moment</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>순간; 잠깐</td></tr>
+      <tr><th scope="row" lang="en">mountain</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>산</td></tr>
+      <tr><th scope="row" lang="en">observatory</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>전망대</td></tr>
+      <tr><th scope="row" lang="en">ocean</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>대양, 바다</td></tr>
+      <tr><th scope="row" lang="en">push</th><td lang="en">to make something move forward with your body</td><td class="example" lang="en">He <strong class="example-word">pushed</strong> the shopping cart.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>밀다</td></tr>
+      <tr><th scope="row" lang="en">put up</th><td lang="en"></td><td lang="en"></td><td>(텐트를) 치다, 설치하다 *과거형: put up</td></tr>
+      <tr><th scope="row" lang="en">rise</th><td lang="en">to move upward</td><td class="example" lang="en">The sun will <strong class="example-word">rise</strong> at 6 a.m. tomorrow.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>(해·달이) 뜨다; 오르다</td></tr>
+      <tr><th scope="row" lang="en">scary</th><td lang="en">causing fear or making someone feel afraid</td><td class="example" lang="en">The movie is really <strong class="example-word">scary</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>무서운, 겁나는</td></tr>
+      <tr><th scope="row" lang="en">September</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>9월</td></tr>
+      <tr><th scope="row" lang="en">shake</th><td lang="en">to make movements from side to side or up and down</td><td class="example" lang="en">Leaves <strong class="example-word">shake</strong> in the wind.</td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>흔들리다 *과거형: shook</td></tr>
+      <tr><th scope="row" lang="en">shine</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>비추다; 빛나다</td></tr>
+      <tr><th scope="row" lang="en">steep</th><td lang="en">rising or falling sharply</td><td class="example" lang="en">The hill is <strong class="example-word">steep</strong>, so be careful.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>가파른</td></tr>
+      <tr><th scope="row" lang="en">sunrise</th><td lang="en">the time when the sun starts to appear in the morning</td><td class="example" lang="en">The <strong class="example-word">sunrise</strong> over the sea was beautiful.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>해돋이, 일출</td></tr>
+      <tr><th scope="row" lang="en">trip</th><td lang="en">a journey to a place</td><td class="example" lang="en">I’m excited about the <strong class="example-word">trip</strong>.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>여행</td></tr>
+      <tr><th scope="row" lang="en">turn</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="동사" aria-label="동사" lang="en">v.</abbr>변하다; 돌다</td></tr>
+      <tr><th scope="row" lang="en">wake up</th><td lang="en"></td><td lang="en"></td><td>(잠에서) 깨다 *과거형: woke up</td></tr>
+      <tr><th scope="row" lang="en">wave</th><td lang="en"></td><td lang="en"></td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>파도, 물결</td></tr>
+      <tr><th scope="row" lang="en">wish</th><td lang="en">a desire or hope for something to happen</td><td class="example" lang="en">The boy made a <strong class="example-word">wish</strong> for his birthday.</td><td><abbr class="pos" title="명사" aria-label="명사" lang="en">n.</abbr>소원</td></tr>
+      <tr><th scope="row" lang="en">wonderful</th><td lang="en">extremely good</td><td class="example" lang="en">The musical was <strong class="example-word">wonderful</strong>.</td><td><abbr class="pos" title="형용사" aria-label="형용사" lang="en">adj.</abbr>훌륭한</td></tr>
+    </tbody>
+  </table>
+  </div>
+    </div>
     <article class="reading panel" lang="en">
       <div class="panel-heading">
         <h2 class="section-title">Lesson 5 Reading</h2>
@@ -546,10 +1033,69 @@
       <p>For lunch, we ate gamjajeon. It was like a pancake. I loved it. After lunch, we visited Sokcho Lighthouse Observatory. We walked up many steep stairs. Our legs were tired. But at the top, the view was beautiful. We saw the city, the ocean, and the mountains. Subin said, “This lighthouse is about 70 years old. It still shines its light for ships at night.” I said, “Wow, that’s amazing!”</p>
       <p>Every moment of this trip was wonderful. I took many pictures. I will always remember Korea.</p>
     </article>
-    <section class="panel grammar" aria-labelledby="lesson-5-grammar-supplement">
+    <article class="reading script panel" lang="en">
       <div class="panel-heading">
-        <h2 class="section-title" id="lesson-5-grammar-supplement">Lesson 5 Grammar · 개념 이해</h2>
-        <div class="audio-controls" role="group" aria-label="Lesson 5 Grammar audio" lang="en">
+        <h2 class="section-title">Lesson 5 Scripts</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 5 Scripts audio" lang="en">
+          <button class="audio-play" type="button">Play</button>
+        </div>
+      </div>
+      <h3>Topic 1 · pp. 84–85</h3>
+      <h4 data-recording="output/lesson-5/media/topic-1-a.mp3" data-recording-label="A 전체">A · 1</h4>
+      <p><strong>G:</strong> Jiho, what are you going to do after school today?</p>
+      <p><strong>B:</strong> I’m going to walk my dog. How about you?</p>
+      <p><strong>G:</strong> I’m going to ride my bike.</p>
+      <p><strong>B:</strong> That sounds like fun. Have a great time.</p>
+      <h4>A · 2</h4>
+      <p><strong>B:</strong> Minseo, what are you going to do this Sunday?</p>
+      <p><strong>G:</strong> I’m going to watch a movie.</p>
+      <p><strong>B:</strong> What movie are you going to watch?</p>
+      <p><strong>G:</strong> I’m going to watch Spider-Man.</p>
+      <p><strong>B:</strong> Great. Have a good time.</p>
+      <h4>A · 3</h4>
+      <p><strong>B:</strong> Eunjin, what are you going to do this weekend?</p>
+      <p><strong>G:</strong> I’m going to skateboard in the park. How about you?</p>
+      <p><strong>B:</strong> I’m going to visit my grandmother.</p>
+      <p><strong>G:</strong> Okay. Have a nice weekend!</p>
+      <h4 data-recording="output/lesson-5/media/topic-1-b.mp3" data-recording-label="B" data-video="https://youtu.be/XXNAl4bCYrY" data-video-label="Lesson 5 · Topic 1 B">B</h4>
+      <p><strong>G:</strong> It’s Friday! I’m so happy.</p>
+      <p><strong>B:</strong> That’s great! What are you going to do this weekend, Sumin?</p>
+      <p><strong>G:</strong> I’m going to go hiking with my family.</p>
+      <p><strong>B:</strong> That’s wonderful!</p>
+      <p><strong>G:</strong> Yes. We’re going to hike Sobaeksan. What are you going to do, Oliver?</p>
+      <p><strong>B:</strong> I’m going to read some books.</p>
+      <p><strong>G:</strong> That sounds good. Have a nice weekend.</p>
+      <p><strong>B:</strong> Thanks. You, too.</p>
+      <h3>Topic 2 · pp. 86–87</h3>
+      <h4 data-recording="output/lesson-5/media/topic-2-a.mp3" data-recording-label="A" data-video="https://youtu.be/kFXT-y94760" data-video-label="Lesson 5 · Topic 2 A">A</h4>
+      <p><strong>Kate:</strong> Look! Here are our train tickets to Seoul!</p>
+      <p><strong>Andy:</strong> Oh, yeah! What are the plans for our family trip?</p>
+      <p><strong>Kate:</strong> On Saturday, we’re going to go to Namsan Seoul Tower.</p>
+      <p><strong>Andy:</strong> Mom really wanted to go there.</p>
+      <p><strong>Kate:</strong> After that, we’re going to try some street food.</p>
+      <p><strong>Andy:</strong> I can’t wait! What are we going to do on Sunday?</p>
+      <p><strong>Kate:</strong> We’re going to go to an amusement park.</p>
+      <p><strong>Andy:</strong> Great! It’s going to be sunny and warm on Sunday.</p>
+      <p><strong>Kate:</strong> We’re going to have a great time.</p>
+      <h3>Check Up · pp. 98–99</h3>
+      <h4 data-recording="output/lesson-5/media/check-up-a.mp3" data-recording-label="A">A</h4>
+      <p><strong>G:</strong> Seho, what are you going to do this weekend?</p>
+      <p><strong>B:</strong> I’m going to play basketball with my friends. How about you, Minji?</p>
+      <p><strong>G:</strong> I’m going to take some pictures in the park.</p>
+      <p><strong>B:</strong> That sounds fun. Have a good weekend.</p>
+      <p><strong>G:</strong> Thanks. You, too.</p>
+      <h4 data-recording="output/lesson-5/media/check-up-b.mp3" data-recording-label="B">B</h4>
+      <p><strong>G:</strong> My family is going to travel to Busan!</p>
+      <p><strong>B:</strong> Great! What are you going to do there?</p>
+      <p><strong>G:</strong> We’re planning to go to the beach on Saturday.</p>
+      <p><strong>B:</strong> Sounds great! What about Sunday?</p>
+      <p><strong>G:</strong> On Sunday, we’re going to visit a fish market.</p>
+      <p><strong>B:</strong> Have a wonderful trip!</p>
+    </article>
+    <section class="panel grammar notes" aria-labelledby="lesson-5-grammar-supplement">
+      <div class="panel-heading">
+        <h2 class="section-title" id="lesson-5-grammar-supplement">Lesson 5 Notes</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 5 Notes audio" lang="en">
           <button class="audio-play" type="button">Play</button>
         </div>
       </div>
@@ -803,10 +1349,10 @@
         <li><span lang="en">We started <strong>building our new house</strong>.</span> <span class="grammar-gloss">우리는 새집을 짓기 시작했다.</span></li>
       </ul>
     </section>
-    <section class="panel grammar" aria-labelledby="lesson-6-grammar-supplement">
+    <section class="panel grammar notes" aria-labelledby="lesson-6-grammar-supplement">
       <div class="panel-heading">
-        <h2 class="section-title" id="lesson-6-grammar-supplement">Lesson 6 Grammar · 개념 이해</h2>
-        <div class="audio-controls" role="group" aria-label="Lesson 6 Grammar audio" lang="en">
+        <h2 class="section-title" id="lesson-6-grammar-supplement">Lesson 6 Notes</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 6 Notes audio" lang="en">
           <button class="audio-play" type="button">Play</button>
         </div>
       </div>
@@ -1065,10 +1611,10 @@
         <li><span lang="en"><strong>When</strong> does the vacation start?</span> <span class="grammar-gloss">방학은 언제 시작되니?</span></li>
       </ul>
     </section>
-    <section class="panel grammar" aria-labelledby="lesson-7-grammar-supplement">
+    <section class="panel grammar notes" aria-labelledby="lesson-7-grammar-supplement">
       <div class="panel-heading">
-        <h2 class="section-title" id="lesson-7-grammar-supplement">Lesson 7 Grammar · 개념 이해</h2>
-        <div class="audio-controls" role="group" aria-label="Lesson 7 Grammar audio" lang="en">
+        <h2 class="section-title" id="lesson-7-grammar-supplement">Lesson 7 Notes</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 7 Notes audio" lang="en">
           <button class="audio-play" type="button">Play</button>
         </div>
       </div>
@@ -1326,10 +1872,10 @@
         <li><span lang="en">I hope <strong>(that) we can travel to Europe</strong>.</span> <span class="grammar-gloss">나는 우리가 유럽으로 여행을 갈 수 있기를 바란다.</span></li>
       </ul>
     </section>
-    <section class="panel grammar" aria-labelledby="lesson-8-grammar-supplement">
+    <section class="panel grammar notes" aria-labelledby="lesson-8-grammar-supplement">
       <div class="panel-heading">
-        <h2 class="section-title" id="lesson-8-grammar-supplement">Lesson 8 Grammar · 개념 이해</h2>
-        <div class="audio-controls" role="group" aria-label="Lesson 8 Grammar audio" lang="en">
+        <h2 class="section-title" id="lesson-8-grammar-supplement">Lesson 8 Notes</h2>
+        <div class="audio-controls" role="group" aria-label="Lesson 8 Notes audio" lang="en">
           <button class="audio-play" type="button">Play</button>
         </div>
       </div>
@@ -1456,7 +2002,7 @@
       </div>
     </fieldset>
     <div class="print-dialog-actions">
-      <button class="print-button" type="button" id="show-all-lessons">전체 보기</button>
+      <button class="print-button" type="button" id="clear-lesson-selection">전체 해제</button>
       <button class="print-button" type="button" id="close-lesson-settings">닫기</button>
       <button class="print-button" type="submit">적용</button>
     </div>
@@ -1479,14 +2025,23 @@
             <label><input type="checkbox" name="lesson" value="7" checked> 7단원</label>
             <label><input type="checkbox" name="lesson" value="8" checked> 8단원</label>
           </div>
-          <button class="print-button" type="button" id="print-all-lessons">전체 선택</button>
+          <button class="print-button" type="button" id="clear-print-selection">전체 해제</button>
         </fieldset>
+        <div class="quick-print" role="group" aria-label="인쇄 범위">
+          <button class="print-button" type="button" data-quick-print="all" aria-pressed="true">All</button>
+          <button class="print-button" type="button" data-quick-print="vocabulary" aria-pressed="false">Vocabulary</button>
+          <button class="print-button" type="button" data-quick-print="reading" aria-pressed="false">Reading</button>
+          <button class="print-button" type="button" data-quick-print="scripts" aria-pressed="false">Scripts</button>
+          <button class="print-button" type="button" data-quick-print="grammar" aria-pressed="false">Grammar</button>
+          <button class="print-button" type="button" data-quick-print="notes" aria-pressed="false">Notes</button>
+        </div>
         <label for="print-preview-section">구역</label>
         <select id="print-preview-section">
           <option value="vocabulary">Vocabulary</option>
           <option value="reading">Reading</option>
           <option value="scripts">Scripts</option>
           <option value="grammar">Grammar</option>
+          <option value="notes">Notes</option>
         </select>
       <fieldset data-print-section="vocabulary">
         <legend lang="en">Vocabulary</legend>
@@ -1523,29 +2078,23 @@
       </fieldset>
         <fieldset data-print-section="grammar" hidden>
           <legend lang="en">Grammar</legend>
-          <label for="print-grammar-preview">미리볼 내용</label>
-          <select id="print-grammar-preview">
-            <option value="lesson-1-grammar-supplement">1단원 개념 이해</option>
-            <option value="lesson-2-grammar-supplement">2단원 개념 이해</option>
-            <option value="lesson-3-grammar-supplement">3단원 개념 이해</option>
-            <option value="lesson-4-grammar-supplement">4단원 개념 이해</option>
-            <option value="lesson-5-grammar-supplement">5단원 개념 이해</option>
-            <option value="lesson-6-senses">6단원 A. 감각동사</option>
-            <option value="lesson-6-gerunds">6단원 B. 동명사</option>
-            <option value="lesson-6-grammar-supplement">6단원 개념 이해</option>
-            <option value="lesson-7-comparatives">7단원 A. 비교급</option>
-            <option value="lesson-7-when">7단원 B. 접속사 when</option>
-            <option value="lesson-7-grammar-supplement">7단원 개념 이해</option>
-            <option value="lesson-8-giving-verbs">8단원 A. 수여동사</option>
-            <option value="lesson-8-that">8단원 B. 접속사 that</option>
-            <option value="lesson-8-grammar-supplement">8단원 개념 이해</option>
-          </select>
           <div class="print-sliders">
             <label>글자 크기 <output for="grammar-size">10.5 pt</output>
               <input id="grammar-size" name="size" type="range" min="8" max="16" step="0.5" value="10.5">
             </label>
             <label>한쪽 여백 <output for="grammar-margin">15 mm</output>
               <input id="grammar-margin" name="margin" type="range" min="5" max="20" step="1" value="15">
+            </label>
+          </div>
+        </fieldset>
+        <fieldset data-print-section="notes" hidden>
+          <legend lang="en">Notes</legend>
+          <div class="print-sliders">
+            <label>글자 크기 <output for="notes-size">10.5 pt</output>
+              <input id="notes-size" name="size" type="range" min="8" max="16" step="0.5" value="10.5">
+            </label>
+            <label>한쪽 여백 <output for="notes-margin">15 mm</output>
+              <input id="notes-margin" name="margin" type="range" min="5" max="20" step="1" value="15">
             </label>
           </div>
         </fieldset>
@@ -1586,7 +2135,8 @@
     ['Vocabulary', '.vocabulary-panel'],
     ['Reading', '.reading:not(.script)'],
     ['Scripts', '.script'],
-    ['Grammar', '.grammar']
+    ['Grammar', '.grammar:not(.notes)'],
+    ['Notes', '.notes']
   ].map(([title, selector]) => {
     const group = document.createElement('section');
     group.className = 'material-group';
@@ -1620,7 +2170,7 @@
   function showLessons(selection) {
     visibleLessons = selection;
     updateLessonVisibility(selection, 'screen-excluded');
-    lessonButton.textContent = selection.length === allLessons.length ? '레슨 선택' : `레슨 ${selection.length}개 선택`;
+    lessonButton.textContent = selection.length === allLessons.length ? '레슨 전체' : `레슨 ${selection.join(', ')}`;
     lessonDialog.close();
   }
 
@@ -1637,7 +2187,10 @@
     const selection = selectedLessons(lessonBoxes);
     if (selection.length) showLessons(selection);
   });
-  document.getElementById('show-all-lessons').addEventListener('click', () => showLessons(allLessons));
+  document.getElementById('clear-lesson-selection').addEventListener('click', () => {
+    for (const box of lessonBoxes) box.checked = false;
+    lessonApply.disabled = true;
+  });
   document.getElementById('close-lesson-settings').addEventListener('click', () => lessonDialog.close());
 
   viewButton.addEventListener('click', () => {
@@ -1656,18 +2209,22 @@
   const printDialog = document.getElementById('print-settings');
   const printForm = document.getElementById('print-options');
   const printLessonBoxes = [...printForm.querySelectorAll('[name="lesson"]')];
+  const quickPrintButtons = [...printForm.querySelectorAll('[data-quick-print]')];
+  let selectedPrintSection = 'all';
   const printSubmit = printForm.querySelector('[type="submit"]');
   let printLessons = allLessons;
   const printSections = [...printForm.querySelectorAll('[data-print-section]')];
   const previewPicker = document.getElementById('print-preview-section');
-  const grammarPreview = document.getElementById('print-grammar-preview');
   const previewFrame = document.getElementById('print-preview-frame');
   const previewViewport = document.getElementById('print-preview-viewport');
   let previewKind;
   const printSelectors = {
+    all: '.panel',
     vocabulary: '.vocabulary-panel',
     reading: '.reading:not(.script)',
-    scripts: '.reading.script'
+    scripts: '.reading.script',
+    grammar: '.grammar:not(.notes)',
+    notes: '.notes' 
   };
 
   function updatePreview() {
@@ -1678,14 +2235,10 @@
     const doc = previewFrame.contentDocument;
     const body = doc?.body;
     if (!body) return;
-    const samples = [...document.querySelectorAll('main .panel')];
-    const original = key === 'grammar'
-      ? document.getElementById(grammarPreview.value)?.closest('.grammar')
-      : samples.find(panel => panel.matches(printSelectors[key]) && !panel.classList.contains('print-excluded'));
-    const lessonNumber = original
-      ? (key === 'grammar' ? grammarPreview.value.split('-')[1] : original.querySelector('.section-title').textContent.match(/Lesson (\d+)/)?.[1])
-      : null;
-    const sampleKey = key === 'grammar' ? grammarPreview.value : `${key}-${lessonNumber}`;
+    const original = document.querySelector(`main .panel:is(${printSelectors[key]}):not(.print-excluded)`);
+    const title = original?.querySelector('.section-title');
+    const lessonNumber = title?.textContent.match(/Lesson (\d+)/)?.[1];
+    const sampleKey = `${key}-${title?.textContent || ''}`;
     document.getElementById('print-preview-lesson').textContent = lessonNumber ? `${lessonNumber}단원` : '선택 범위';
     previewFrame.title = lessonNumber ? `${lessonNumber}단원 인쇄 미리보기` : '인쇄 미리보기';
     if (previewKind !== sampleKey) {
@@ -1698,7 +2251,7 @@
         return;
       }
       const sample = original.cloneNode(true);
-      sample.classList.remove('screen-excluded', 'print-excluded');
+      sample.classList.remove('screen-excluded', 'print-excluded', 'print-section-excluded');
       sample.querySelectorAll('.audio-controls, .script-repeat, .recording-button, .script-video').forEach(control => control.remove());
       body.replaceChildren(sample);
       previewKind = sampleKey;
@@ -1762,12 +2315,11 @@
   function applyPrintSettings() {
     printLessons = selectedLessons(printLessonBoxes);
     updateLessonVisibility(printLessons, 'print-excluded');
-    printSubmit.disabled = printLessons.length === 0;
-    for (const option of grammarPreview.options) {
-      option.hidden = option.disabled = !includesLesson(printLessons, option.value.split('-')[1]);
-    }
-    if (grammarPreview.selectedIndex < 0 || grammarPreview.selectedOptions[0].disabled) {
-      grammarPreview.selectedIndex = [...grammarPreview.options].findIndex(option => !option.disabled);
+    const availablePanels = [...document.querySelectorAll('main .panel:not(.print-excluded)')];
+    const hasPrintContent = key => availablePanels.some(panel => panel.matches(printSelectors[key]));
+    printSubmit.disabled = !hasPrintContent(selectedPrintSection);
+    for (const button of quickPrintButtons) {
+      button.disabled = !hasPrintContent(button.dataset.quickPrint);
     }
     for (const section of printSections) {
       const key = section.dataset.printSection;
@@ -1790,22 +2342,57 @@
   new ResizeObserver(resizePreview).observe(previewViewport);
   document.getElementById('open-print-settings').addEventListener('click', () => {
     printDialog.showModal();
+    selectPrintSection('all');
     preparePreview();
     resizePreview();
   });
   document.getElementById('close-print-settings').addEventListener('click', () => printDialog.close());
-  document.getElementById('print-all-lessons').addEventListener('click', () => {
-    for (const box of printLessonBoxes) box.checked = true;
+  document.getElementById('clear-print-selection').addEventListener('click', () => {
+    for (const box of printLessonBoxes) box.checked = false;
     applyPrintSettings();
   });
   printForm.addEventListener('input', applyPrintSettings);
-  printForm.addEventListener('reset', () => queueMicrotask(applyPrintSettings));
+  printForm.addEventListener('reset', () => queueMicrotask(() => selectPrintSection('all')));
+
+  function selectPrintSection(key) {
+    selectedPrintSection = key;
+    for (const button of quickPrintButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.quickPrint === key));
+    }
+    if (key !== 'all') previewPicker.value = key;
+    applyPrintSettings();
+  }
+
+  function printSelectedSection() {
+    applyPrintSettings();
+    const selector = printSelectors[selectedPrintSection];
+    const printable = panel => panel.matches(selector) && !panel.classList.contains('print-excluded');
+    if (![...document.querySelectorAll('main .panel')].some(printable)) return;
+    for (const lesson of lessons) {
+      const hasContent = [...lesson.querySelectorAll('.panel')].some(printable);
+      lesson.classList.toggle('print-section-excluded', !hasContent);
+    }
+    for (const { group, panels } of materialGroups) {
+      group.classList.toggle('print-section-excluded', !panels.some(({ panel }) => printable(panel)));
+      for (const { panel } of panels) {
+        panel.classList.toggle('print-section-excluded', !panel.matches(selector));
+      }
+    }
+    printDialog.close();
+    document.documentElement.classList.add('print-section-active');
+    window.print();
+  }
+
+  for (const button of quickPrintButtons) {
+    button.addEventListener('click', () => selectPrintSection(button.dataset.quickPrint));
+  }
   printForm.addEventListener('submit', event => {
     event.preventDefault();
-    applyPrintSettings();
-    if (!printLessons.length) return;
-    printDialog.close();
-    window.print();
+    printSelectedSection();
+  });
+
+  window.addEventListener('afterprint', () => {
+    document.documentElement.classList.remove('print-section-active');
   });
 
   const smaller = document.getElementById('english-smaller');
@@ -1853,18 +2440,19 @@
 
   recording.addEventListener('ended', stopRecording);
 
-  function addRecordingButton(heading) {
+  function addScriptMediaButtons(heading) {
     const url = heading.dataset.recording;
-    if (!url) return;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'recording-button';
-    button.textContent = '♪';
-    button.title = `교재 녹음 · ${heading.dataset.recordingLabel}`;
-    button.setAttribute('aria-label', button.title);
-    button.setAttribute('aria-pressed', 'false');
-    heading.append(button);
-    targets.set(button, () => playRecording(button, url));
+    if (url) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'recording-button';
+      button.textContent = '♪';
+      button.title = `교재 녹음 · ${heading.dataset.recordingLabel}`;
+      button.setAttribute('aria-label', button.title);
+      button.setAttribute('aria-pressed', 'false');
+      heading.append(button);
+      targets.set(button, () => playRecording(button, url));
+    }
     if (heading.dataset.video) {
       const link = document.createElement('a');
       link.className = 'script-video';
@@ -2065,7 +2653,7 @@
         repeat.setAttribute('aria-label', repeat.title);
         repeat.setAttribute('aria-pressed', 'false');
         element.append(repeat);
-        addRecordingButton(element);
+        addScriptMediaButtons(element);
         dialogue = queue;
         first ??= { queue, intro: [topic, label.replace(' · ', ' — ')].filter(Boolean).map(text => ({ text, target: null })) };
         targets.set(repeat, () => repeatButton === repeat ? stop() : play(button, queue, 0, false, repeat));
@@ -2148,7 +2736,7 @@
     if (!synth || !window.SpeechSynthesisUtterance) {
       button.disabled = true;
       button.title = 'Audio unavailable';
-      panel.querySelectorAll('[data-recording]').forEach(addRecordingButton);
+      panel.querySelectorAll('[data-recording], [data-video]').forEach(addScriptMediaButtons);
       continue;
     }
     if (panel.classList.contains('script')) {
